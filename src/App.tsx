@@ -5,7 +5,6 @@ import type { PortfolioData } from './types/portfolio';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Education } from './components/Education';
 import { AgenticWorkflowSection } from './components/AgenticWorkflowSection';
 import { TimelineSection } from './components/TimelineSection';
 import { AchievementsSection } from './components/AchievementsSection';
@@ -217,7 +216,9 @@ const AppContent: React.FC = () => {
         <main>
           <Hero
             profile={data.profile}
+            education={data.education}
             onOpenCustomizer={() => setIsCustomizerOpen(true)}
+            onOpenMediaModal={handleOpenMedia}
           />
 
           <InteractiveShowcaseSection
@@ -225,12 +226,6 @@ const AppContent: React.FC = () => {
             examTrustScreen={examTrustSubScreen}
             onSelectProject={handleSelectDemoProject}
             onOpenMediaModal={handleOpenMedia}
-          />
-
-          <Education
-            education={data.education}
-            onOpenMediaModal={handleOpenMedia}
-            onLaunchDemo={handleLaunchDemoAndScroll}
           />
 
           <AgenticWorkflowSection

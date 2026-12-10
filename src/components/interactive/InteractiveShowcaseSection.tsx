@@ -19,6 +19,7 @@ import {
 import { GithubIcon } from '../Icons';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { ExamTrustSubScreen } from './ExamTrustScreenInScreen';
+import { N8nWorkflowScreenInScreen } from './N8nWorkflowScreenInScreen';
 
 export type ActiveDemoProject = 'examtrust' | 'netviet' | 'n8n-ats';
 
@@ -574,45 +575,51 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                     </div>
                   </div>
 
-                  {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý */}
-                  <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                        <GitBranch className="w-4 h-4" />
-                        {language === 'en' ? project.diagramTitle.en : project.diagramTitle.vi}
-                      </div>
-                      <span className="text-[10px] font-mono text-slate-400">
-                        End-to-End Architecture Flow
-                      </span>
+                  {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (n8n dùng Interactive Flow Canvas) */}
+                  {project.id === 'n8n-ats' ? (
+                    <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-lg">
+                      <N8nWorkflowScreenInScreen />
                     </div>
+                  ) : (
+                    <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                          <GitBranch className="w-4 h-4" />
+                          {language === 'en' ? project.diagramTitle.en : project.diagramTitle.vi}
+                        </div>
+                        <span className="text-[10px] font-mono text-slate-400">
+                          End-to-End Architecture Flow
+                        </span>
+                      </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                      {project.flowSteps.map((step, idx) => (
-                        <div key={step.step} className="relative flex flex-col">
-                          <div className="flex-1 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700/90 flex flex-col justify-between gap-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <span
-                                className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-black ${styles.stepBadge}`}
-                              >
-                                STEP {step.step}
-                              </span>
-                              {idx < project.flowSteps.length - 1 && (
-                                <ArrowRight className="w-3.5 h-3.5 text-slate-400 hidden lg:block" />
-                              )}
-                            </div>
-                            <div>
-                              <div className="text-xs font-extrabold text-white leading-snug">
-                                {language === 'en' ? step.titleEn : step.titleVi}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        {project.flowSteps.map((step, idx) => (
+                          <div key={step.step} className="relative flex flex-col">
+                            <div className="flex-1 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700/90 flex flex-col justify-between gap-2">
+                              <div className="flex items-center justify-between gap-2">
+                                <span
+                                  className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-black ${styles.stepBadge}`}
+                                >
+                                  STEP {step.step}
+                                </span>
+                                {idx < project.flowSteps.length - 1 && (
+                                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 hidden lg:block" />
+                                )}
                               </div>
-                              <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
-                                {language === 'en' ? step.detailEn : step.detailVi}
-                              </p>
+                              <div>
+                                <div className="text-xs font-extrabold text-white leading-snug">
+                                  {language === 'en' ? step.titleEn : step.titleVi}
+                                </div>
+                                <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                                  {language === 'en' ? step.detailEn : step.detailVi}
+                                </p>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* 5. Hình ảnh Thực tế (Clickable Zoom Gallery) */}
                   <div className="space-y-3">
