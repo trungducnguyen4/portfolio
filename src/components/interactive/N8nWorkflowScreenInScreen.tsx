@@ -252,15 +252,17 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
 
   useEffect(() => {
     if (!isRunning) return;
-    if (stepIdx >= scenario.activePath.length - 1) {
-      setIsRunning(false);
-      setSelectedNodeId(scenario.activePath[scenario.activePath.length - 1]);
-      return;
-    }
     const timer = setTimeout(() => {
       const next = stepIdx + 1;
-      setStepIdx(next);
-      setSelectedNodeId(scenario.activePath[next]);
+      if (next >= scenario.activePath.length - 1) {
+        const lastIdx = scenario.activePath.length - 1;
+        setStepIdx(lastIdx);
+        setSelectedNodeId(scenario.activePath[lastIdx]);
+        setIsRunning(false);
+      } else {
+        setStepIdx(next);
+        setSelectedNodeId(scenario.activePath[next]);
+      }
     }, 420);
     return () => clearTimeout(timer);
   }, [isRunning, stepIdx, scenario]);
