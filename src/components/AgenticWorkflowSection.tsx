@@ -16,6 +16,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import { RichText } from './RichText';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface AgenticWorkflowSectionProps {
@@ -55,7 +56,7 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
             {data.title}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            {data.subtitle}
+            <RichText text={data.subtitle} />
           </p>
         </div>
 
@@ -69,7 +70,7 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
                   <span>{t('workflowManifestoTag')}</span>
                 </div>
                 <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-semibold">
-                  &ldquo;{data.manifesto}&rdquo;
+                  &ldquo;<RichText text={data.manifesto} strongClassName="font-black text-slate-950" />&rdquo;
                 </p>
               </div>
               <div className="flex-shrink-0 flex items-center gap-2.5 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200 shadow-2xs">

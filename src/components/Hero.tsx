@@ -4,6 +4,7 @@ import { ArrowRight, Mail, MapPin, Sparkles, GraduationCap, Trophy, ZoomIn, Awar
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { SectionMascot } from './SectionMascot';
 import { useLanguage } from '../contexts/LanguageContext';
+import { RichText } from './RichText';
 
 interface HeroProps {
   profile: ProfileInfo;
@@ -58,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
 
             {/* Bio paragraph */}
             <p className="mt-4 text-sm sm:text-base text-slate-700 max-w-2xl leading-relaxed font-normal">
-              {profile.bio}
+              <RichText text={profile.bio} />
             </p>
 
             {/* Concise Merged Education Card (Học vấn gộp gọn trong Giới thiệu) */}

@@ -17,6 +17,7 @@ import {
   KeyRound,
 } from 'lucide-react';
 import { GithubIcon } from '../Icons';
+import { RichText } from '../RichText';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { ExamTrustSubScreen } from './ExamTrustScreenInScreen';
 import { N8nWorkflowScreenInScreen } from './N8nWorkflowScreenInScreen';
@@ -540,7 +541,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         {language === 'en' ? 'Context & Problem' : 'Bối cảnh & Bài toán'}
                       </div>
                       <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        {language === 'en' ? project.context.en : project.context.vi}
+                        <RichText text={language === 'en' ? project.context.en : project.context.vi} />
                       </p>
                     </div>
 
@@ -550,7 +551,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         {language === 'en' ? 'Objective' : 'Mục tiêu'}
                       </div>
                       <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        {language === 'en' ? project.goal.en : project.goal.vi}
+                        <RichText text={language === 'en' ? project.goal.en : project.goal.vi} />
                       </p>
                     </div>
 
@@ -560,7 +561,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         {language === 'en' ? 'Role & Contributions' : 'Vai trò & Đóng góp'}
                       </div>
                       <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        {language === 'en' ? project.role.en : project.role.vi}
+                        <RichText text={language === 'en' ? project.role.en : project.role.vi} />
                       </p>
                     </div>
 
@@ -570,14 +571,14 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         {language === 'en' ? 'Process & Solution' : 'Quy trình / Giải pháp'}
                       </div>
                       <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        {language === 'en' ? project.solution.en : project.solution.vi}
+                        <RichText text={language === 'en' ? project.solution.en : project.solution.vi} />
                       </p>
                     </div>
                   </div>
 
                   {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (n8n dùng Interactive Flow Canvas) */}
                   {project.id === 'n8n-ats' ? (
-                    <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-lg">
+                    <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
                       <N8nWorkflowScreenInScreen />
                     </div>
                   ) : (
@@ -666,18 +667,6 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         </button>
                       ))}
                     </div>
-                  </div>
-
-                  {/* Tech Stack Tags */}
-                  <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                    {project.techTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200"
-                      >
-                        {tag}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </article>
