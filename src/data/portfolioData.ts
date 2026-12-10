@@ -660,11 +660,43 @@ Chỉ khi reviewer xác nhận APPROVED mới đủ điều kiện Commit & Push
   ],
   projects: [
     {
+      id: "netviet-n8n-recruitment-automation",
+      title: "NetViet HR — AI Recruitment & n8n Automation",
+      tagline: "Zero-Touch ATS Pipeline: Smart AI Triage (18 Nodes) · Offer Letter · Auto-Onboarding",
+      category: "AI Workflow",
+      featured: true,
+      interactiveDemoId: "n8n-ats",
+      description: "Hệ thống **tự động hóa tuyển dụng khép kín 24/7** kết nối **NetViet HR Pro (Cloudflare Workers + D1)** với **n8n Self-Host (Render + Supabase PostgreSQL)** và **Gemini 2.0 Flash AI**: tự động lọc CV từ Gmail/TopCV, phân luồng **IF/ELSE đa tầng**, sinh **Offer Letter** đính kèm, và **tự tạo tài khoản nhân viên** ngay khi ứng viên reply đồng ý nhận việc.",
+      features: [
+        "**Smart AI ATS Triage (18 Node n8n)**: IF chống spam → Switch 3 tầng Fit Score → IF kiểm tra trần lương BGĐ & Wait 48h cảnh báo SLA",
+        "**Split-Screen Detail Drawer (85%)**: Xem PDF CV song song Đánh giá Leader, cảnh báo trùng SĐT/Email & Popup chống gửi nhầm Gmail",
+        "**V2 Outbound Router & Callback**: Tự động đính kèm file Thư mời nhận việc (Offer Letter), Delay từ chối 12h & đồng bộ ngược trạng thái gửi mail",
+        "**Zero-Touch Onboarding**: Gemini AI đọc phản hồi đồng ý Offer qua Gmail → tự khởi tạo tài khoản nhân viên (`Pass@123`, bắt buộc đổi lần đầu)"
+      ],
+      techStack: ["n8n Self-Host", "Gemini 2.0 Flash", "Gmail OAuth2", "Cloudflare Workers & Cron", "Supabase PostgreSQL", "D1 SQLite", "HMAC-SHA256"],
+      imageUrl: "/images/netviet-n8n-ats-drawer.png",
+      liveUrl: "https://nexrall-hr-demo.netviet-hr-ios.workers.dev/#/apply",
+      githubUrl: "https://github.com/trungducnguyen4/nexrall-hr-manager---marketing",
+      caseStudy: {
+        context: "Phòng HCNS của doanh nghiệp Marketing (40+ nhân sự) phải xử lý CV rải rác từ Gmail, TopCV và form ứng tuyển thủ công: dễ bỏ sót ứng viên giỏi, mất 15–20 phút/hồ sơ để đọc CV, gửi nhầm mail từ chối hoặc quên nhắc lịch phỏng vấn, và tốn thời gian tạo tài khoản onboarding sau khi ứng viên nhận Offer.",
+        goal: "Xây dựng một pipeline tuyển dụng tự động khép kín (End-to-End ATS + n8n + AI) vận hành 24/7 với chi phí hạ tầng $0/tháng, giảm trên 80% thao tác thủ công cho HCNS nhưng vẫn đảm bảo kiểm soát an toàn tuyệt đối (không rò rỉ ghi chú nội bộ, không gửi nhầm email).",
+        role: "End-to-End AI Software Engineer & Automation Architect — trực tiếp thiết kế kiến trúc tách biệt App (quản lý state, mẫu email, RBAC 5 cấp) và n8n (vận chuyển, AI bóc tách, nhắc lịch), tự triển khai n8n Docker trên Render 512MB RAM kết nối Supabase PostgreSQL + Cloudflare Cron Keep-Alive 10 phút, và kiểm thử 4 Trụ Cột trên từng Pull Request.",
+        solution: "1) Xây Cổng ứng tuyển công khai (#/apply) bắt buộc tải CV + Split-Screen Detail Drawer 85% (58% xem PDF CV/Portfolio, 42% Đánh giá Leader, cảnh báo trùng SĐT/Email & Popup xác nhận xem trước HTML Email). 2) Triển khai 3 workflow n8n chạy song song: Smart AI ATS Triage (18 node IF/Switch/Wait SLA 48h), V2 Outbound Router (đính kèm Offer Letter + Delay từ chối 12h + Callback cập nhật trạng thái), và Auto-Onboard Offer Accepted (AI xác nhận đồng ý Offer → tạo tài khoản nhân viên + gửi mail chào mừng).",
+        metrics: [
+          { label: "Giảm thời gian sàng lọc CV", value: "-80%" },
+          { label: "Chi phí hạ tầng Cloud 24/7", value: "$0/tháng" },
+          { label: "Thời gian phản hồi ứng viên", value: "< 60 giây" },
+          { label: "Workflow n8n vận hành thực tế", value: "3 Active (18+ nodes)" }
+        ]
+      }
+    },
+    {
       id: "nexrall-hr-copilot",
       title: "Nexrall Enterprise HR Copilot",
       tagline: "Production AI Copilot: 24 Native Tools & Multi-Provider AI Gateway",
       category: "AI Workflow",
       featured: true,
+      interactiveDemoId: "netviet",
       description: "Hệ thống **AI Agent nhân sự cấp doanh nghiệp** tích hợp vào nền tảng **NetViet HR Pro**, phục vụ ổn định **40 nhân sự** với **chi phí hạ tầng $0/tháng**. Trang bị **Multi-Provider AI Gateway (Gemini, OpenAI, Workers AI)** có **Circuit Breaker tự phục hồi**, **24 Native Function Calling Tools**, bảo mật **Tool-Layer RBAC chống Jailbreak** và **streaming SSE** thời gian thực.",
       features: [
         "**Multi-Provider AI Gateway**: Circuit Breaker ngắt 30s chống sập, Rate Limiting & Fast-fail 429",
@@ -675,8 +707,20 @@ Chỉ khi reviewer xác nhận APPROVED mới đủ điều kiện Commit & Push
       ],
       techStack: ["Cloudflare Workers", "D1 Database", "Gemini & OpenAI API", "SSE Streaming", "Vector Search", "TypeScript/ESM"],
       imageUrl: "/images/netviet-ai-copilot-desktop.png",
-      liveUrl: "https://nexrall-hr-demo.netviettv-hr-manager.workers.dev",
-      githubUrl: "https://github.com/trungducnguyen4/nexrall-hr-manager---marketing"
+      liveUrl: "https://nexrall-hr-demo.netviet-hr-ios.workers.dev",
+      githubUrl: "https://github.com/trungducnguyen4/nexrall-hr-manager---marketing",
+      caseStudy: {
+        context: "Ban Giám Đốc và HCNS cần tra cứu nhanh số liệu công, lương, đơn nghỉ phép và phê duyệt nghiệp vụ ngay trên di động mà không phải mở nhiều bảng Excel rời rạc.",
+        goal: "Tích hợp AI Copilot có thể gọi trực tiếp 24 công cụ nghiệp vụ trên dữ liệu thật của D1 SQLite nhưng tuyệt đối không rò rỉ dữ liệu lương giữa các cấp vai trò.",
+        role: "Lead Full-stack & AI Engineer — thiết kế Multi-Provider AI Gateway, 24 Function Calling Tools, Tool-Layer RBAC 5 cấp và bộ kiểm thử bảo mật tự động.",
+        solution: "Kết hợp Cloudflare Workers AI + Gemini/OpenAI qua Circuit Breaker tự phục hồi 30s, streaming SSE thời gian thực kèm Citation Grounding và xác thực quyền ở tầng thực thi tool.",
+        metrics: [
+          { label: "Nhân sự sử dụng thực tế", value: "40+ users" },
+          { label: "Native AI Tools tích hợp", value: "24 tools" },
+          { label: "Chi phí vận hành Serverless", value: "$0/tháng" },
+          { label: "Tỉ lệ chặn vượt quyền RBAC", value: "100%" }
+        ]
+      }
     },
     {
       id: "rag-knowledge-hub",

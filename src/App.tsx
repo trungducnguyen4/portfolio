@@ -12,10 +12,51 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
 import { CustomizerModal } from './components/CustomizerModal';
+import { EtpTesolDemoPage } from './pages/EtpTesolDemoPage';
+import { InteractiveShowcaseSection } from './components/interactive/InteractiveShowcaseSection';
+import type { ActiveDemoProject } from './components/interactive/InteractiveShowcaseSection';
+import type { ExamTrustSubScreen } from './components/interactive/ExamTrustScreenInScreen';
+
+const DEFAULT_TITLE = 'Trung Đức · AI-Augmented Software Engineer | TDTU Alumnus (8.34 - Giỏi)';
+const ETP_TITLE = 'ETP TESOL × AI Companion · Đề xuất ý tưởng công nghệ - Nguyễn Trung Đức';
+
+function checkIsEtpDemoRoute(): boolean {
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const hash = window.location.hash.toLowerCase();
+  return (
+    path === '/etp-tesol' ||
+    path.startsWith('/etp-tesol/') ||
+    params.get('demo') === 'etp-tesol' ||
+    hash === '#etp-tesol' ||
+    hash === '#/etp-tesol'
+  );
+}
 
 const AppContent: React.FC = () => {
   const { language } = useLanguage();
   const defaultData = language === 'en' ? initialPortfolioDataEn : initialPortfolioData;
+  const [isEtpDemo, setIsEtpDemo] = useState<boolean>(() => checkIsEtpDemoRoute());
+
+  useEffect(() => {
+    const syncRoute = () => setIsEtpDemo(checkIsEtpDemoRoute());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = isEtpDemo ? ETP_TITLE : DEFAULT_TITLE;
+  }, [isEtpDemo]);
+
+  const handleNavigateHome = () => {
+    window.history.pushState({}, '', '/');
+    setIsEtpDemo(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Always enforce Light Mode & clear stale skills cache
   useEffect(() => {
@@ -91,6 +132,31 @@ const AppContent: React.FC = () => {
   // Customizer Modal state
   const [isCustomizerOpen, setIsCustomizerOpen] = useState<boolean>(false);
 
+  // Interactive Screen-in-Screen Showcase state
+  const [activeDemoProject, setActiveDemoProject] = useState<ActiveDemoProject>('examtrust');
+  const [examTrustSubScreen, setExamTrustSubScreen] = useState<ExamTrustSubScreen>('analytics');
+
+  const handleSelectDemoProject = (
+    project: ActiveDemoProject,
+    subScreen?: ExamTrustSubScreen
+  ) => {
+    setActiveDemoProject(project);
+    if (subScreen) {
+      setExamTrustSubScreen(subScreen);
+    }
+  };
+
+  const handleLaunchDemoAndScroll = (
+    project: ActiveDemoProject,
+    subScreen?: ExamTrustSubScreen
+  ) => {
+    handleSelectDemoProject(project, subScreen);
+    const el = document.getElementById('live-demo');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   // Save handler from customizer
   const handleSaveData = (newData: PortfolioData) => {
     setData(newData);
@@ -126,6 +192,10 @@ const AppContent: React.FC = () => {
     });
   };
 
+  if (isEtpDemo) {
+    return <EtpTesolDemoPage onNavigateHome={handleNavigateHome} />;
+  }
+
   return (
     <div className="min-h-screen bg-white text-slate-900 transition-colors duration-300">
       {/* Navigation */}
@@ -140,9 +210,16 @@ const AppContent: React.FC = () => {
           onOpenCustomizer={() => setIsCustomizerOpen(true)}
         />
 
+        <InteractiveShowcaseSection
+          activeProject={activeDemoProject}
+          examTrustScreen={examTrustSubScreen}
+          onSelectProject={handleSelectDemoProject}
+        />
+
         <Education
           education={data.education}
           onOpenMediaModal={handleOpenMedia}
+          onLaunchDemo={handleLaunchDemoAndScroll}
         />
 
         <AgenticWorkflowSection
@@ -154,6 +231,7 @@ const AppContent: React.FC = () => {
           experiences={data.experiences}
           onOpenMediaModal={handleOpenMedia}
           onOpenCustomizer={() => setIsCustomizerOpen(true)}
+          onLaunchDemo={handleLaunchDemoAndScroll}
         />
 
         <AchievementsSection

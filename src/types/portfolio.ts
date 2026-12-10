@@ -127,6 +127,14 @@ export interface EducationItem {
   };
 }
 
+export interface ProjectCaseStudy {
+  context: string;
+  goal: string;
+  role: string;
+  solution: string;
+  metrics: { label: string; value: string }[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -140,6 +148,8 @@ export interface ProjectItem {
   githubUrl?: string;
   featured: boolean;
   category: 'AI Workflow' | 'Full-stack' | 'ERP / Enterprise';
+  caseStudy?: ProjectCaseStudy;
+  interactiveDemoId?: 'examtrust' | 'netviet' | 'n8n-ats';
 }
 
 export interface SkillItem {

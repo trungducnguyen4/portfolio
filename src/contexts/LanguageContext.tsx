@@ -5,6 +5,7 @@ export type Language = 'vi' | 'en';
 export interface Translations {
   // Nav
   navAbout: string;
+  navLiveDemo: string;
   navEducation: string;
   navAgentic: string;
   navPrs: string;
@@ -15,6 +16,7 @@ export interface Translations {
 
   // Hero
   heroGreeting: string;
+  heroBtnLiveDemo: string;
   heroBtnExperience: string;
   heroBtnEducation: string;
   heroBtnCustomize: string;
@@ -22,6 +24,11 @@ export interface Translations {
   heroCopiedEmail: string;
   heroMascotTitle: string;
   heroMascotSpeech: string;
+
+  // Interactive Live Showcase
+  liveDemoBadge: string;
+  liveDemoTitle: string;
+  liveDemoSubtitle: string;
 
   // Education
   eduBadge: string;
@@ -157,6 +164,7 @@ export const translations: Record<Language, Translations> = {
   vi: {
     // Nav
     navAbout: 'Giới thiệu',
+    navLiveDemo: 'Demo Tương tác',
     navEducation: 'Học vấn',
     navAgentic: 'Agentic Workflow',
     navPrs: 'PRs',
@@ -167,6 +175,7 @@ export const translations: Record<Language, Translations> = {
 
     // Hero
     heroGreeting: 'Xin chào, tôi là',
+    heroBtnLiveDemo: 'Trải nghiệm Dự án Trực tiếp',
     heroBtnExperience: 'Kinh nghiệm Thực chiến',
     heroBtnEducation: 'Khóa luận & Học vấn',
     heroBtnCustomize: 'Tùy chỉnh Dữ liệu',
@@ -174,6 +183,12 @@ export const translations: Record<Language, Translations> = {
     heroCopiedEmail: 'Đã sao chép!',
     heroMascotTitle: 'Chào bạn! Mình là Trung Đức 👋',
     heroMascotSpeech: 'Software Engineer đam mê lập trình Backend vững chắc, kiến trúc phân tán & ứng dụng AI Agent thực tiễn.',
+
+    // Interactive Live Showcase
+    liveDemoBadge: 'Interactive Screen-in-Screen · Trải nghiệm Trực tiếp',
+    liveDemoTitle: 'Tương tác Trực tiếp với Sản phẩm (Live Sandbox)',
+    liveDemoSubtitle:
+      'Thay vì chỉ đọc mô tả và xem ảnh tĩnh, bạn có thể bấm thao tác trực tiếp ngay bên trong giao diện mô phỏng chuẩn của ExamTrust (Trang Analyze & Tạo câu hỏi AI) và NetViet HR Pro (Dashboard + GPS Radar + Chatbot AI Copilot).',
 
     // Education
     eduBadge: 'Nền tảng Học vấn & Thành tích',
@@ -307,6 +322,7 @@ export const translations: Record<Language, Translations> = {
   en: {
     // Nav
     navAbout: 'About',
+    navLiveDemo: 'Interactive Demo',
     navEducation: 'Education',
     navAgentic: 'Agentic Workflow',
     navPrs: 'PRs',
@@ -317,6 +333,7 @@ export const translations: Record<Language, Translations> = {
 
     // Hero
     heroGreeting: "Hello, I'm",
+    heroBtnLiveDemo: 'Try Interactive Projects',
     heroBtnExperience: 'Work Experience',
     heroBtnEducation: 'Thesis & Education',
     heroBtnCustomize: 'Customize Data',
@@ -324,6 +341,12 @@ export const translations: Record<Language, Translations> = {
     heroCopiedEmail: 'Copied!',
     heroMascotTitle: "Hello! I'm Trung Duc 👋",
     heroMascotSpeech: 'Software Engineer passionate about resilient Backend systems, distributed architecture & practical AI Agents.',
+
+    // Interactive Live Showcase
+    liveDemoBadge: 'Interactive Screen-in-Screen · Live Product Sandbox',
+    liveDemoTitle: 'Interact Directly with Flagship Products',
+    liveDemoSubtitle:
+      'Instead of reading static screenshots, test core flows directly inside embedded Screen-in-Screen windows for ExamTrust (Exam Analytics & AI Question Generator) and NetViet HR Pro (Operations Dashboard + GPS Radar + AI Copilot Chatbot).',
 
     // Education
     eduBadge: 'Academic Foundation & Honors',

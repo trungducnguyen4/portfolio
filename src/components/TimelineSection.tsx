@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { TimelineItem } from '../types/portfolio';
-import { Briefcase, Calendar, MapPin, Play, Image as ImageIcon, ExternalLink, Plus, Tag, X, ZoomIn } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, Play, Image as ImageIcon, ExternalLink, Plus, Tag, X, ZoomIn, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { SectionMascot } from './SectionMascot';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -9,6 +9,7 @@ interface TimelineSectionProps {
   experiences: TimelineItem[];
   onOpenMediaModal: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
   onOpenCustomizer: () => void;
+  onLaunchDemo?: (project: 'examtrust' | 'netviet') => void;
 }
 
 const renderFormattedText = (text: string) => {
@@ -37,6 +38,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
   experiences,
   onOpenMediaModal,
   onOpenCustomizer,
+  onLaunchDemo,
 }) => {
   const { language, t } = useLanguage();
   const [playingInlineId, setPlayingInlineId] = useState<string | null>(null);
@@ -142,6 +144,20 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
 
                   {/* Media Action Buttons */}
                   <div className="flex flex-wrap sm:flex-col lg:flex-row items-center gap-2 self-start mt-2 sm:mt-0">
+                    {item.id === 'netviet' && onLaunchDemo && (
+                      <button
+                        type="button"
+                        onClick={() => onLaunchDemo('netviet')}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#EE4D2D] text-white hover:bg-[#d84223] shadow-sm shadow-orange-500/20 transition-all hover:scale-105 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>
+                          {language === 'en'
+                            ? 'Live Screen-in-Screen: Dashboard + Bot'
+                            : 'Mở Demo: Trang chủ + Chatbot'}
+                        </span>
+                      </button>
+                    )}
                     {item.media?.videoUrl && (
                       <button
                         onClick={() =>

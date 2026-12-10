@@ -661,11 +661,43 @@ Commit & Push permitted ONLY after Reviewer signs off with APPROVED.`
   ],
   projects: [
     {
+      id: "netviet-n8n-recruitment-automation",
+      title: "NetViet HR — AI Recruitment & n8n Automation",
+      tagline: "Zero-Touch ATS Pipeline: Smart AI Triage (18 Nodes) · Offer Letter · Auto-Onboarding",
+      category: "AI Workflow",
+      featured: true,
+      interactiveDemoId: "n8n-ats",
+      description: "A **24/7 end-to-end recruitment automation pipeline** connecting **NetViet HR Pro (Cloudflare Workers + D1)** with **self-hosted n8n (Render + Supabase PostgreSQL)** and **Gemini 2.0 Flash**: automated Gmail/TopCV CV parsing, **multi-tier IF/ELSE triage**, dynamic **Offer Letter** generation, and **zero-touch employee onboarding** upon offer acceptance.",
+      features: [
+        "**Smart AI ATS Triage (18 n8n Nodes)**: Anti-spam IF gate → 3-tier AI Fit Score Switch → Budget Escalation IF & 48h SLA Wait Alert",
+        "**85% Split-Screen Detail Drawer**: Inline PDF CV viewer alongside Leader Evaluation, Duplicate Phone/Email Alert & Anti-Misclick Email Preview Popup",
+        "**V2 Outbound Router & Status Callback**: Auto-attaches Offer Letter HTML/PDF, 12h rejection delay & bidirectional delivery status callback",
+        "**Zero-Touch Onboarding**: Gemini AI detects Offer acceptance replies in Gmail → auto-creates employee account (`Pass@123`, forced password reset)"
+      ],
+      techStack: ["n8n Self-Host", "Gemini 2.0 Flash", "Gmail OAuth2", "Cloudflare Workers & Cron", "Supabase PostgreSQL", "D1 SQLite", "HMAC-SHA256"],
+      imageUrl: "/images/netviet-n8n-ats-drawer.png",
+      liveUrl: "https://nexrall-hr-demo.netviet-hr-ios.workers.dev/#/apply",
+      githubUrl: "https://github.com/trungducnguyen4/nexrall-hr-manager---marketing",
+      caseStudy: {
+        context: "An HR team at a 40+ person marketing agency manually screened CVs scattered across Gmail, TopCV, and web forms—spending 15–20 minutes per applicant, risking delayed follow-ups, accidental rejection emails, and repetitive manual onboarding account setup.",
+        goal: "Architect a resilient, $0/month 24/7 AI recruitment automation pipeline that cuts manual screening effort by >80% while enforcing strict enterprise guardrails (zero internal note leakage, anti-misclick email preview, and 5-tier RBAC).",
+        role: "End-to-End AI Software Engineer & Automation Architect — designed the clean separation between App (state, templates, RBAC) and n8n (transport, AI parsing, SLA timers), deployed Dockerized n8n on Render Free + Supabase PostgreSQL + 10-min Cloudflare Cron Keep-Alive, and shipped every feature via 4-Pillar Verified Pull Requests.",
+        solution: "1) Built Public Apply Portal (#/apply) with mandatory CV upload + 85% Split-Screen Detail Drawer (58% inline PDF/Portfolio, 42% Leader Evaluation, duplicate detection & Anti-Misclick email preview popup). 2) Orchestrated 3 live n8n workflows: Smart AI ATS Triage (18-node IF/Switch/48h SLA), V2 Outbound Router (Offer Letter attachment + 12h polite rejection delay + status callback), and Auto-Onboard Offer Accepted.",
+        metrics: [
+          { label: "CV Screening Time Reduced", value: "-80%" },
+          { label: "24/7 Cloud Infra Cost", value: "$0/mo" },
+          { label: "Candidate Response Time", value: "< 60s" },
+          { label: "Live Production Workflows", value: "3 Active (18+ nodes)" }
+        ]
+      }
+    },
+    {
       id: "nexrall-hr-copilot",
       title: "Nexrall Enterprise HR Copilot",
       tagline: "Production AI Copilot: 24 Native Tools & Multi-Provider AI Gateway",
       category: "AI Workflow",
       featured: true,
+      interactiveDemoId: "netviet",
       description: "Enterprise-grade **HR AI Agent system** integrated into **NetViet HR Pro**, serving **40 active personnel** at **$0/month infrastructure cost**. Equipped with **Multi-Provider AI Gateway (Gemini, OpenAI, Workers AI)** featuring **self-healing Circuit Breakers**, **24 Native Function Calling Tools**, **Tool-Layer RBAC anti-jailbreak security**, and real-time **streaming SSE**.",
       features: [
         "**Multi-Provider AI Gateway**: 30s cooldown Circuit Breaker, Rate Limiting & Fast-fail 429",
@@ -676,8 +708,20 @@ Commit & Push permitted ONLY after Reviewer signs off with APPROVED.`
       ],
       techStack: ["Cloudflare Workers", "D1 Database", "Gemini & OpenAI API", "SSE Streaming", "Vector Search", "TypeScript/ESM"],
       imageUrl: "/images/netviet-ai-copilot-desktop.png",
-      liveUrl: "https://nexrall-hr-demo.netviettv-hr-manager.workers.dev",
-      githubUrl: "https://github.com/trungducnguyen4/nexrall-hr-manager---marketing"
+      liveUrl: "https://nexrall-hr-demo.netviet-hr-ios.workers.dev",
+      githubUrl: "https://github.com/trungducnguyen4/nexrall-hr-manager---marketing",
+      caseStudy: {
+        context: "Executives and HR needed instant mobile access to attendance, payroll audits, and leave approvals without navigating fragmented spreadsheets.",
+        goal: "Embed an enterprise AI Copilot executing 24 live database tools on Cloudflare D1 while strictly isolating sensitive salary data across 5 organizational roles.",
+        role: "Lead Full-stack & AI Engineer — architected the Multi-Provider AI Gateway, 24 Function Calling Tools, Tool-Layer RBAC, and automated security audit tests.",
+        solution: "Unified Cloudflare Workers AI, Gemini, and OpenAI behind a 30s self-healing Circuit Breaker with real-time SSE streaming, Citation Grounding, and server-side RBAC enforcement.",
+        metrics: [
+          { label: "Active Production Users", value: "40+ users" },
+          { label: "Native AI Tools", value: "24 tools" },
+          { label: "Serverless Infra Cost", value: "$0/mo" },
+          { label: "RBAC Security Pass Rate", value: "100%" }
+        ]
+      }
     },
     {
       id: "rag-knowledge-hub",

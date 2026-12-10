@@ -35,6 +35,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 interface EducationProps {
   education: EducationItem;
   onOpenMediaModal?: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
+  onLaunchDemo?: (project: 'examtrust' | 'netviet', subScreen?: 'analytics' | 'ai-gen') => void;
 }
 
 const renderBoldText = (text: string) => {
@@ -51,7 +52,7 @@ const renderBoldText = (text: string) => {
   });
 };
 
-export const Education: React.FC<EducationProps> = ({ education, onOpenMediaModal }) => {
+export const Education: React.FC<EducationProps> = ({ education, onOpenMediaModal, onLaunchDemo }) => {
   const { language, t } = useLanguage();
   const [activeThesisImg, setActiveThesisImg] = useState(0);
   const [thesisPillarMode, setThesisPillarMode] = useState<'both' | 'ai' | 'swe'>('both');
@@ -353,7 +354,27 @@ export const Education: React.FC<EducationProps> = ({ education, onOpenMediaModa
                     </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {onLaunchDemo && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => onLaunchDemo('examtrust', 'analytics')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-white bg-[#148296] hover:bg-[#0f6d7e] transition-all shadow-sm cursor-pointer"
+                        >
+                          <Activity className="w-3.5 h-3.5" />
+                          <span>{language === 'en' ? 'Interactive: Analyze' : 'Mở Demo: Analyze'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onLaunchDemo('examtrust', 'ai-gen')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-sm cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+                          <span>{language === 'en' ? 'Interactive: AI Gen' : 'Mở Demo: Tạo câu hỏi AI'}</span>
+                        </button>
+                      </>
+                    )}
                     {education.graduationThesis.media.repoUrl && (
                       <a
                         href={education.graduationThesis.media.repoUrl}

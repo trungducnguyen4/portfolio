@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ProfileInfo } from '../types/portfolio';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { SectionMascot } from './SectionMascot';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -73,16 +73,24 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
             {/* Action Buttons */}
             <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <a
-                href="#experience"
+                href="#live-demo"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-600/25 transition-all hover:scale-105"
               >
-                {t('heroBtnExperience')}
+                <Sparkles className="w-4 h-4" />
+                {t('heroBtnLiveDemo')}
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
-                href="#education"
+                href="#experience"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-slate-900 bg-white border-2 border-slate-900 hover:bg-slate-900 hover:text-white transition-all shadow-xs"
+              >
+                {t('heroBtnExperience')}
+              </a>
+
+              <a
+                href="#education"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-bold text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all"
               >
                 {t('heroBtnEducation')}
               </a>
