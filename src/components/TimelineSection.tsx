@@ -3,6 +3,7 @@ import type { TimelineItem } from '../types/portfolio';
 import { Briefcase, Calendar, MapPin, Play, Image as ImageIcon, ExternalLink, Plus, Tag, X, ZoomIn, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { SectionMascot } from './SectionMascot';
+import { RichText } from './RichText';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface TimelineSectionProps {
@@ -14,24 +15,7 @@ interface TimelineSectionProps {
 
 const renderFormattedText = (text: string) => {
   if (!text) return null;
-  const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return (
-        <strong key={i} className="font-bold text-slate-950">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    if (part.startsWith('`') && part.endsWith('`')) {
-      return (
-        <code key={i} className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[12px] font-semibold border border-slate-200">
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    return part;
-  });
+  return <RichText text={text} strongClassName="font-bold text-slate-950" />;
 };
 
 export const TimelineSection: React.FC<TimelineSectionProps> = ({

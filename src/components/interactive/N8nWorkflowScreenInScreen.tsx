@@ -36,7 +36,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     labelVi: '1. Xuất sắc · Trong ngân sách',
     labelEn: '1. Top Talent · Within Budget',
     badge: 'Fit 91/100',
-    badgeColor: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     candidateName: 'Nguyễn Minh Anh',
     position: 'Performance Marketing Specialist',
     fitScore: 91,
@@ -67,7 +67,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     labelVi: '2. Xuất sắc · Vượt trần lương',
     labelEn: '2. Top Talent · Over Budget',
     badge: 'BGĐ Approval',
-    badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+    badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
     candidateName: 'Trần Hoàng Phúc',
     position: 'Senior Performance Marketing',
     fitScore: 88,
@@ -98,7 +98,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     labelVi: '3. Tiềm năng · Nhắc SLA 48h',
     labelEn: '3. Potential · 48h SLA Wait',
     badge: 'Fit 72/100',
-    badgeColor: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
+    badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
     candidateName: 'Lê Thu Hà',
     position: 'Content Creator & Video Editor',
     fitScore: 72,
@@ -129,7 +129,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     labelVi: '4. Chưa khớp · Gợi ý vị trí khác',
     labelEn: '4. Low Fit · Suggest Alt Role',
     badge: 'Fit 46/100',
-    badgeColor: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
+    badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
     candidateName: 'Phạm Gia Bảo',
     position: 'Performance Marketing → Video Editor',
     fitScore: 46,
@@ -159,7 +159,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     labelVi: '5. Đồng ý Offer · Auto-Onboard',
     labelEn: '5. Offer Accepted · Auto-Onboard',
     badge: 'Zero-Touch',
-    badgeColor: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
+    badgeColor: 'bg-orange-50 text-orange-700 border-orange-200',
     candidateName: 'Nguyễn Minh Anh',
     position: 'NV260042 · Chờ tiếp nhận',
     fitScore: 100,
@@ -193,32 +193,34 @@ interface CanvasNode {
   icon: React.ReactNode;
 }
 
+const NODE_WIDTH = 122;
+
 const NODES: CanvasNode[] = [
-  { id: 'trigger', label: '1. Gmail Trigger', sub: 'CV / Offer Reply', x: 24, y: 168, color: '#EA4335', icon: <Mail className="w-4 h-4" /> },
-  { id: 'pdf', label: '2. Extract PDF', sub: 'Read CV Text', x: 184, y: 168, color: '#64748B', icon: <FileText className="w-4 h-4" /> },
-  { id: 'gemini', label: '3. Gemini 2.0 AI', sub: 'Score & JSON', x: 344, y: 168, color: '#8B5CF6', icon: <Sparkles className="w-4 h-4" /> },
-  { id: 'if1', label: 'IF 1: Hợp lệ?', sub: 'Anti-Spam', x: 504, y: 168, color: '#10B981', icon: <GitBranch className="w-4 h-4" /> },
-  { id: 'switch', label: 'SWITCH: Fit Score', sub: '3-Tier Router', x: 664, y: 168, color: '#3B82F6', icon: <Split className="w-4 h-4" /> },
+  { id: 'trigger', label: '1. Gmail Trigger', sub: 'CV / Offer Reply', x: 14, y: 158, color: '#EA4335', icon: <Mail className="w-3.5 h-3.5" /> },
+  { id: 'pdf', label: '2. Extract PDF', sub: 'Read CV Text', x: 152, y: 158, color: '#64748B', icon: <FileText className="w-3.5 h-3.5" /> },
+  { id: 'gemini', label: '3. Gemini 2.0 AI', sub: 'Score & JSON', x: 290, y: 158, color: '#8B5CF6', icon: <Sparkles className="w-3.5 h-3.5" /> },
+  { id: 'if1', label: 'IF 1: Hợp lệ?', sub: 'Anti-Spam', x: 428, y: 158, color: '#10B981', icon: <GitBranch className="w-3.5 h-3.5" /> },
+  { id: 'switch', label: 'SWITCH: Score', sub: '3-Tier Router', x: 566, y: 158, color: '#3B82F6', icon: <Split className="w-3.5 h-3.5" /> },
 
   // Branch A: >= 80
-  { id: 'if2', label: 'IF 2: Ngân sách?', sub: '<= Budget Max', x: 834, y: 42, color: '#10B981', icon: <GitBranch className="w-4 h-4" /> },
-  { id: 'fast_api', label: '[A1] Fast-Track', sub: 'POST NetViet HR', x: 1004, y: 12, color: '#EE4D2D', icon: <Database className="w-4 h-4" /> },
-  { id: 'fast_mail', label: '[A1] Mời PV ngay', sub: 'Gmail Reply', x: 1170, y: 12, color: '#EA4335', icon: <Send className="w-4 h-4" /> },
-  { id: 'bgd_api', label: '[A2] Chờ BGĐ', sub: 'POST NetViet HR', x: 1004, y: 92, color: '#F59E0B', icon: <Database className="w-4 h-4" /> },
-  { id: 'bgd_mail', label: '[A2] Báo BGĐ', sub: 'Gmail Escalate', x: 1170, y: 92, color: '#EA4335', icon: <Send className="w-4 h-4" /> },
+  { id: 'if2', label: 'IF 2: Ngân sách?', sub: '<= Budget Max', x: 708, y: 40, color: '#10B981', icon: <GitBranch className="w-3.5 h-3.5" /> },
+  { id: 'fast_api', label: '[A1] Fast-Track', sub: 'POST NetViet HR', x: 850, y: 8, color: '#EE4D2D', icon: <Database className="w-3.5 h-3.5" /> },
+  { id: 'fast_mail', label: '[A1] Mời PV', sub: 'Gmail Reply', x: 990, y: 8, color: '#EA4335', icon: <Send className="w-3.5 h-3.5" /> },
+  { id: 'bgd_api', label: '[A2] Chờ BGĐ', sub: 'POST NetViet HR', x: 850, y: 84, color: '#F59E0B', icon: <Database className="w-3.5 h-3.5" /> },
+  { id: 'bgd_mail', label: '[A2] Báo BGĐ', sub: 'Gmail Escalate', x: 990, y: 84, color: '#EA4335', icon: <Send className="w-3.5 h-3.5" /> },
 
   // Branch B: 55-79
-  { id: 'mid_api', label: '[B] Tiềm năng', sub: 'POST NetViet HR', x: 834, y: 168, color: '#0EA5E9', icon: <Database className="w-4 h-4" /> },
-  { id: 'mid_wait', label: '[B] Wait 48h', sub: 'SLA Timer', x: 1004, y: 168, color: '#6366F1', icon: <Clock className="w-4 h-4" /> },
-  { id: 'mid_sla', label: '[B] Nhắc HCNS', sub: 'SLA Alert Mail', x: 1170, y: 168, color: '#EA4335', icon: <Send className="w-4 h-4" /> },
+  { id: 'mid_api', label: '[B] Tiềm năng', sub: 'POST NetViet HR', x: 708, y: 158, color: '#0EA5E9', icon: <Database className="w-3.5 h-3.5" /> },
+  { id: 'mid_wait', label: '[B] Wait 48h', sub: 'SLA Timer', x: 850, y: 158, color: '#6366F1', icon: <Clock className="w-3.5 h-3.5" /> },
+  { id: 'mid_sla', label: '[B] Nhắc HCNS', sub: 'SLA Alert Mail', x: 990, y: 158, color: '#EA4335', icon: <Send className="w-3.5 h-3.5" /> },
 
   // Branch C: < 55
-  { id: 'if3', label: 'IF 3: Vị trí khác?', sub: 'Alt Job Match', x: 834, y: 268, color: '#10B981', icon: <GitBranch className="w-4 h-4" /> },
-  { id: 'alt_mail', label: '[C1] Gợi ý vị trí', sub: 'Gmail Reply', x: 1004, y: 268, color: '#A855F7', icon: <Send className="w-4 h-4" /> },
+  { id: 'if3', label: 'IF 3: Vị trí khác?', sub: 'Alt Job Match', x: 708, y: 248, color: '#10B981', icon: <GitBranch className="w-3.5 h-3.5" /> },
+  { id: 'alt_mail', label: '[C1] Gợi ý vị trí', sub: 'Gmail Reply', x: 850, y: 248, color: '#A855F7', icon: <Send className="w-3.5 h-3.5" /> },
 
   // Offer Onboard shortcut
-  { id: 'onboard_api', label: '[OFFER] Tạo NV', sub: 'POST /onboard', x: 504, y: 298, color: '#EE4D2D', icon: <UserPlus className="w-4 h-4" /> },
-  { id: 'onboard_mail', label: '[OFFER] Welcome', sub: 'Send Pass@123', x: 674, y: 298, color: '#10B981', icon: <Send className="w-4 h-4" /> },
+  { id: 'onboard_api', label: '[OFFER] Tạo NV', sub: 'POST /onboard', x: 428, y: 274, color: '#EE4D2D', icon: <UserPlus className="w-3.5 h-3.5" /> },
+  { id: 'onboard_mail', label: '[OFFER] Welcome', sub: 'Send Pass@123', x: 566, y: 274, color: '#10B981', icon: <Send className="w-3.5 h-3.5" /> },
 ];
 
 const EDGES: [string, string][] = [
@@ -286,35 +288,35 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
   const selectedNodeMeta = NODES.find(n => n.id === selectedNodeId) || NODES[0];
 
   return (
-    <div className="bg-[#0F141E] text-slate-100 flex flex-col">
-      {/* Top n8n Style Control Bar */}
-      <div className="px-4 py-3 bg-[#171E2C] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white text-slate-900 flex flex-col">
+      {/* Top n8n Light-Mode Editor Header */}
+      <div className="px-4 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 flex-wrap">
-          <span className="px-2 py-0.5 rounded bg-[#EE4D2D]/20 text-[#FF7A59] border border-[#EE4D2D]/40 text-[11px] font-mono font-bold">
-            n8n v1.80.3 · Live Simulator
+          <span className="px-2.5 py-0.5 rounded-md bg-[#EE4D2D]/10 text-[#EE4D2D] border border-[#EE4D2D]/30 text-[11px] font-mono font-extrabold">
+            n8n v1.80.3 · Editor
           </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             3 Workflows Active
           </span>
-          <span className="text-xs text-slate-400 hidden sm:inline">
-            · {scenario.candidateName} ({scenario.position})
+          <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+            · <strong className="text-slate-800">{scenario.candidateName}</strong> ({scenario.position})
           </span>
         </div>
 
         <button
           type="button"
           onClick={handleRun}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EE4D2D] hover:bg-[#d94326] text-white text-xs font-bold shadow-md shadow-orange-600/30 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EE4D2D] hover:bg-[#d94326] text-white text-xs font-bold shadow-xs shadow-orange-600/20 transition-all cursor-pointer"
         >
           {isRunning ? <RotateCcw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-white" />}
           <span>{language === 'en' ? 'Run Workflow Simulation' : 'Chạy mô phỏng luồng n8n'}</span>
         </button>
       </div>
 
-      {/* Interactive Scenario Selector Pills */}
-      <div className="px-4 py-2.5 bg-[#131926] border-b border-slate-800/80 flex items-center gap-2 overflow-x-auto">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+      {/* Interactive Scenario Selector Pills (Light Mode) */}
+      <div className="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0">
           {language === 'en' ? 'Demo Cases:' : 'Chọn tình huống Demo:'}
         </span>
         {DEMO_SCENARIOS.map((sc) => {
@@ -326,144 +328,135 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
               onClick={() => handleSelectScenario(sc.id)}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
                 active
-                  ? 'bg-slate-800 text-white border-[#EE4D2D] shadow-xs'
-                  : 'bg-slate-900/70 text-slate-400 border-slate-700/80 hover:text-slate-200 hover:border-slate-500'
+                  ? 'bg-white text-slate-900 border-[#EE4D2D] ring-1 ring-[#EE4D2D]/25 shadow-xs'
+                  : 'bg-white/70 text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-300'
               }`}
             >
               <span>{language === 'en' ? sc.labelEn : sc.labelVi}</span>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] border ${sc.badgeColor}`}>{sc.badge}</span>
+              <span className={`px-1.5 py-0.5 rounded text-[10px] border font-semibold ${sc.badgeColor}`}>{sc.badge}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Main Split: n8n Dotted Canvas + Right JSON/Email Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: n8n Dotted Canvas */}
-        <div
-          className="lg:col-span-8 overflow-x-auto p-4 relative"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(148,163,184,0.18) 1px, transparent 1px)',
-            backgroundSize: '18px 18px',
-          }}
-        >
-          <div className="relative" style={{ width: '1340px', height: '375px' }}>
-            {/* SVG Edges */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none">
-              {EDGES.map(([fromId, toId], idx) => {
-                const a = NODES.find(n => n.id === fromId);
-                const b = NODES.find(n => n.id === toId);
-                if (!a || !b) return null;
-                // Only draw trigger->gemini shortcut for offer-onboard scenario
-                if (fromId === 'trigger' && toId === 'gemini' && scenario.id !== 'offer-onboard') return null;
-                const x1 = a.x + 136;
-                const y1 = a.y + 28;
-                const x2 = b.x;
-                const y2 = b.y + 28;
-                const mx = (x1 + x2) / 2;
-                const isEdgeActive =
-                  visitedSet.has(fromId) &&
-                  visitedSet.has(toId) &&
-                  scenario.activePath.indexOf(toId) === scenario.activePath.indexOf(fromId) + 1;
-                return (
+      {/* Full-Width n8n Light Dotted Canvas (Nothing covering the workflow!) */}
+      <div
+        className="w-full overflow-x-auto p-4 sm:p-5 bg-white relative"
+        style={{
+          backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+        }}
+      >
+        <div className="relative mx-auto" style={{ width: '1128px', height: '350px' }}>
+          {/* SVG Edges */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none">
+            {EDGES.map(([fromId, toId], idx) => {
+              const a = NODES.find(n => n.id === fromId);
+              const b = NODES.find(n => n.id === toId);
+              if (!a || !b) return null;
+              if (fromId === 'trigger' && toId === 'gemini' && scenario.id !== 'offer-onboard') return null;
+              const x1 = a.x + NODE_WIDTH;
+              const y1 = a.y + 26;
+              const x2 = b.x;
+              const y2 = b.y + 26;
+              const mx = (x1 + x2) / 2;
+              const isEdgeActive =
+                visitedSet.has(fromId) &&
+                visitedSet.has(toId) &&
+                scenario.activePath.indexOf(toId) === scenario.activePath.indexOf(fromId) + 1;
+              return (
+                <g key={idx}>
                   <path
-                    key={idx}
                     d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
                     fill="none"
-                    stroke={isEdgeActive ? '#10B981' : '#334155'}
-                    strokeWidth={isEdgeActive ? 2.5 : 1.5}
+                    stroke={isEdgeActive ? '#10B981' : '#CBD5E1'}
+                    strokeWidth={isEdgeActive ? 2.5 : 1.75}
                     strokeDasharray={isEdgeActive ? '6 3' : undefined}
                   />
-                );
-              })}
-            </svg>
-
-            {/* n8n Nodes */}
-            {NODES.map((node) => {
-              const isVisited = visitedSet.has(node.id);
-              const isSelected = selectedNodeId === node.id;
-              const out = scenario.nodeOutputs[node.id];
-              return (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => out && setSelectedNodeId(node.id)}
-                  style={{ left: `${node.x}px`, top: `${node.y}px`, width: '136px' }}
-                  className={`absolute rounded-xl p-2 text-left transition-all border cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#1E293B] border-[#EE4D2D] ring-2 ring-[#EE4D2D]/40 shadow-lg'
-                      : isVisited
-                        ? 'bg-[#1A2436] border-emerald-500/70 shadow-md shadow-emerald-950/50'
-                        : 'bg-[#141B29]/80 border-slate-700/70 opacity-45 hover:opacity-80'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0"
-                      style={{ backgroundColor: node.color }}
-                    >
-                      {node.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-bold text-white truncate">{node.label}</div>
-                      <div className="text-[10px] text-slate-400 truncate">{node.sub}</div>
-                    </div>
-                  </div>
-                  {isVisited && out && (
-                    <div className="mt-1.5 flex items-center justify-between text-[9.5px] font-mono text-emerald-400">
-                      <span className="inline-flex items-center gap-0.5">
-                        <CheckCircle2 className="w-3 h-3" /> OK
-                      </span>
-                      <span>{out.ms}ms</span>
-                    </div>
-                  )}
-                </button>
+                  <circle cx={x1} cy={y1} r={3} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
+                  <circle cx={x2} cy={y2} r={3} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
+                </g>
               );
             })}
+          </svg>
+
+          {/* n8n Light-Mode Nodes */}
+          {NODES.map((node) => {
+            const isVisited = visitedSet.has(node.id);
+            const isSelected = selectedNodeId === node.id;
+            const out = scenario.nodeOutputs[node.id];
+            return (
+              <button
+                key={node.id}
+                type="button"
+                onClick={() => out && setSelectedNodeId(node.id)}
+                style={{ left: `${node.x}px`, top: `${node.y}px`, width: `${NODE_WIDTH}px` }}
+                className={`absolute rounded-xl p-2 text-left transition-all border cursor-pointer ${
+                  isSelected
+                    ? 'bg-white border-[#EE4D2D] ring-2 ring-[#EE4D2D]/25 shadow-md z-10'
+                    : isVisited
+                      ? 'bg-white border-emerald-500 shadow-sm hover:shadow-md'
+                      : 'bg-white/90 border-slate-200 opacity-55 hover:opacity-90 shadow-2xs'
+                }`}
+              >
+                <div className="flex items-center gap-1.5">
+                  <div
+                    className="w-6 h-6 rounded-lg flex items-center justify-center text-white shrink-0 shadow-2xs"
+                    style={{ backgroundColor: node.color }}
+                  >
+                    {node.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10.5px] font-extrabold text-slate-900 truncate">{node.label}</div>
+                    <div className="text-[9.5px] text-slate-500 truncate font-medium">{node.sub}</div>
+                  </div>
+                </div>
+                {isVisited && out && (
+                  <div className="mt-1.5 pt-1 border-t border-slate-100 flex items-center justify-between text-[9px] font-mono font-bold text-emerald-600">
+                    <span className="inline-flex items-center gap-0.5">
+                      <CheckCircle2 className="w-2.5 h-2.5" /> OK
+                    </span>
+                    <span>{out.ms}ms</span>
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Compact Node Output & Email Inspector (Below Canvas, Light Theme) */}
+      <div className="bg-slate-50/80 border-t border-slate-200 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80">
+          <div className="flex items-center gap-2">
+            <Terminal className="w-4 h-4 text-[#EE4D2D]" />
+            <span className="text-xs font-extrabold text-slate-900">{selectedNodeMeta.label}</span>
+            <span className="text-[11px] text-slate-500">
+              — {language === 'en' ? 'Click any green node above to inspect output' : 'Bấm vào bất kỳ node xanh nào phía trên để xem dữ liệu đầu ra'}
+            </span>
           </div>
+          {activeOutput && (
+            <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono font-bold">
+              Executed in {activeOutput.ms}ms
+            </span>
+          )}
         </div>
 
-        {/* Right: Live Node JSON & Email Preview Inspector */}
-        <div className="lg:col-span-4 bg-[#141A26] border-t lg:border-t-0 lg:border-l border-slate-800 p-4 flex flex-col gap-3">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-            <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-[#EE4D2D]" />
-              <div>
-                <div className="text-xs font-bold text-white">{selectedNodeMeta.label}</div>
-                <div className="text-[11px] text-slate-400">
-                  {language === 'en' ? 'Click any green node to inspect' : 'Bấm vào bất kỳ node xanh nào để xem data'}
-                </div>
-              </div>
-            </div>
-            {activeOutput && (
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
-                {activeOutput.ms}ms
-              </span>
-            )}
-          </div>
-
-          {activeOutput && (
-            <>
-              <div className="p-2.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs text-slate-200 font-medium">
-                {activeOutput.summary}
-              </div>
-
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                  Output JSON Payload
-                </div>
-                <pre className="p-3 rounded-lg bg-[#0B0F17] border border-slate-800 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-44 leading-relaxed">
-                  {JSON.stringify(activeOutput.json, null, 2)}
-                </pre>
+        {activeOutput && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            {/* Left: Summary + Optional Gmail Preview */}
+            <div className="lg:col-span-6 space-y-3">
+              <div className="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 font-medium leading-relaxed shadow-2xs">
+                <strong className="text-slate-900">Action:</strong> {activeOutput.summary}
               </div>
 
               {activeOutput.emailPreview && (
-                <div className="p-3 rounded-lg bg-white text-slate-800 border border-slate-200 text-xs space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#EE4D2D]">
+                <div className="p-3 rounded-xl bg-white text-slate-800 border border-slate-200 text-xs space-y-1.5 shadow-2xs">
+                  <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase text-[#EE4D2D]">
                     <Mail className="w-3.5 h-3.5" /> Gmail Output Preview
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    To: <strong className="text-slate-800">{activeOutput.emailPreview.to}</strong>
+                    To: <strong className="text-slate-900">{activeOutput.emailPreview.to}</strong>
                   </div>
                   <div className="font-bold text-slate-900">{activeOutput.emailPreview.subject}</div>
                   <div className="text-[11.5px] text-slate-600 whitespace-pre-line leading-relaxed border-t border-slate-100 pt-1.5">
@@ -471,9 +464,19 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
                   </div>
                 </div>
               )}
-            </>
-          )}
-        </div>
+            </div>
+
+            {/* Right: Light-Theme Output JSON Payload */}
+            <div className="lg:col-span-6">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Output JSON Payload
+              </div>
+              <pre className="p-3 rounded-xl bg-white border border-slate-200 text-[11px] font-mono text-slate-800 overflow-x-auto max-h-44 leading-relaxed shadow-2xs">
+                {JSON.stringify(activeOutput.json, null, 2)}
+              </pre>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
