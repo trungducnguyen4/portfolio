@@ -35,7 +35,6 @@ export const initialPortfolioDataEn: PortfolioData = {
     diplomaCover: "/images/tdtu-diploma-cover.jpg",
     honors: [
       "Graduated with Honors in Software Engineering (GPA 8.34/10)",
-      "Strong foundational mastery with top results in Database Systems, Software Architecture, and Advanced Programming",
       "Proactively explored and integrated modern AI tooling to accelerate coding, debugging, and project delivery"
     ],
     activity: {

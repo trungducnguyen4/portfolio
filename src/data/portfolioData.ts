@@ -35,7 +35,6 @@ export const initialPortfolioData: PortfolioData = {
     diplomaCover: "/images/tdtu-diploma-cover.jpg",
     honors: [
       "Tốt nghiệp loại Giỏi chuyên ngành Kỹ thuật Phần mềm (GPA 8.34/10)",
-      "Nắm vững kiến thức nền tảng và đạt kết quả tốt ở các môn Cơ sở dữ liệu, Kiến trúc phần mềm, Lập trình nâng cao",
       "Chủ động tìm hiểu và ứng dụng các công cụ AI hỗ trợ viết code, tìm lỗi và hoàn thiện đồ án học tập"
     ],
     activity: {

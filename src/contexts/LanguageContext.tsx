@@ -164,7 +164,7 @@ export const translations: Record<Language, Translations> = {
   vi: {
     // Nav
     navAbout: 'Giới thiệu',
-    navLiveDemo: 'Demo Tương tác',
+    navLiveDemo: 'Dự án Tiêu biểu',
     navEducation: 'Học vấn',
     navAgentic: 'Agentic Workflow',
     navPrs: 'PRs',
@@ -185,8 +185,8 @@ export const translations: Record<Language, Translations> = {
     heroMascotSpeech: 'Software Engineer đam mê lập trình Backend vững chắc, kiến trúc phân tán & ứng dụng AI Agent thực tiễn.',
 
     // Interactive Live Showcase
-    liveDemoBadge: 'Interactive Screen-in-Screen · Trải nghiệm Trực tiếp',
-    liveDemoTitle: 'Tương tác Trực tiếp với Sản phẩm (Live Sandbox)',
+    liveDemoBadge: 'Dự án Tiêu biểu · Global Case Study & Interactive Demo',
+    liveDemoTitle: 'Dự án Tiêu biểu (Case Study & Live Sandbox)',
     liveDemoSubtitle:
       'Thay vì chỉ đọc mô tả và xem ảnh tĩnh, bạn có thể bấm thao tác trực tiếp ngay bên trong giao diện mô phỏng chuẩn của ExamTrust (Trang Analyze & Tạo câu hỏi AI) và NetViet HR Pro (Dashboard + GPS Radar + Chatbot AI Copilot).',
 
@@ -322,7 +322,7 @@ export const translations: Record<Language, Translations> = {
   en: {
     // Nav
     navAbout: 'About',
-    navLiveDemo: 'Interactive Demo',
+    navLiveDemo: 'Featured Projects',
     navEducation: 'Education',
     navAgentic: 'Agentic Workflow',
     navPrs: 'PRs',
@@ -343,8 +343,8 @@ export const translations: Record<Language, Translations> = {
     heroMascotSpeech: 'Software Engineer passionate about resilient Backend systems, distributed architecture & practical AI Agents.',
 
     // Interactive Live Showcase
-    liveDemoBadge: 'Interactive Screen-in-Screen · Live Product Sandbox',
-    liveDemoTitle: 'Interact Directly with Flagship Products',
+    liveDemoBadge: 'Featured Projects · Global Case Study & Interactive Demo',
+    liveDemoTitle: 'Featured Projects (Case Study & Live Sandbox)',
     liveDemoSubtitle:
       'Instead of reading static screenshots, test core flows directly inside embedded Screen-in-Screen windows for ExamTrust (Exam Analytics & AI Question Generator) and NetViet HR Pro (Operations Dashboard + GPS Radar + AI Copilot Chatbot).',
 
