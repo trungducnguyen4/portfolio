@@ -108,6 +108,9 @@ const AppContent: React.FC = () => {
       const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
+        if (language === 'vi' && parsed?.profile?.bio?.startsWith('Kỹ sư phần mềm')) {
+          parsed.profile.bio = defaultData.profile.bio;
+        }
         setData({
           ...defaultData,
           ...parsed,
@@ -198,54 +201,56 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 transition-colors duration-300">
-      {/* Navigation */}
+      {/* Left Sidebar Navigation (Desktop) & Mobile Drawer */}
       <Navbar
         onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
 
-      {/* Main Content */}
-      <main>
-        <Hero
+      {/* Main Content + Footer offset for Desktop Left Sidebar & Mobile Top Bar */}
+      <div className="lg:pl-64 pt-14 lg:pt-0">
+        <main>
+          <Hero
+            profile={data.profile}
+            onOpenCustomizer={() => setIsCustomizerOpen(true)}
+          />
+
+          <InteractiveShowcaseSection
+            activeProject={activeDemoProject}
+            examTrustScreen={examTrustSubScreen}
+            onSelectProject={handleSelectDemoProject}
+          />
+
+          <Education
+            education={data.education}
+            onOpenMediaModal={handleOpenMedia}
+            onLaunchDemo={handleLaunchDemoAndScroll}
+          />
+
+          <AgenticWorkflowSection
+            data={data.agenticWorkflow || defaultData.agenticWorkflow}
+            onOpenMediaModal={handleOpenMedia}
+          />
+
+          <TimelineSection
+            experiences={data.experiences}
+            onOpenMediaModal={handleOpenMedia}
+            onOpenCustomizer={() => setIsCustomizerOpen(true)}
+            onLaunchDemo={handleLaunchDemoAndScroll}
+          />
+
+          <AchievementsSection
+            certifications={data.certifications || defaultData.certifications}
+            activities={data.activities || defaultData.activities}
+            highSchoolAchievement={data.highSchoolAchievement || defaultData.highSchoolAchievement}
+            onOpenMediaModal={handleOpenMedia}
+          />
+        </main>
+
+        {/* Footer */}
+        <Footer
           profile={data.profile}
-          onOpenCustomizer={() => setIsCustomizerOpen(true)}
         />
-
-        <InteractiveShowcaseSection
-          activeProject={activeDemoProject}
-          examTrustScreen={examTrustSubScreen}
-          onSelectProject={handleSelectDemoProject}
-        />
-
-        <Education
-          education={data.education}
-          onOpenMediaModal={handleOpenMedia}
-          onLaunchDemo={handleLaunchDemoAndScroll}
-        />
-
-        <AgenticWorkflowSection
-          data={data.agenticWorkflow || defaultData.agenticWorkflow}
-          onOpenMediaModal={handleOpenMedia}
-        />
-
-        <TimelineSection
-          experiences={data.experiences}
-          onOpenMediaModal={handleOpenMedia}
-          onOpenCustomizer={() => setIsCustomizerOpen(true)}
-          onLaunchDemo={handleLaunchDemoAndScroll}
-        />
-
-        <AchievementsSection
-          certifications={data.certifications || defaultData.certifications}
-          activities={data.activities || defaultData.activities}
-          highSchoolAchievement={data.highSchoolAchievement || defaultData.highSchoolAchievement}
-          onOpenMediaModal={handleOpenMedia}
-        />
-      </main>
-
-      {/* Footer */}
-      <Footer
-        profile={data.profile}
-      />
+      </div>
 
       {/* Video / Image Lightbox Modal */}
       <MediaModal

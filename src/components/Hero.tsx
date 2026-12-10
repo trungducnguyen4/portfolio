@@ -14,7 +14,7 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-red-50/50 via-white to-white">
+    <section id="about" className="relative pt-10 lg:pt-16 pb-20 overflow-hidden bg-gradient-to-b from-red-50/50 via-white to-white">
       {/* Background Decorative Accents */}
       <div className="absolute top-12 left-1/3 w-96 h-96 bg-red-100/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
       <div className="absolute top-36 right-1/4 w-80 h-80 bg-slate-200/40 rounded-full blur-3xl pointer-events-none -z-10"></div>

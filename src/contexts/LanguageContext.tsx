@@ -195,7 +195,7 @@ export const translations: Record<Language, Translations> = {
     eduTitle: 'Quá trình Đào tạo & Nền tảng Học thuật',
     eduSubtitle: 'Được đào tạo chính quy, bài bản với nền tảng kỹ thuật phần mềm vững vàng và tư duy logic tự nhiên sắc bén.',
     eduBtnDiploma: 'Xem Bằng Tốt nghiệp',
-    eduModalDiplomaTitle: 'Bìa Bằng Tốt nghiệp Kỹ sư — ĐH Tôn Đức Thắng (TDTU)',
+    eduModalDiplomaTitle: 'Bìa Bằng Tốt nghiệp Cử nhân — ĐH Tôn Đức Thắng (TDTU)',
     eduGpaLabel: 'Điểm GPA Toàn khóa',
     eduClassLabel: 'Xếp loại Tốt nghiệp',
     eduHonorsHighlights: 'Điểm nổi bật & Năng lực Đào tạo',

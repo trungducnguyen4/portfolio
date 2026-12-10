@@ -5,7 +5,7 @@ export const initialPortfolioData: PortfolioData = {
     name: "Trung Đức",
     title: "AI-Augmented Software Engineer",
     tagline: "Xây dựng hệ thống phần mềm doanh nghiệp & AI Agent cấp Production với kiến trúc Serverless hiệu năng cao và chi phí tối ưu",
-    bio: "Kỹ sư phần mềm tốt nghiệp loại Giỏi Đại học Tôn Đức Thắng (GPA 8.34). Đam mê ứng dụng các công cụ AI thế hệ mới (Cursor, Claude, Antigravity, LLM Integration) kết hợp nền tảng kỹ thuật phần mềm vững chắc và kiến trúc Multi-Provider AI Gateway, Agentic Tools để giải quyết bài toán nghiệp vụ doanh nghiệp, tối ưu hóa năng suất lập trình và bàn giao sản phẩm nhanh chóng, chuẩn xác.",
+    bio: "Cử nhân Kỹ thuật phần mềm tốt nghiệp loại Giỏi Đại học Tôn Đức Thắng (GPA 8.34). Đam mê ứng dụng các công cụ AI thế hệ mới (Cursor, Claude, Antigravity, LLM Integration) kết hợp nền tảng kỹ thuật phần mềm vững chắc và kiến trúc Multi-Provider AI Gateway, Agentic Tools để giải quyết bài toán nghiệp vụ doanh nghiệp, tối ưu hóa năng suất lập trình và bàn giao sản phẩm nhanh chóng, chuẩn xác.",
     status: "Sẵn sàng đón nhận cơ hội việc làm mới",
     location: "TP. Hồ Chí Minh, Việt Nam",
     email: "nguyentrungduc.forwork@gmail.com",
