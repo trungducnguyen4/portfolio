@@ -1,94 +1,302 @@
-import React from 'react';
-import { Sparkles, Mail } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  Sparkles,
+  Mail,
+  User,
+  GraduationCap,
+  GitPullRequest,
+  Briefcase,
+  Award,
+  Menu,
+  X,
+  MousePointerClick,
+} from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface NavbarProps {
   onOpenCustomizer?: () => void;
 }
 
+const SECTION_IDS = [
+  'about',
+  'live-demo',
+  'education',
+  'agentic-workflow',
+  'experience',
+  'achievements',
+  'contact',
+] as const;
+
+type SectionId = (typeof SECTION_IDS)[number];
+
 export const Navbar: React.FC<NavbarProps> = () => {
   const { language, setLanguage, t } = useLanguage();
+  const [activeSection, setActiveSection] = useState<SectionId>('about');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-white/90 border-b border-slate-200/80 transition-colors shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Brand */}
-          <a href="#" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 to-red-700 flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-red-500/25 group-hover:scale-105 transition-transform shrink-0">
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > 0 && scrollBottom >= docHeight - 60) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const offsetThreshold = 180;
+      let current: SectionId = 'about';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offsetThreshold) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveSection();
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
+
+  const navItems: Array<{
+    id: SectionId;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+    badge?: string;
+    liveDot?: boolean;
+  }> = [
+    { id: 'about', label: t('navAbout'), icon: User },
+    { id: 'live-demo', label: t('navLiveDemo'), icon: MousePointerClick, liveDot: true },
+    { id: 'education', label: t('navEducation'), icon: GraduationCap },
+    { id: 'agentic-workflow', label: t('navAgentic'), icon: GitPullRequest, badge: t('navPrs') },
+    { id: 'experience', label: t('navExperience'), icon: Briefcase },
+    { id: 'achievements', label: t('navAchievements'), icon: Award },
+    { id: 'contact', label: t('navContact'), icon: Mail },
+  ];
+
+  const handleNavClick = (id: SectionId) => {
+    setActiveSection(id);
+    setMobileMenuOpen(false);
+  };
+
+  const renderSidebarBody = () => (
+    <div className="flex flex-col h-full justify-between">
+      <div>
+        {/* Brand Header */}
+        <div className="p-5 border-b border-slate-100">
+          <a
+            href="#about"
+            onClick={() => handleNavClick('about')}
+            className="flex items-center gap-3 group"
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-red-700 flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-red-500/25 group-hover:scale-105 transition-transform shrink-0">
               TĐ
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-slate-900 group-hover:text-red-600 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+              <div className="font-extrabold text-slate-900 group-hover:text-red-600 transition-colors flex items-center gap-1.5 text-sm">
                 <span>Trung Đức</span>
-                <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">
-                  <Sparkles className="w-2.5 h-2.5 mr-1 text-red-600" />
-                  AI Engineer
-                </span>
               </div>
-              <div className="text-[11px] text-slate-500 font-medium whitespace-nowrap">TDTU · SWE (8.34)</div>
+              <div className="text-[11px] text-slate-500 font-medium truncate">
+                TDTU · Cử nhân SWE (8.34)
+              </div>
             </div>
           </a>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-4 text-[13px] font-semibold text-slate-700 shrink-0">
-            <a href="#about" className="hover:text-red-600 transition-colors px-1.5 py-1 whitespace-nowrap">{t('navAbout')}</a>
-            <a href="#live-demo" className="hover:text-red-600 transition-colors px-2.5 py-1 rounded-lg bg-red-50/80 text-red-700 border border-red-200 flex items-center gap-1.5 whitespace-nowrap">
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-              <span>{t('navLiveDemo')}</span>
-            </a>
-            <a href="#education" className="hover:text-red-600 transition-colors px-1.5 py-1 whitespace-nowrap">{t('navEducation')}</a>
-            <a href="#agentic-workflow" className="hover:text-red-600 transition-colors px-1.5 py-1 flex items-center gap-1 whitespace-nowrap">
-              <span>{t('navAgentic')}</span>
-              <span className="text-[10px] font-black bg-red-50 text-red-700 px-1.5 py-0.5 rounded-full border border-red-200">{t('navPrs')}</span>
-            </a>
-            <a href="#experience" className="hover:text-red-600 transition-colors px-1.5 py-1 whitespace-nowrap">{t('navExperience')}</a>
-            <a href="#achievements" className="hover:text-red-600 transition-colors px-1.5 py-1 whitespace-nowrap">{t('navAchievements')}</a>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Language Switcher Toggle */}
-            <div className="flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-300/80 text-xs font-bold shadow-2xs shrink-0">
-              <button
-                type="button"
-                onClick={() => setLanguage('vi')}
-                className={`px-2 py-1 rounded-lg transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
-                  language === 'vi'
-                    ? 'bg-red-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-950'
-                }`}
-                title="Tiếng Việt"
-              >
-                <span>🇻🇳</span>
-                <span className="text-[11px]">VI</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-2 py-1 rounded-lg transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
-                  language === 'en'
-                    ? 'bg-red-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-950'
-                }`}
-                title="English"
-              >
-                <span>🇬🇧</span>
-                <span className="text-[11px]">EN</span>
-              </button>
-            </div>
-
-            {/* Contact CTA */}
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white hover:bg-red-700 transition-all shadow-md shadow-red-600/25 hover:scale-105 whitespace-nowrap shrink-0"
-            >
-              <Mail className="w-3.5 h-3.5 shrink-0" />
-              <span>{t('navContact')}</span>
-            </a>
+          <div className="mt-3 inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-700 border border-red-200/80">
+            <Sparkles className="w-3 h-3 mr-1.5 text-red-600 shrink-0" />
+            AI-Augmented Engineer
           </div>
         </div>
+
+        {/* Scroll-Spy Navigation Links */}
+        <nav className="p-3 space-y-1" aria-label="Sidebar Navigation">
+          <div className="px-3 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            {language === 'en' ? 'Navigation' : 'Điều hướng'}
+          </div>
+
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-[13px] font-bold transition-all duration-200 group ${
+                  isActive
+                    ? 'bg-red-50 text-red-700 border border-red-200/90 shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 border border-transparent'
+                }`}
+              >
+                {/* Left Active Highlight Bar */}
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-red-600" />
+                )}
+
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon
+                    className={`w-4 h-4 shrink-0 transition-colors ${
+                      isActive ? 'text-red-600' : 'text-slate-400 group-hover:text-slate-700'
+                    }`}
+                  />
+                  <span className="truncate">{item.label}</span>
+                </span>
+
+                {item.liveDot && (
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-black bg-red-600 text-white shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    LIVE
+                  </span>
+                )}
+
+                {item.badge && (
+                  <span
+                    className={`text-[10px] font-black px-1.5 py-0.5 rounded-full border shrink-0 ${
+                      isActive
+                        ? 'bg-red-600 text-white border-red-600'
+                        : 'bg-red-50 text-red-700 border-red-200'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </a>
+            );
+          })}
+        </nav>
       </div>
-    </nav>
+
+      {/* Bottom Controls: Language Switcher + Contact CTA */}
+      <div className="p-4 border-t border-slate-100 space-y-3 bg-slate-50/70">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-bold text-slate-500">
+            {language === 'en' ? 'Language' : 'Ngôn ngữ'}
+          </span>
+          <div className="flex items-center rounded-xl bg-white p-0.5 border border-slate-200 text-xs font-bold shadow-2xs">
+            <button
+              type="button"
+              onClick={() => setLanguage('vi')}
+              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
+                language === 'vi'
+                  ? 'bg-red-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-950'
+              }`}
+              title="Tiếng Việt"
+            >
+              <span>🇻🇳</span>
+              <span className="text-[11px]">VI</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 cursor-pointer ${
+                language === 'en'
+                  ? 'bg-red-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-950'
+              }`}
+              title="English"
+            >
+              <span>🇬🇧</span>
+              <span className="text-[11px]">EN</span>
+            </button>
+          </div>
+        </div>
+
+        <a
+          href="#contact"
+          onClick={() => handleNavClick('contact')}
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-600 text-white hover:bg-red-700 transition-all shadow-md shadow-red-600/20"
+        >
+          <Mail className="w-3.5 h-3.5 shrink-0" />
+          <span>{t('navContact')}</span>
+        </a>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Fixed Left Sidebar */}
+      <aside className="hidden lg:block fixed top-0 left-0 bottom-0 w-64 z-40 bg-white/95 backdrop-blur-md border-r border-slate-200/90 shadow-xs">
+        {renderSidebarBody()}
+      </aside>
+
+      {/* Mobile / Tablet Compact Top Bar */}
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-14 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 flex items-center justify-between shadow-2xs">
+        <a
+          href="#about"
+          onClick={() => handleNavClick('about')}
+          className="flex items-center gap-2.5"
+        >
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-red-600 to-red-700 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+            TĐ
+          </div>
+          <div>
+            <div className="text-sm font-extrabold text-slate-900 leading-tight">Trung Đức</div>
+            <div className="text-[10px] text-slate-500 font-medium">TDTU · Cử nhân SWE (8.34)</div>
+          </div>
+        </a>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'vi' ? 'en' : 'vi')}
+            className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer"
+          >
+            {language === 'vi' ? '🇻🇳 VI' : '🇬🇧 EN'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 cursor-pointer"
+            aria-label="Mở menu điều hướng"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Slide-Over Sidebar Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            className="w-64 max-w-[82vw] h-full bg-white shadow-2xl border-r border-slate-200 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute top-4 right-3 p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer"
+              aria-label="Đóng menu"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            {renderSidebarBody()}
+          </div>
+        </div>
+      )}
+    </>
   );
 };
