@@ -256,7 +256,7 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
                     </div>
 
                     <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                      {stage.desc}
+                      <RichText text={stage.desc} />
                     </p>
 
                     {/* Core Action Items */}
@@ -269,42 +269,10 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
                           {stage.actionItems.map((act, aIdx) => (
                             <li key={aIdx} className="flex items-start gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-red-600 mt-1.5 flex-shrink-0" />
-                              <span>{act}</span>
+                              <span><RichText text={act} /></span>
                             </li>
                           ))}
                         </ul>
-                      </div>
-                    )}
-
-                    {/* CONCRETE MARKDOWN GUIDE FILES SECTION */}
-                    {stage.createdFiles && stage.createdFiles.length > 0 && (
-                      <div className="pt-3 border-t border-slate-200 space-y-2">
-                        <div className="flex items-center gap-1.5 text-[11px] font-black text-slate-900 uppercase tracking-wider">
-                          <FileText className="w-3.5 h-3.5 text-red-600" />
-                          <span>{t('workflowCreatedFiles')}</span>
-                        </div>
-                        <div className="space-y-1.5">
-                          {stage.createdFiles.map((f, fIdx) => (
-                            <div
-                              key={fIdx}
-                              className="p-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:border-red-200 transition-all text-left"
-                            >
-                              <div className="flex items-center justify-between gap-1 flex-wrap">
-                                <span className="font-mono text-[10.5px] font-bold text-red-700 bg-red-50/80 px-1.5 py-0.5 rounded border border-red-200/70 break-all">
-                                  {f.name}
-                                </span>
-                                {f.path && (
-                                  <span className="text-[9.5px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                                    {f.path}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-[11px] text-slate-600 mt-1 leading-snug font-normal">
-                                {f.desc}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
                       </div>
                     )}
                   </div>
