@@ -163,7 +163,7 @@ export interface Translations {
 export const translations: Record<Language, Translations> = {
   vi: {
     // Nav
-    navAbout: 'Giới thiệu',
+    navAbout: 'Giới thiệu & Học vấn',
     navLiveDemo: 'Dự án Tiêu biểu',
     navEducation: 'Học vấn',
     navAgentic: 'Agentic Workflow',
@@ -321,7 +321,7 @@ export const translations: Record<Language, Translations> = {
   },
   en: {
     // Nav
-    navAbout: 'About',
+    navAbout: 'About & Education',
     navLiveDemo: 'Featured Projects',
     navEducation: 'Education',
     navAgentic: 'Agentic Workflow',

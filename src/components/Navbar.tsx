@@ -3,7 +3,6 @@ import {
   Sparkles,
   Mail,
   User,
-  GraduationCap,
   GitPullRequest,
   Briefcase,
   Award,
@@ -23,7 +22,6 @@ const SECTION_IDS = [
   'project-examtrust',
   'project-netviet',
   'project-n8n-ats',
-  'education',
   'agentic-workflow',
   'experience',
   'achievements',
@@ -107,7 +105,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
     icon: React.ComponentType<{ className?: string }>;
     badge?: string;
   }> = [
-    { id: 'education', label: t('navEducation'), icon: GraduationCap },
     { id: 'agentic-workflow', label: t('navAgentic'), icon: GitPullRequest, badge: t('navPrs') },
     { id: 'experience', label: t('navExperience'), icon: Briefcase },
     { id: 'achievements', label: t('navAchievements'), icon: Award },
