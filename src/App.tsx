@@ -154,7 +154,13 @@ const AppContent: React.FC = () => {
     subScreen?: ExamTrustSubScreen
   ) => {
     handleSelectDemoProject(project, subScreen);
-    const el = document.getElementById('live-demo');
+    const targetId =
+      project === 'examtrust'
+        ? 'project-examtrust'
+        : project === 'netviet'
+          ? 'project-netviet'
+          : 'project-n8n-ats';
+    const el = document.getElementById(targetId) || document.getElementById('live-demo');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -218,6 +224,7 @@ const AppContent: React.FC = () => {
             activeProject={activeDemoProject}
             examTrustScreen={examTrustSubScreen}
             onSelectProject={handleSelectDemoProject}
+            onOpenMediaModal={handleOpenMedia}
           />
 
           <Education
