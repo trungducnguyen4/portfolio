@@ -126,30 +126,30 @@ const DEMO_SCENARIOS: DemoScenario[] = [
   },
   {
     id: 'alt-role',
-    labelVi: '4. Chưa khớp · Gợi ý vị trí khác',
-    labelEn: '4. Low Fit · Suggest Alt Role',
-    badge: 'Fit 46/100',
+    labelVi: '4. Chưa khớp · Wait 24h & Hard-Delete',
+    labelEn: '4. Low Fit · 24h Wait & Hard-Delete',
+    badge: 'Fit 38/100',
     badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
-    candidateName: 'Phạm Gia Bảo',
-    position: 'Performance Marketing → Video Editor',
-    fitScore: 46,
+    candidateName: 'Phạm Gia Bảo (Trùng SĐT · L2)',
+    position: 'Performance Marketing · Auto-Screen',
+    fitScore: 38,
     expectedSalary: '13.000.000 VNĐ',
     activePath: ['trigger', 'pdf', 'gemini', 'if1', 'switch', 'if3', 'alt_mail'],
     nodeOutputs: {
-      trigger: { ms: 40, summary: 'Nhận CV ứng tuyển Performance Marketing', json: { from: 'giabao.media@gmail.com', subject: 'Ứng tuyển Performance Marketing' } },
-      pdf: { ms: 170, summary: 'Trích xuất CV thiên về dựng phim & Premiere Pro', json: { pages: 2, extracted_chars: 980 } },
-      gemini: { ms: 630, summary: 'Fit 46/100 cho Ads, nhưng khớp vị trí Content Creator & Video Editor', json: { is_spam: false, is_valid_cv: true, name: 'Phạm Gia Bảo', ai_fit_score: 46, alt_position_suggested: 'Content Creator & Short-form Video Editor' } },
-      if1: { ms: 3, summary: 'TRUE — CV hợp lệ', json: { branch: 'true' } },
-      switch: { ms: 4, summary: 'Nhánh 2: Chưa phù hợp (< 55)', json: { matched_rule: 'Chưa phù hợp (<55)', ai_fit_score: 46 } },
-      if3: { ms: 4, summary: 'TRUE — Có vị trí khác phù hợp đang mở', json: { branch: 'true', alt_position_suggested: 'Content Creator & Short-form Video Editor' } },
+      trigger: { ms: 40, summary: 'Nhận CV ứng tuyển & chạy Transitive Duplicate Clustering (phát hiện trùng SĐT +84/09xx cụm L2)', json: { from: 'giabao.media@gmail.com', duplicate_count: 2, duplicate_match_type: 'phone', cluster_primary: true } },
+      pdf: { ms: 170, summary: 'Trích xuất CV — kiểm tra quy tắc cứng (min_hands_on_months < 12)', json: { pages: 2, extracted_chars: 980, hands_on_months: 4 } },
+      gemini: { ms: 630, summary: 'Fit 38/100 (<= 40) · Auto-Screen xếp hàng chờ từ chối qua n8n Wait 24h', json: { is_spam: false, is_valid_cv: true, name: 'Phạm Gia Bảo', ai_fit_score: 38, auto_screen_decision: 'auto_reject_pending', alt_position_suggested: 'Content Creator & Video Editor' } },
+      if1: { ms: 3, summary: 'TRUE — CV hợp lệ, gắn cờ cụm trùng lặp', json: { branch: 'true', duplicate_group_key: 'dup_0909888777' } },
+      switch: { ms: 4, summary: 'Nhánh 2: Chưa phù hợp (<= 40) → n8n Wait 24h', json: { matched_rule: 'Auto-Reject (<=40)', delay_hours: 24 } },
+      if3: { ms: 4, summary: 'Hết 24h Wait → Gửi mail cảm ơn & chạy Hard-Delete hồ sơ rác', json: { wait_completed: '24h', hard_delete_after_send: true } },
       alt_mail: {
         ms: 270,
-        summary: 'Gửi Gmail gợi ý chuyển hồ sơ sang vị trí Video Editor',
-        json: { ok: true, status: 'SENT' },
+        summary: 'Đã gửi Gmail gợi ý vị trí khác & Hard-Delete hồ sơ khỏi DB chính',
+        json: { ok: true, status: 'SENT', hard_deleted: true, audit_logged: true },
         emailPreview: {
           to: 'giabao.media@gmail.com',
-          subject: '[NetViet Marketing Pro] Gợi ý vị trí phù hợp hơn với hồ sơ của bạn',
-          body: 'Chào Phạm Gia Bảo,\nVị trí Performance Marketing hiện chưa thật sự khớp hoàn toàn, nhưng chúng tôi nhận thấy bạn rất phù hợp với vị trí Content Creator & Short-form Video Editor đang mở. Bạn có muốn chuyển hồ sơ sang vị trí này không?',
+          subject: '[NetViet Marketing Pro] Phản hồi hồ sơ & Gợi ý vị trí phù hợp hơn',
+          body: 'Chào Phạm Gia Bảo,\nCảm ơn bạn đã ứng tuyển. Hồ sơ hiện chưa khớp vị trí Performance Marketing nhưng rất tiềm năng cho mảng Content Creator & Video Editor. Hẹn gặp lại bạn ở cơ hội phù hợp hơn!',
         },
       },
     },
@@ -177,6 +177,32 @@ const DEMO_SCENARIOS: DemoScenario[] = [
           to: 'minhanh.mkt@gmail.com',
           subject: '[NetViet Marketing Pro] Chào mừng gia nhập & Thông tin tài khoản NetViet HR (NV260042)',
           body: 'Chào Nguyễn Minh Anh,\nChào mừng bạn gia nhập NetViet Marketing Pro! Tài khoản nội bộ đã được khởi tạo tự động:\n• Mã NV: NV260042\n• Mật khẩu mặc định: Pass@123 (bắt buộc đổi mật khẩu lần đầu).',
+        },
+      },
+    },
+  },
+  {
+    id: 'approval-sla',
+    labelVi: '6. Đơn Nghỉ/OT · Leo thang 24h/48h & Sync Công',
+    labelEn: '6. Leave/OT · 24h/48h Escalation & Attendance Sync',
+    badge: 'SLA 24h/48h',
+    badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
+    candidateName: 'Đơn nghỉ phép #LV-11 · 3 ngày công',
+    position: 'Leave / OT / WFH Auto-Escalation',
+    fitScore: 100,
+    expectedSalary: 'Auto Attendance Sync',
+    activePath: ['leave_hook', 'sla_wait', 'escalate_sync'],
+    nodeOutputs: {
+      leave_hook: { ms: 32, summary: 'Webhook nhận đơn Nghỉ phép / OT / WFH mới & gán mốc SLA 24h / 48h', json: { event: 'approval.submitted', entity: 'leave_requests', request_id: 11, working_dates: ['2026-12-11', '2026-12-12', '2026-12-14'], sla_remind_at: '+24h', sla_escalate_at: '+48h' } },
+      sla_wait: { ms: 12, summary: 'n8n Wait 24h (nhắc Leader duyệt) → 48h vẫn pending: kích hoạt Leo thang HCNS/BGĐ', json: { wait_stage: '48h_breach', escalation_level: 2, escalated_to: 'HCNS / BGĐ', audit_event: 'approval.auto_escalated' } },
+      escalate_sync: {
+        ms: 115,
+        summary: 'Leo thang duyệt chốt → Tự động đồng bộ bảng công (xóa cờ đi muộn 25p, bỏ qua Chủ nhật) & ghi leave_balance_ledger',
+        json: { ok: true, attendance_synced: 1, attendance_synced_days: 3, late_minutes_cleared: 25, ledger_delta: -3 },
+        emailPreview: {
+          to: 'hcns@netviet.vn, director@netviet.vn',
+          subject: '[Leo thang 48h → HCNS/BGĐ] Đơn nghỉ phép #LV-11 & Đồng bộ bảng chấm công',
+          body: 'Đơn nghỉ phép #LV-11 đã quá hạn SLA 48h và được tự động leo thang lên HCNS/BGĐ. Sau khi duyệt chốt, hệ thống đã tự động đồng bộ 3 ngày công vào bảng chấm công (bỏ qua Chủ nhật, tự xóa cờ đi muộn) và cập nhật sổ cái phép năm.',
         },
       },
     },
@@ -221,6 +247,11 @@ const NODES: CanvasNode[] = [
   // Offer Onboard shortcut
   { id: 'onboard_api', label: '[OFFER] Tạo NV', sub: 'POST /onboard', x: 428, y: 274, color: '#EE4D2D', icon: <UserPlus className="w-3.5 h-3.5" /> },
   { id: 'onboard_mail', label: '[OFFER] Welcome', sub: 'Send Pass@123', x: 566, y: 274, color: '#10B981', icon: <Send className="w-3.5 h-3.5" /> },
+
+  // Approval SLA 24h/48h & Attendance Sync lane
+  { id: 'leave_hook', label: '[HR] Đơn Nghỉ/OT', sub: 'Webhook SLA', x: 14, y: 274, color: '#E11D48', icon: <Clock className="w-3.5 h-3.5" /> },
+  { id: 'sla_wait', label: 'Wait 24h / 48h', sub: 'Remind → BGĐ', x: 152, y: 274, color: '#F59E0B', icon: <GitBranch className="w-3.5 h-3.5" /> },
+  { id: 'escalate_sync', label: 'Sync Bảng Công', sub: 'Ledger & Clear Late', x: 290, y: 274, color: '#0D9488', icon: <Database className="w-3.5 h-3.5" /> },
 ];
 
 const EDGES: [string, string][] = [
@@ -241,6 +272,8 @@ const EDGES: [string, string][] = [
   ['trigger', 'gemini'],
   ['gemini', 'onboard_api'],
   ['onboard_api', 'onboard_mail'],
+  ['leave_hook', 'sla_wait'],
+  ['sla_wait', 'escalate_sync'],
 ];
 
 export const N8nWorkflowScreenInScreen: React.FC = () => {
@@ -297,7 +330,7 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
           </span>
           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            3 Workflows Active
+            5+ Workflows Active
           </span>
           <span className="text-xs text-slate-500 font-medium hidden sm:inline">
             · <strong className="text-slate-800">{scenario.candidateName}</strong> ({scenario.position})
