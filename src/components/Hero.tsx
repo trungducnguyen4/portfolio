@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ProfileInfo, EducationItem } from '../types/portfolio';
-import { ArrowRight, Mail, MapPin, Sparkles, GraduationCap, Trophy, ZoomIn, Award } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Sparkles, GraduationCap, Trophy } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { SectionMascot } from './SectionMascot';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -13,7 +13,7 @@ interface HeroProps {
   onOpenMediaModal?: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal }) => {
+export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
   const { language, t } = useLanguage();
 
   return (
@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
           src="/images/tdtu-bachelor-degree.jpg"
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover object-center scale-105 blur-[2px] opacity-[0.34]"
+          className="w-full h-full object-cover object-center scale-105 blur-[2.5px] opacity-[0.16]"
         />
         {/* Soft readability veil so text stays razor sharp */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/45" />
@@ -95,27 +95,6 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
                       </p>
                     </div>
                   </div>
-
-                  {/* Clickable Real Bachelor Degree Thumbnail */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenMediaModal?.({
-                        type: 'image',
-                        url: '/images/tdtu-bachelor-degree.jpg',
-                        title:
-                          language === 'en'
-                            ? 'Bachelor of Science in Software Engineering (Very Good — GPA 8.34) · TDTU'
-                            : 'Bằng Cử nhân Kỹ thuật Phần mềm (Tốt nghiệp hạng Giỏi — GPA 8.34) · ĐH Tôn Đức Thắng',
-                      })
-                    }
-                    className="group relative flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition-all cursor-pointer shrink-0 self-start sm:self-center shadow-xs"
-                    title={language === 'en' ? 'View Bachelor Degree' : 'Xem ảnh Bằng Cử nhân'}
-                  >
-                    <Award className="w-3.5 h-3.5 text-amber-300 group-hover:text-white shrink-0" />
-                    <span>{language === 'en' ? 'View Degree' : 'Xem Bằng Cử nhân'}</span>
-                    <ZoomIn className="w-3.5 h-3.5 opacity-80" />
-                  </button>
                 </div>
 
                 {/* Compact Honors Row */}
