@@ -24,20 +24,20 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
   };
 
   return (
-    <footer id="contact" className="relative pt-20 pb-12 bg-slate-50 border-t border-slate-200">
+    <footer id="contact" className="relative pt-20 pb-12 bg-[#e8eef4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Contact Banner: Matte Black with 3D Mascot on the Right */}
-        <div className="bg-slate-950 text-white rounded-3xl p-8 sm:p-12 border-2 border-slate-900 shadow-2xl relative overflow-hidden mb-16 flex flex-col lg:flex-row items-center justify-between gap-10">
+        {/* Contact Banner: Serenity Slate (#4a5568) with 3D Mascot on the Right */}
+        <div className="bg-[#4a5568] text-white rounded-3xl p-8 sm:p-12 shadow-[-8px_-8px_20px_rgba(255,255,255,0.7),8px_8px_24px_rgba(74,85,104,0.35)] relative overflow-hidden mb-16 flex flex-col lg:flex-row items-center justify-between gap-10">
           <div className="max-w-2xl flex-1 text-left">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/30 mb-4 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-red-500" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#7c9eb2]/25 text-[#e6eff5] border border-[#7c9eb2]/40 mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-[#a8d5ba]" />
               {t('footerBannerTag')}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
               {t('footerBannerTitle')}
             </h2>
-            <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-[#e2e8f0] text-sm sm:text-base leading-relaxed">
               {t('footerBannerText')}
             </p>
 
