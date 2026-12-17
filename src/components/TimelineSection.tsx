@@ -42,7 +42,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
     return url;
   };
   return (
-    <section id="experience" className="py-20 relative bg-white">
+    <section id="experience" className="py-20 relative bg-[#e8eef4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
