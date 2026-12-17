@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 import type { ProfileInfo } from '../types/portfolio';
-import { Mail, ArrowUp, Copy, Check, Sparkles } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
-import { SectionMascot } from './SectionMascot';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface FooterProps {
@@ -10,7 +7,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ profile }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -24,104 +21,137 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
   };
 
   return (
-    <footer id="contact" className="relative pt-20 pb-12 bg-[#e8eef4]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Contact Banner: Serenity Slate (#4a5568) with 3D Mascot on the Right */}
-        <div className="bg-[#4a5568] text-white rounded-3xl p-8 sm:p-12 shadow-[-8px_-8px_20px_rgba(255,255,255,0.7),8px_8px_24px_rgba(74,85,104,0.35)] relative overflow-hidden mb-16 flex flex-col lg:flex-row items-center justify-between gap-10">
-          <div className="max-w-2xl flex-1 text-left">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#7c9eb2]/25 text-[#e6eff5] border border-[#7c9eb2]/40 mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-[#a8d5ba]" />
-              {t('footerBannerTag')}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-              {t('footerBannerTitle')}
-            </h2>
-            <p className="mt-4 text-[#e2e8f0] text-sm sm:text-base leading-relaxed">
-              {t('footerBannerText')}
-            </p>
+    <>
+      {/* Serenity-Style 2-Column Contact Card Section (Matches reference screenshot) */}
+      <section id="contact" className="py-16 sm:py-24 bg-[#e8eef4]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="neu-card p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Column: Headline & Primary/Secondary Action Buttons */}
+            <div className="lg:col-span-6 space-y-5 text-left">
+              <span className="neu-badge inline-flex items-center px-3.5 py-1 text-xs font-bold text-[#5b7f95]">
+                {t('footerBannerTag')}
+              </span>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#2d3748] tracking-tight leading-tight">
+                {t('footerBannerTitle')}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#718096] leading-relaxed font-medium">
+                {t('footerBannerText')}
+              </p>
+
+              <div className="pt-2 space-y-3">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="neu-btn-primary w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-bold"
+                >
+                  {t('footerBtnEmail')} ({profile.email})
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="neu-btn-secondary w-full inline-flex items-center justify-center px-6 py-3.5 text-sm font-bold cursor-pointer"
+                >
+                  {copied
+                    ? language === 'en'
+                      ? 'Email Copied!'
+                      : 'Đã sao chép Email!'
+                    : language === 'en'
+                      ? 'Copy Email Address'
+                      : 'Sao chép địa chỉ Email'}
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Direct Channels List (Like Serenity's Additional Resources) */}
+            <div className="lg:col-span-6 space-y-3.5 text-left">
+              <div className="text-sm font-bold text-[#2d3748] mb-2">
+                {language === 'en' ? 'Direct Channels' : 'Kênh kết nối trực tiếp'}
+              </div>
+
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-600/30 transition-all hover:scale-105"
+                className="neu-card neu-card-hover block p-4"
               >
-                <Mail className="w-4 h-4" />
-                {t('footerBtnEmail')}
+                <div className="text-sm font-bold text-[#2d3748]">Email</div>
+                <div className="text-xs font-semibold text-[#5b7f95] mt-0.5">{profile.email}</div>
+                <div className="text-xs text-[#718096] mt-0.5">
+                  {language === 'en' ? 'Fast response for interviews & technical discussions' : 'Phản hồi nhanh cho phỏng vấn & trao đổi kỹ thuật'}
+                </div>
               </a>
 
-              <button
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm text-slate-200 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white transition-all shadow-xs"
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="neu-card neu-card-hover block p-4"
               >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-red-400" />
-                    <span className="text-red-400">{t('footerCopiedEmail')}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-400" />
-                    <span>{profile.email}</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
+                <div className="text-sm font-bold text-[#2d3748]">GitHub</div>
+                <div className="text-xs font-semibold text-[#5b7f95] mt-0.5">github.com/trungducnguyen4</div>
+                <div className="text-xs text-[#718096] mt-0.5">
+                  {language === 'en' ? 'Source code, 28+ ExamTrust PRs & NetViet HR Pro' : 'Mã nguồn thực tế, 28+ PRs ExamTrust & NetViet HR Pro'}
+                </div>
+              </a>
 
-          {/* Right Column: Large Frameless 3D Mascot Character */}
-          <div className="flex-shrink-0 flex items-center justify-center pt-4 lg:pt-0">
-            <SectionMascot
-              image="/avatar3d/avatar_contact.png"
-              alt="3D Mascot Nguyễn Trung Đức"
-              speechTitle={t('footerMascotTitle')}
-              speechText={t('footerMascotSpeech')}
-              size="xl"
-            />
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="neu-card neu-card-hover block p-4"
+              >
+                <div className="text-sm font-bold text-[#2d3748]">LinkedIn</div>
+                <div className="text-xs font-semibold text-[#5b7f95] mt-0.5">linkedin.com/in/trungducnguyen1407</div>
+                <div className="text-xs text-[#718096] mt-0.5">
+                  {language === 'en' ? 'Professional profile & career timeline' : 'Hồ sơ nghề nghiệp & kết nối trực tiếp'}
+                </div>
+              </a>
+
+              <div className="neu-inset p-4">
+                <div className="text-sm font-bold text-[#2d3748]">
+                  {language === 'en' ? 'Location' : 'Khu vực làm việc'}
+                </div>
+                <div className="text-xs font-semibold text-[#5b7f95] mt-0.5">{profile.location}</div>
+                <div className="text-xs text-[#718096] mt-0.5">
+                  {language === 'en' ? 'Available for On-site / Hybrid / Remote roles' : 'Sẵn sàng làm việc On-site / Hybrid / Remote'}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-slate-200 text-xs text-slate-600 font-medium">
-          <div>
-            <div className="font-bold text-slate-900">
-              © {new Date().getFullYear()} {profile.name} · {t('footerAlumnus')}
-            </div>
-            <div className="mt-1 text-slate-500">
-              {t('footerRights')}
-            </div>
+      {/* Serenity Dark Slate Footer (#4a5568) */}
+      <footer className="bg-[#4a5568] text-white py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+          <div className="flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] flex items-center justify-center text-white font-bold text-xs">
+              TĐ
+            </span>
+            <span className="font-bold">Nguyễn Trung Đức</span>
+            <span className="text-white/60">· AI-Augmented Software Engineer</span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-slate-700 hover:text-slate-900 transition-colors p-1"
-              title="GitHub: trungducnguyen4"
-            >
-              <GithubIcon className="w-5 h-5" />
+          <div className="flex items-center gap-5 text-white/80 font-semibold">
+            <a href="#about" className="hover:text-white transition-colors">
+              {language === 'en' ? 'About' : 'Giới thiệu'}
             </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#0A66C2] hover:opacity-80 transition-opacity p-1"
-              title="LinkedIn: trungducnguyen1407"
-            >
-              <LinkedinIcon className="w-5 h-5" />
+            <a href="#live-demo" className="hover:text-white transition-colors">
+              {language === 'en' ? 'Projects' : 'Dự án'}
+            </a>
+            <a href="#experience" className="hover:text-white transition-colors">
+              {language === 'en' ? 'Experience' : 'Kinh nghiệm'}
             </a>
             <button
+              type="button"
               onClick={scrollToTop}
-              className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-red-600 hover:border-red-300 shadow-xs transition-all ml-2"
-              title={t('footerScrollTop')}
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4" />
+              {language === 'en' ? 'Back to top' : 'Lên đầu trang'}
             </button>
           </div>
         </div>
-
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };

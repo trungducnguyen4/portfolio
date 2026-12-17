@@ -211,8 +211,8 @@ const AppContent: React.FC = () => {
         onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
 
-      {/* Main Content + Footer offset for Desktop Left Sidebar & Mobile Top Bar */}
-      <div className="lg:pl-64 pt-14 lg:pt-0">
+      {/* Main Content + Footer offset for Fixed Top Landing Navbar */}
+      <div className="pt-16">
         <main>
           <Hero
             profile={data.profile}
