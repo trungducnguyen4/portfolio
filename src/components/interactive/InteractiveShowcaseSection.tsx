@@ -16,6 +16,7 @@ import {
   FolderKanban,
   KeyRound,
 } from 'lucide-react';
+import { Card, Chip, Separator, buttonVariants } from '@heroui/react';
 import { GithubIcon } from '../Icons';
 import { RichText } from '../RichText';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -402,27 +403,39 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 mb-3 shadow-xs">
-              <FolderKanban className="w-3.5 h-3.5 text-red-600" />
-              {language === 'en' ? '3 Flagship Product Case Studies' : '3 Dự án Tiêu biểu · Case Studies'}
+            <div className="mb-3">
+              <Chip
+                variant="soft"
+                color="danger"
+                size="sm"
+                className="px-3 py-1 text-xs font-bold bg-red-50 text-red-700 border border-red-200/70"
+              >
+                <FolderKanban className="w-3.5 h-3.5 text-red-600 mr-1.5 inline-block" />
+                {language === 'en' ? '3 Flagship Product Case Studies' : '3 Dự án Tiêu biểu · Case Studies'}
+              </Chip>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-[-0.025em]">
               {t('liveDemoTitle')}
             </h2>
-            <p className="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="mt-2.5 text-zinc-600 text-sm sm:text-base leading-relaxed">
               {language === 'en'
                 ? 'Each project is documented end-to-end: Context, Goal, Role & Contributions, Architecture Diagram & Solution, Live Demo / Visual Proofs, and Quantified Impact Metrics.'
                 : 'Mỗi dự án được trình bày trọn vẹn theo cấu trúc Case Study: Bối cảnh, Mục tiêu, Vai trò & Đóng góp, Quy trình / Sơ đồ kiến trúc, Hình ảnh thực tế / Link Demo và Kết quả đo lường.'}
             </p>
           </div>
 
-          {/* Quick Jump Pills to the 3 Projects */}
+          {/* Quick Jump Pills to the 3 Projects (HeroUI buttonVariants) */}
           <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
             {PRODUCT_CASE_STUDIES.map((p) => (
               <a
                 key={p.id}
                 href={`#${p.anchorId}`}
-                className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400 hover:text-red-600 text-xs font-bold text-slate-700 shadow-2xs transition-all flex items-center gap-1.5"
+                className={buttonVariants({
+                  variant: 'tertiary',
+                  size: 'sm',
+                  className:
+                    'rounded-xl h-8 px-3 bg-white border border-zinc-200 hover:border-red-300 hover:text-red-600 text-xs font-semibold text-zinc-700',
+                })}
               >
                 <span className="font-mono text-[10px] text-red-600 font-black">{p.number}</span>
                 <span>
@@ -437,50 +450,56 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
           </div>
         </div>
 
-        {/* 3 Stacked Full Case Studies */}
-        <div className="space-y-10">
+        {/* 3 Stacked Full Case Studies (HeroUI Cards) */}
+        <div className="space-y-8">
           {PRODUCT_CASE_STUDIES.map((project) => {
             const styles = getAccentStyles(project.accent);
             const Icon = getProjectIcon(project.id);
 
             return (
-              <article
+              <Card
                 key={project.id}
                 id={project.anchorId}
-                className={`scroll-mt-16 bg-white rounded-3xl border border-slate-200 ${styles.borderTop} shadow-lg shadow-slate-900/5 overflow-hidden`}
+                className="scroll-mt-16 heroui-surface rounded-3xl overflow-hidden"
               >
-                <div className="p-6 sm:p-8 space-y-6">
+                <Card.Content className="p-6 sm:p-8 space-y-6">
                   {/* 1. Project Header + Demo & GitHub Links */}
-                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-slate-100">
+                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-zinc-100">
                     <div className="flex items-start gap-4 min-w-0">
                       <div
-                        className={`w-12 h-12 rounded-2xl ${styles.iconBox} flex items-center justify-center shrink-0 shadow-sm`}
+                        className={`w-11 h-11 rounded-2xl ${styles.iconBox} flex items-center justify-center shrink-0 shadow-xs`}
                       >
-                        <Icon className="w-6 h-6" />
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-black border font-mono ${styles.badgeBg}`}
+                          <Chip
+                            variant="soft"
+                            size="sm"
+                            className={`h-5 px-2 text-[10.5px] font-bold border font-mono ${styles.badgeBg}`}
                           >
                             {language === 'en' ? `PROJECT ${project.number}` : `DỰ ÁN ${project.number}`}
-                          </span>
-                          <span className="text-xs font-semibold text-slate-500">
+                          </Chip>
+                          <span className="text-xs font-medium text-zinc-500">
                             {project.subtitle}
                           </span>
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                        <h3 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-[-0.02em]">
                           {project.title}
                         </h3>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold shadow-xs transition-all hover:scale-[1.02] ${styles.btnPrimary}`}
+                        className={buttonVariants({
+                          variant: 'primary',
+                          size: 'sm',
+                          className: `rounded-xl h-9 px-4 text-xs font-bold shadow-xs ${styles.btnPrimary}`,
+                        })}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? project.liveLabelEn : project.liveLabelVi}</span>
@@ -489,7 +508,12 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors"
+                        className={buttonVariants({
+                          variant: 'secondary',
+                          size: 'sm',
+                          className:
+                            'rounded-xl h-9 px-3.5 text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/80',
+                        })}
                       >
                         <GithubIcon className="w-3.5 h-3.5" />
                         <span>GitHub</span>
@@ -578,40 +602,42 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
 
                   {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (n8n dùng Interactive Flow Canvas) */}
                   {project.id === 'n8n-ats' ? (
-                    <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
+                    <div className="rounded-2xl overflow-hidden border border-zinc-200/90 shadow-2xs bg-white">
                       <N8nWorkflowScreenInScreen />
                     </div>
                   ) : (
-                    <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-4">
+                    <div className="p-5 rounded-2xl bg-zinc-50/90 border border-zinc-200/90 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                          <GitBranch className="w-4 h-4" />
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-zinc-800 flex items-center gap-1.5">
+                          <GitBranch className="w-4 h-4 text-red-600" />
                           {language === 'en' ? project.diagramTitle.en : project.diagramTitle.vi}
                         </div>
-                        <span className="text-[10px] font-mono text-slate-400">
+                        <span className="text-[10.5px] font-mono text-zinc-500">
                           End-to-End Architecture Flow
                         </span>
                       </div>
 
+                      <Separator className="bg-zinc-200/70" />
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         {project.flowSteps.map((step, idx) => (
                           <div key={step.step} className="relative flex flex-col">
-                            <div className="flex-1 p-3.5 rounded-xl bg-slate-800/90 border border-slate-700/90 flex flex-col justify-between gap-2">
+                            <div className="flex-1 p-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs flex flex-col justify-between gap-2">
                               <div className="flex items-center justify-between gap-2">
                                 <span
-                                  className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-black ${styles.stepBadge}`}
+                                  className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${styles.stepBadge}`}
                                 >
                                   STEP {step.step}
                                 </span>
                                 {idx < project.flowSteps.length - 1 && (
-                                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 hidden lg:block" />
+                                  <ArrowRight className="w-3.5 h-3.5 text-zinc-400 hidden lg:block" />
                                 )}
                               </div>
                               <div>
-                                <div className="text-xs font-extrabold text-white leading-snug">
+                                <div className="text-xs font-bold text-zinc-900 leading-snug">
                                   {language === 'en' ? step.titleEn : step.titleVi}
                                 </div>
-                                <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                                <p className="text-[11px] text-zinc-600 mt-1 leading-relaxed">
                                   {language === 'en' ? step.detailEn : step.detailVi}
                                 </p>
                               </div>
@@ -668,8 +694,8 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                       ))}
                     </div>
                   </div>
-                </div>
-              </article>
+                </Card.Content>
+              </Card>
             );
           })}
         </div>

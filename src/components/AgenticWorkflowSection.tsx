@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
+import { Card, Chip, Separator } from '@heroui/react';
 import { RichText } from './RichText';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -33,53 +34,70 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide uppercase bg-red-50 text-red-700 border border-red-200 mb-3 shadow-2xs">
-            <Workflow className="w-3.5 h-3.5 text-red-600" />
-            <span>{data.badge || t('workflowBadge')}</span>
+          <div className="mb-3 flex justify-center">
+            <Chip
+              variant="soft"
+              color="danger"
+              size="sm"
+              className="px-3 py-1 text-xs font-bold tracking-wide uppercase bg-red-50 text-red-700 border border-red-200/70"
+            >
+              <Workflow className="w-3.5 h-3.5 text-red-600 mr-1.5 inline-block" />
+              <span>{data.badge || t('workflowBadge')}</span>
+            </Chip>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-[-0.025em] leading-tight">
             {data.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+          <p className="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
             <RichText text={data.subtitle} />
           </p>
         </div>
 
-        {/* Engineering Manifesto Banner (White Tone / Black Text) */}
+        {/* Engineering Manifesto Banner (HeroUI Card) */}
         {data.manifesto && (
-          <div className="relative mb-12 rounded-3xl bg-white text-slate-900 p-6 sm:p-8 border-2 border-slate-200 shadow-sm overflow-hidden">
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="flex-1 space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200">
-                  <GitPullRequest className="w-3.5 h-3.5 text-red-600" />
-                  <span>{t('workflowManifestoTag')}</span>
+          <Card className="relative mb-12 rounded-3xl heroui-surface overflow-hidden">
+            <Card.Content className="p-6 sm:p-8">
+              <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="flex-1 space-y-2.5">
+                  <Chip
+                    variant="soft"
+                    color="danger"
+                    size="sm"
+                    className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200/70"
+                  >
+                    <GitPullRequest className="w-3.5 h-3.5 text-red-600 mr-1 inline-block" />
+                    <span>{t('workflowManifestoTag')}</span>
+                  </Chip>
+                  <p className="text-sm sm:text-base text-zinc-800 leading-relaxed font-semibold">
+                    &ldquo;<RichText text={data.manifesto} strongClassName="font-black text-zinc-950" />&rdquo;
+                  </p>
                 </div>
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-semibold">
-                  &ldquo;<RichText text={data.manifesto} strongClassName="font-black text-slate-950" />&rdquo;
-                </p>
-              </div>
-              <div className="flex-shrink-0 flex items-center gap-2.5 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200 shadow-2xs">
-                <ShieldCheck className="w-5 h-5 text-red-600 flex-shrink-0" />
-                <div className="text-left">
-                  <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">{t('workflowCommitment')}</div>
-                  <div className="text-xs font-black text-slate-900">{t('workflowCommitmentVal')}</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Metrics Grid */}
-            {data.stats && data.stats.length > 0 && (
-              <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-100">
-                {data.stats.map((stat, sIdx) => (
-                  <div key={sIdx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-red-200 transition-colors">
-                    <div className="text-xl sm:text-2xl font-black text-slate-900 font-mono">{stat.val}</div>
-                    <div className="text-xs font-bold text-red-600 mt-0.5">{stat.label}</div>
-                    <div className="text-[11px] text-slate-600 mt-1 line-clamp-1">{stat.desc}</div>
+                <div className="flex-shrink-0 flex items-center gap-2.5 bg-zinc-50 px-4 py-2.5 rounded-2xl border border-zinc-200/90">
+                  <ShieldCheck className="w-5 h-5 text-red-600 flex-shrink-0" />
+                  <div className="text-left">
+                    <div className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">{t('workflowCommitment')}</div>
+                    <div className="text-xs font-black text-zinc-950">{t('workflowCommitmentVal')}</div>
                   </div>
-                ))}
+                </div>
               </div>
-            )}
-          </div>
+
+              {/* Quick Metrics Grid */}
+              {data.stats && data.stats.length > 0 && (
+                <>
+                  <Separator className="my-6 bg-zinc-100" />
+                  <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    {data.stats.map((stat, sIdx) => (
+                      <div key={sIdx} className="p-3.5 rounded-2xl bg-zinc-50/90 border border-zinc-200/80 hover:border-zinc-300 transition-colors">
+                        <div className="text-xl sm:text-2xl font-black text-zinc-950 font-mono tabular-nums">{stat.val}</div>
+                        <div className="text-xs font-bold text-red-600 mt-0.5">{stat.label}</div>
+                        <div className="text-[11px] text-zinc-500 mt-1 line-clamp-1">{stat.desc}</div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </Card.Content>
+          </Card>
         )}
 
         {/* HERO COMPARISON: TRADITIONAL AI USAGE VS PR PROOF OF WORK */}
