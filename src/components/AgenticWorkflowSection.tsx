@@ -29,26 +29,21 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
   const comparison = data.comparisons?.[0];
 
   return (
-    <section id="agentic-workflow" className="py-20 relative bg-white border-b border-slate-200">
+    <section id="agentic-workflow" className="py-20 relative bg-[#f0f4f8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="mb-3 flex justify-center">
-            <Chip
-              variant="soft"
-              color="danger"
-              size="sm"
-              className="px-3 py-1 text-xs font-bold tracking-wide uppercase bg-red-50 text-red-700 border border-red-200/70"
-            >
-              <Workflow className="w-3.5 h-3.5 text-red-600 mr-1.5 inline-block" />
+            <div className="neu-badge inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold tracking-wide uppercase text-[#5b7f95]">
+              <Workflow className="w-3.5 h-3.5 text-[#7c9eb2]" />
               <span>{data.badge || t('workflowBadge')}</span>
-            </Chip>
+            </div>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-[-0.025em] leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#2d3748] tracking-tight leading-tight">
             {data.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
+          <p className="mt-3 text-sm sm:text-base text-[#718096] leading-relaxed font-medium">
             <RichText text={data.subtitle} />
           </p>
         </div>

@@ -34,7 +34,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   const [activeTab, setActiveTab] = useState<'all' | 'certifications' | 'achievements' | 'activities'>('all');
 
   return (
-    <section id="achievements" className="py-20 relative bg-slate-50/60 border-t border-slate-200/80">
+    <section id="achievements" className="py-20 relative bg-[#f0f4f8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

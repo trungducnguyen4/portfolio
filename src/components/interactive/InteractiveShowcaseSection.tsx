@@ -397,47 +397,37 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
   return (
     <section
       id="live-demo"
-      className="scroll-mt-16 py-16 sm:py-20 relative bg-gradient-to-b from-white via-slate-50/90 to-slate-50/70 border-t border-slate-200/80"
+      className="scroll-mt-16 py-16 sm:py-20 relative bg-[#e8eef4]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <div className="mb-3">
-              <Chip
-                variant="soft"
-                color="danger"
-                size="sm"
-                className="px-3 py-1 text-xs font-bold bg-red-50 text-red-700 border border-red-200/70"
-              >
-                <FolderKanban className="w-3.5 h-3.5 text-red-600 mr-1.5 inline-block" />
+              <div className="neu-badge inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold text-[#5b7f95]">
+                <FolderKanban className="w-3.5 h-3.5 text-[#7c9eb2]" />
                 {language === 'en' ? '3 Flagship Product Case Studies' : '3 Dự án Tiêu biểu · Case Studies'}
-              </Chip>
+              </div>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-[-0.025em]">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#2d3748] tracking-tight">
               {t('liveDemoTitle')}
             </h2>
-            <p className="mt-2.5 text-zinc-600 text-sm sm:text-base leading-relaxed">
+            <p className="mt-2.5 text-[#718096] text-sm sm:text-base leading-relaxed font-medium">
               {language === 'en'
                 ? 'Each project is documented end-to-end: Context, Goal, Role & Contributions, Architecture Diagram & Solution, Live Demo / Visual Proofs, and Quantified Impact Metrics.'
                 : 'Mỗi dự án được trình bày trọn vẹn theo cấu trúc Case Study: Bối cảnh, Mục tiêu, Vai trò & Đóng góp, Quy trình / Sơ đồ kiến trúc, Hình ảnh thực tế / Link Demo và Kết quả đo lường.'}
             </p>
           </div>
 
-          {/* Quick Jump Pills to the 3 Projects (HeroUI buttonVariants) */}
-          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+          {/* Quick Jump Pills to the 3 Projects */}
+          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
             {PRODUCT_CASE_STUDIES.map((p) => (
               <a
                 key={p.id}
                 href={`#${p.anchorId}`}
-                className={buttonVariants({
-                  variant: 'tertiary',
-                  size: 'sm',
-                  className:
-                    'rounded-xl h-8 px-3 bg-white border border-zinc-200 hover:border-red-300 hover:text-red-600 text-xs font-semibold text-zinc-700',
-                })}
+                className="neu-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold"
               >
-                <span className="font-mono text-[10px] text-red-600 font-black">{p.number}</span>
+                <span className="font-mono text-[10px] text-[#7c9eb2] font-bold">{p.number}</span>
                 <span>
                   {p.id === 'examtrust'
                     ? 'ExamTrust'
@@ -544,12 +534,12 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                       {project.metrics.map((m, idx) => (
                         <div
                           key={idx}
-                          className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-center"
+                          className="neu-inset p-3.5 flex flex-col justify-center"
                         >
-                          <div className={`text-xl sm:text-2xl font-black font-mono ${styles.metricText}`}>
+                          <div className={`text-xl sm:text-2xl font-bold font-mono tabular-nums ${styles.metricText}`}>
                             {m.value}
                           </div>
-                          <div className="text-xs font-semibold text-slate-600 mt-0.5">
+                          <div className="text-xs font-semibold text-[#718096] mt-0.5">
                             {language === 'en' ? m.labelEn : m.labelVi}
                           </div>
                         </div>
@@ -559,42 +549,42 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
 
                   {/* 3. Bối cảnh, Mục tiêu, Vai trò & Đóng góp, Quy trình / Giải pháp */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                      <div className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                        <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                    <div className="neu-inset p-4 space-y-1.5">
+                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                        <AlertCircle className="w-4 h-4 text-[#7c9eb2] shrink-0" />
                         {language === 'en' ? 'Context & Problem' : 'Bối cảnh & Bài toán'}
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
                         <RichText text={language === 'en' ? project.context.en : project.context.vi} />
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                      <div className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                        <Target className="w-4 h-4 text-blue-600 shrink-0" />
+                    <div className="neu-inset p-4 space-y-1.5">
+                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                        <Target className="w-4 h-4 text-[#7c9eb2] shrink-0" />
                         {language === 'en' ? 'Objective' : 'Mục tiêu'}
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
                         <RichText text={language === 'en' ? project.goal.en : project.goal.vi} />
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                      <div className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                        <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <div className="neu-inset p-4 space-y-1.5">
+                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                        <UserCheck className="w-4 h-4 text-[#7c9eb2] shrink-0" />
                         {language === 'en' ? 'Role & Contributions' : 'Vai trò & Đóng góp'}
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
                         <RichText text={language === 'en' ? project.role.en : project.role.vi} />
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
-                      <div className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                        <Layers className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <div className="neu-inset p-4 space-y-1.5">
+                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                        <Layers className="w-4 h-4 text-[#7c9eb2] shrink-0" />
                         {language === 'en' ? 'Process & Solution' : 'Quy trình / Giải pháp'}
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
                         <RichText text={language === 'en' ? project.solution.en : project.solution.vi} />
                       </p>
                     </div>
