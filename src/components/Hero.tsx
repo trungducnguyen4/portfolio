@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ProfileInfo, EducationItem } from '../types/portfolio';
-import { ArrowRight, Mail, MapPin, Sparkles, GraduationCap, Trophy, ZoomIn, Award } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, GraduationCap, Trophy } from 'lucide-react';
+import { Card, Chip, Separator, buttonVariants } from '@heroui/react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { SectionMascot } from './SectionMascot';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -13,7 +14,7 @@ interface HeroProps {
   onOpenMediaModal?: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal }) => {
+export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
   const { language, t } = useLanguage();
 
   return (
@@ -27,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
           src="/images/tdtu-bachelor-degree.jpg"
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover object-center scale-105 blur-[2px] opacity-[0.34]"
+          className="w-full h-full object-cover object-center scale-105 blur-[2.5px] opacity-[0.16]"
         />
         {/* Soft readability veil so text stays razor sharp */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/45" />
@@ -38,36 +39,42 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
           {/* Left Column: Introductions + Concise Merged Education */}
           <div className="flex-1 text-center lg:text-left">
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-50/90 text-red-700 border border-red-200 mb-5 shadow-xs backdrop-blur-xs">
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
-              <span className="w-2 h-2 rounded-full bg-red-600 -ml-3" />
-              <span>{profile.status}</span>
+            {/* Status Chip (HeroUI v3 — calm, no frantic ping) */}
+            <div className="mb-5 flex justify-center lg:justify-start">
+              <Chip
+                variant="soft"
+                color="danger"
+                size="sm"
+                className="px-3 py-1 font-semibold tracking-tight border border-red-200/70 bg-red-50/80 text-red-700"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 mr-1.5 inline-block" />
+                {profile.status}
+              </Chip>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-black tracking-[-0.03em] text-zinc-950 leading-[1.08]">
               {t('heroGreeting')}{' '}
-              <span className="text-gradient-red block mt-1">{profile.name}</span>
+              <span className="text-red-600 block mt-1">{profile.name}</span>
             </h1>
 
             {/* Sub-headline / Persona */}
-            <div className="mt-3 flex items-center justify-center lg:justify-start gap-2 text-lg sm:text-xl font-bold text-slate-800">
+            <div className="mt-3.5 flex items-center justify-center lg:justify-start gap-2 text-lg sm:text-xl font-bold text-zinc-800 tracking-tight">
               <span className="text-red-600 font-mono font-extrabold">❯</span>
               <span>{profile.title}</span>
             </div>
 
             {/* Bio paragraph */}
-            <p className="mt-4 text-sm sm:text-base text-slate-700 max-w-2xl leading-relaxed font-normal">
+            <p className="mt-4 text-sm sm:text-[15px] text-zinc-600 max-w-2xl leading-relaxed font-normal">
               <RichText text={profile.bio} />
             </p>
 
-            {/* Concise Merged Education Card (Học vấn gộp gọn trong Giới thiệu) */}
+            {/* Concise Merged Education Card (HeroUI Card) */}
             {education && (
-              <div className="mt-6 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-md max-w-2xl mx-auto lg:mx-0 text-left">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-12 h-12 rounded-xl bg-white p-1.5 border border-slate-200 shadow-2xs flex items-center justify-center shrink-0">
+              <Card className="mt-6 max-w-2xl mx-auto lg:mx-0 text-left bg-white/95 backdrop-blur-md border border-zinc-200/90 shadow-xs rounded-2xl">
+                <Card.Content className="p-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-12 h-12 rounded-xl bg-white p-1.5 border border-zinc-200/80 shadow-2xs flex items-center justify-center shrink-0">
                       <img
                         src={education.logo}
                         alt={education.school}
@@ -75,111 +82,112 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-red-700 bg-red-50 px-2 py-0.5 rounded-md border border-red-200">
-                          <GraduationCap className="w-3 h-3" />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Chip
+                          variant="soft"
+                          color="danger"
+                          size="sm"
+                          className="h-5 px-2 text-[10px] font-bold uppercase tracking-wider bg-red-50 text-red-700"
+                        >
+                          <GraduationCap className="w-3 h-3 mr-1 inline-block" />
                           {language === 'en' ? 'Education' : 'Học vấn'}
-                        </span>
-                        <span className="text-[11px] font-bold text-slate-500 font-mono">
+                        </Chip>
+                        <span className="text-[11px] font-semibold text-zinc-500 font-mono tabular-nums">
                           {education.period}
                         </span>
                       </div>
-                      <h2 className="text-sm sm:text-base font-black text-slate-900 mt-0.5 truncate">
+                      <h2 className="text-sm sm:text-base font-extrabold text-zinc-950 mt-0.5 truncate tracking-tight">
                         {education.school}
                       </h2>
-                      <p className="text-xs font-semibold text-slate-600">
+                      <p className="text-xs font-medium text-zinc-600">
                         {education.degree} ·{' '}
-                        <span className="text-red-600 font-extrabold">
+                        <span className="text-red-600 font-bold">
                           {education.classification} (GPA {education.gpa})
                         </span>
                       </p>
                     </div>
                   </div>
 
-                  {/* Clickable Real Bachelor Degree Thumbnail */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenMediaModal?.({
-                        type: 'image',
-                        url: '/images/tdtu-bachelor-degree.jpg',
-                        title:
-                          language === 'en'
-                            ? 'Bachelor of Science in Software Engineering (Very Good — GPA 8.34) · TDTU'
-                            : 'Bằng Cử nhân Kỹ thuật Phần mềm (Tốt nghiệp hạng Giỏi — GPA 8.34) · ĐH Tôn Đức Thắng',
-                      })
-                    }
-                    className="group relative flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold transition-all cursor-pointer shrink-0 self-start sm:self-center shadow-xs"
-                    title={language === 'en' ? 'View Bachelor Degree' : 'Xem ảnh Bằng Cử nhân'}
-                  >
-                    <Award className="w-3.5 h-3.5 text-amber-300 group-hover:text-white shrink-0" />
-                    <span>{language === 'en' ? 'View Degree' : 'Xem Bằng Cử nhân'}</span>
-                    <ZoomIn className="w-3.5 h-3.5 opacity-80" />
-                  </button>
-                </div>
-
-                {/* Compact Honors Row */}
-                <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-600">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                    {language === 'en'
-                      ? '4th Place & Most Favorite Project — AISC 2024 (UIT VNU-HCM)'
-                      : 'Giải Khuyến Khích & Đề tài Yêu thích nhất — AISC 2024 (UIT ĐHQG-HCM)'}
-                  </span>
-                </div>
-              </div>
+                  {/* Compact Honors Row */}
+                  <Separator className="my-3 bg-zinc-100" />
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-medium text-zinc-600">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      {language === 'en'
+                        ? '4th Place & Most Favorite Project — AISC 2024 (UIT VNU-HCM)'
+                        : 'Giải Khuyến Khích & Đề tài Yêu thích nhất — AISC 2024 (UIT ĐHQG-HCM)'}
+                    </span>
+                  </div>
+                </Card.Content>
+              </Card>
             )}
 
-            {/* Key stats row */}
-            <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
-              <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-2xl text-center border border-slate-200/90 shadow-xs hover:border-red-200 transition-colors">
-                <div className="text-2xl sm:text-3xl font-black text-red-600 font-mono">
-                  {profile.stats.gpa}
-                </div>
-                <div className="text-[11px] text-slate-600 mt-0.5 font-semibold">
-                  {profile.stats.gpaNote}
-                </div>
-              </div>
-              <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-2xl text-center border border-slate-200/90 shadow-xs hover:border-red-200 transition-colors">
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
-                  {profile.stats.experienceMonths}
-                </div>
-                <div className="text-[11px] text-slate-600 mt-0.5 font-semibold">
-                  {profile.stats.experienceNote}
-                </div>
-              </div>
-              <div className="bg-white/90 backdrop-blur-xs p-3.5 rounded-2xl text-center border border-slate-200/90 shadow-xs hover:border-red-200 transition-colors">
-                <div className="text-2xl sm:text-3xl font-black text-red-600 font-mono">
-                  {profile.stats.aiDeliveryRate}
-                </div>
-                <div className="text-[11px] text-slate-600 mt-0.5 font-semibold">
-                  {profile.stats.aiDeliveryNote}
-                </div>
-              </div>
+            {/* Key stats row (HeroUI Cards with tabular-nums) */}
+            <div className="mt-5 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
+              <Card className="bg-white/95 border border-zinc-200/90 shadow-2xs rounded-2xl">
+                <Card.Content className="p-3.5 text-center">
+                  <div className="text-2xl sm:text-3xl font-black text-red-600 font-mono tabular-nums tracking-tight">
+                    {profile.stats.gpa}
+                  </div>
+                  <div className="text-[11px] text-zinc-500 mt-0.5 font-semibold">
+                    {profile.stats.gpaNote}
+                  </div>
+                </Card.Content>
+              </Card>
+              <Card className="bg-white/95 border border-zinc-200/90 shadow-2xs rounded-2xl">
+                <Card.Content className="p-3.5 text-center">
+                  <div className="text-2xl sm:text-3xl font-black text-zinc-950 font-mono tabular-nums tracking-tight">
+                    {profile.stats.experienceMonths}
+                  </div>
+                  <div className="text-[11px] text-zinc-500 mt-0.5 font-semibold">
+                    {profile.stats.experienceNote}
+                  </div>
+                </Card.Content>
+              </Card>
+              <Card className="bg-white/95 border border-zinc-200/90 shadow-2xs rounded-2xl">
+                <Card.Content className="p-3.5 text-center">
+                  <div className="text-2xl sm:text-3xl font-black text-red-600 font-mono tabular-nums tracking-tight">
+                    {profile.stats.aiDeliveryRate}
+                  </div>
+                  <div className="text-[11px] text-zinc-500 mt-0.5 font-semibold">
+                    {profile.stats.aiDeliveryNote}
+                  </div>
+                </Card.Content>
+              </Card>
             </div>
 
-            {/* Action Buttons */}
+            {/* Action Buttons (HeroUI buttonVariants) */}
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="#live-demo"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-600/25 transition-all hover:scale-105"
+                className={buttonVariants({
+                  variant: 'primary',
+                  size: 'md',
+                  className:
+                    'rounded-xl px-5 h-11 font-bold text-sm bg-red-600 hover:bg-red-700 text-white shadow-sm shadow-red-600/20',
+                })}
               >
-                <Sparkles className="w-4 h-4" />
-                {t('heroBtnLiveDemo')}
+                <span>{t('heroBtnLiveDemo')}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
                 href="#experience"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-slate-900 bg-white/90 border-2 border-slate-900 hover:bg-slate-900 hover:text-white transition-all shadow-xs"
+                className={buttonVariants({
+                  variant: 'secondary',
+                  size: 'md',
+                  className:
+                    'rounded-xl px-5 h-11 font-bold text-sm bg-white hover:bg-zinc-100 text-zinc-900 border border-zinc-300',
+                })}
               >
                 {t('heroBtnExperience')}
               </a>
             </div>
 
             {/* Social and Location meta */}
-            <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm font-semibold text-slate-700">
-              <div className="inline-flex items-center gap-1.5 text-slate-800">
+            <Separator className="mt-6 mb-4 bg-zinc-200/80" />
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm font-medium text-zinc-600">
+              <div className="inline-flex items-center gap-1.5 text-zinc-700">
                 <MapPin className="w-4 h-4 text-red-600 flex-shrink-0" />
                 <span>{profile.location}</span>
               </div>
@@ -188,10 +196,15 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-slate-50 text-slate-900 hover:text-red-600 border border-slate-200 hover:border-red-300 shadow-2xs transition-all font-bold"
+                className={buttonVariants({
+                  variant: 'tertiary',
+                  size: 'sm',
+                  className:
+                    'rounded-lg h-8 px-3 bg-white border border-zinc-200 text-zinc-800 hover:border-zinc-300 hover:text-red-600 font-semibold text-xs',
+                })}
                 title="GitHub: trungducnguyen4"
               >
-                <GithubIcon className="w-4 h-4 text-slate-900 group-hover:text-red-600 flex-shrink-0 transition-colors" />
+                <GithubIcon className="w-3.5 h-3.5" />
                 <span>GitHub</span>
               </a>
 
@@ -199,20 +212,25 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, onOpenMediaModal
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-slate-50 text-slate-900 hover:text-red-600 border border-slate-200 hover:border-red-300 shadow-2xs transition-all font-bold"
+                className={buttonVariants({
+                  variant: 'tertiary',
+                  size: 'sm',
+                  className:
+                    'rounded-lg h-8 px-3 bg-white border border-zinc-200 text-zinc-800 hover:border-zinc-300 hover:text-red-600 font-semibold text-xs',
+                })}
                 title="LinkedIn: trungducnguyen1407"
               >
-                <LinkedinIcon className="w-4 h-4 text-[#0A66C2] group-hover:text-red-600 flex-shrink-0 transition-colors" />
+                <LinkedinIcon className="w-3.5 h-3.5 text-[#0A66C2]" />
                 <span>LinkedIn</span>
               </a>
 
               <a
                 href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-1.5 text-slate-800 hover:text-red-600 transition-colors"
+                className="group inline-flex items-center gap-1.5 text-zinc-700 hover:text-red-600 transition-colors"
                 title={profile.email}
               >
                 <Mail className="w-4 h-4 text-red-600 flex-shrink-0" />
-                <span className="font-bold text-slate-900 group-hover:text-red-600">
+                <span className="font-semibold text-zinc-800 group-hover:text-red-600">
                   {profile.email}
                 </span>
               </a>
