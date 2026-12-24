@@ -20,9 +20,9 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
     >
       {/* Subtle Pastel Ambient Circles + Soft Degree Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#a8d5ba]/25 blur-3xl" />
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#ffdab9]/25 blur-3xl" />
-        <div className="absolute -bottom-20 right-10 w-96 h-96 rounded-full bg-[#b8a9c9]/25 blur-3xl" />
+        <div className="animate-blob-drift absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#a8d5ba]/25 blur-3xl" />
+        <div className="animate-blob-drift absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#ffdab9]/25 blur-3xl" style={{ animationDelay: '-4s' }} />
+        <div className="animate-blob-drift absolute -bottom-20 right-10 w-96 h-96 rounded-full bg-[#b8a9c9]/25 blur-3xl" style={{ animationDelay: '-8s' }} />
         <img
           src="/images/tdtu-bachelor-degree.jpg"
           alt=""
@@ -38,30 +38,30 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
           {/* Left Column: Clean Landing Page Hero Copy & CTAs */}
           <div className="lg:col-span-7 text-center lg:text-left">
             {/* Soft Status Pill (No icons) */}
-            <div className="mb-6 flex justify-center lg:justify-start">
+            <div className="animate-fade-up animate-delay-1 mb-6 flex justify-center lg:justify-start">
               <span className="neu-badge inline-flex items-center px-4 py-1.5 text-xs font-bold text-[#5b7f95]">
                 {profile.status}
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-[#2d3748] leading-[1.14]">
+            <h1 className="animate-fade-up animate-delay-2 text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-[#2d3748] leading-[1.14]">
               {t('heroGreeting')}{' '}
               <span className="neu-gradient-text block mt-1">{profile.name}</span>
             </h1>
 
             {/* Role Line */}
-            <p className="mt-4 text-lg sm:text-xl font-bold text-[#4a5568]">
+            <p className="animate-fade-up animate-delay-2 mt-4 text-lg sm:text-xl font-bold text-[#4a5568]">
               {profile.title}
             </p>
 
             {/* Bio Paragraph */}
-            <p className="mt-4 text-sm sm:text-base text-[#718096] max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+            <p className="animate-fade-up animate-delay-3 mt-4 text-sm sm:text-base text-[#718096] max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
               <RichText text={profile.bio} strongClassName="font-bold text-[#2d3748]" />
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="animate-fade-up animate-delay-4 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <a
                 href="#live-demo"
                 className="neu-btn-primary inline-flex items-center justify-center px-7 py-3.5 font-bold text-sm"
@@ -78,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
             </div>
 
             {/* Clean Trust / Quick Links Row (Like Serenity's 3-item trust row) */}
-            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#718096]">
+            <div className="animate-fade-up animate-delay-5 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#718096]">
               <span>{profile.location}</span>
               <a
                 href={profile.github}
@@ -105,34 +105,41 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
             </div>
           </div>
 
-          {/* Right Column: Serenity-Style Neumorphic Profile & Education Card (Replaces 3D Mascot) */}
-          <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
+          {/* Right Column: Serenity-Style Neumorphic Profile & Portrait Card */}
+          <div className="animate-fade-up animate-delay-3 lg:col-span-5 relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-md">
-              {/* Floating Top-Right Pill (Like Serenity's "7 Day Streak!") */}
-              <div className="hidden sm:flex neu-badge absolute -top-4 -right-3 z-20 px-4 py-2 text-xs font-bold text-[#4a6b82]">
+              {/* Floating Top-Right Pill (Gentle floating transition) */}
+              <div className="animate-float-gentle hidden sm:flex neu-badge absolute -top-4 -right-3 z-20 px-4 py-2 text-xs font-bold text-[#4a6b82]">
                 GPA 8.34 · {language === 'en' ? 'Very Good' : 'Loại Giỏi'}
               </div>
 
-              <div className="neu-card p-6 sm:p-7 space-y-5 text-left">
-                {/* Header */}
-                <div className="flex items-center justify-between gap-3">
-                  <div>
+              <div className="neu-card neu-card-hover p-6 sm:p-7 space-y-5 text-left group">
+                {/* Portrait Cutout + Header */}
+                <div className="flex items-center gap-4">
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl neu-inset overflow-hidden shrink-0 flex items-end justify-center pt-1.5">
+                    <img
+                      src="/images/trungduc-portrait-cutout.png"
+                      alt="Nguyễn Trung Đức"
+                      className="w-full h-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold text-[#718096]">
                       {language === 'en' ? 'Academic Profile' : 'Hồ sơ Học vấn'}
                     </div>
-                    <div className="text-lg font-bold text-[#2d3748] mt-0.5">
+                    <div className="text-base sm:text-lg font-bold text-[#2d3748] mt-0.5 leading-snug">
                       {education?.school || 'ĐH Tôn Đức Thắng'}
                     </div>
+                    {education?.logo && (
+                      <div className="mt-1.5 inline-flex items-center gap-1.5">
+                        <img
+                          src={education.logo}
+                          alt=""
+                          className="h-5 w-auto object-contain opacity-90"
+                        />
+                      </div>
+                    )}
                   </div>
-                  {education?.logo && (
-                    <div className="w-12 h-12 rounded-2xl neu-inset p-2 flex items-center justify-center shrink-0">
-                      <img
-                        src={education.logo}
-                        alt={education.school}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                  )}
                 </div>
 
                 {/* Inset Degree & Honor Summary */}
