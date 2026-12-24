@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import type { TimelineItem } from '../types/portfolio';
 import { Briefcase, Calendar, MapPin, Play, Image as ImageIcon, ExternalLink, Plus, Tag, X, ZoomIn, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
-import { SectionMascot } from './SectionMascot';
 import { RichText } from './RichText';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -69,11 +68,8 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
           </button>
         </div>
 
-        {/* Content Row: Timeline on Left, Large Frameless 3D Mascot on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Timeline Items Column */}
-          <div className="lg:col-span-8">
-            <div className="relative border-l-2 border-slate-200 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+        {/* Timeline Items (Full Width) */}
+        <div className="relative border-l-2 border-slate-200 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
           {experiences.filter((item) => item.id !== 'vco').map((item) => (
             <div key={item.id} className="relative group">
               {/* Timeline Marker Dot (Red Ring) */}
@@ -373,19 +369,6 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
               </div>
             </div>
           ))}
-            </div>
-          </div>
-
-          {/* Right Column: Sticky Large Frameless 3D Mascot (Cùng hàng với Timeline) */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col items-center justify-center py-6 lg:py-0">
-            <SectionMascot
-              image="/avatar3d/avatar_experience.png"
-              alt={language === 'en' ? '3D Mascot Production Experience Nguyen Trung Đức' : '3D Mascot Kinh Nghiệm Thực Chiến Nguyễn Trung Đức'}
-              speechTitle={t('expMascotTitle')}
-              speechText={t('expMascotSpeech')}
-              size="xl"
-            />
-          </div>
         </div>
 
       </div>
