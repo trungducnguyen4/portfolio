@@ -28,22 +28,6 @@ const CloudflareLogo: React.FC<{ className?: string }> = ({ className = 'w-8 h-8
   </svg>
 );
 
-const GeminiLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <defs>
-      <linearGradient id="n8n-gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#1BA1E3" />
-        <stop offset="50%" stopColor="#6E56CF" />
-        <stop offset="100%" stopColor="#EA4335" />
-      </linearGradient>
-    </defs>
-    <path
-      fill="url(#n8n-gemini-grad)"
-      d="M12 2c.3 5.2 4.8 9.7 10 10-5.2.3-9.7 4.8-10 10-.3-5.2-4.8-9.7-10-10 5.2-.3 9.7-4.8 10-10Z"
-    />
-  </svg>
-);
-
 const N8nWebhookLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
     <circle cx="6" cy="12" r="2.6" fill="none" stroke="#EA4B71" strokeWidth="2.2" />
@@ -89,8 +73,8 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     activePath: ['trigger', 'pdf', 'gemini', 'if1', 'switch', 'if2', 'fast_api', 'fast_mail'],
     nodeOutputs: {
       trigger: { ms: 42, summary: 'Nhận email ứng tuyển mới kèm file CV PDF (245 KB)', json: { from: 'minhanh.mkt@gmail.com', subject: 'Ứng tuyển Performance Marketing — Nguyễn Minh Anh', attachment: 'CV_NguyenMinhAnh_PerfMKT.pdf' } },
-      pdf: { ms: 185, summary: 'Trích xuất thành công 1,420 ký tự từ CV PDF', json: { pages: 2, extracted_chars: 1420, links: ['https://behance.net/minhanh-ads'] } },
-      gemini: { ms: 640, summary: 'Gemini 2.0 Flash chấm Fit 91/100 · Trong ngân sách (18tr <= 25tr)', json: { is_spam: false, is_valid_cv: true, name: 'Nguyễn Minh Anh', phone: '0908123456', position: 'Performance Marketing Specialist', department: 'Phòng Marketing', expected_salary: '18.000.000 VNĐ', salary_over_budget: false, ai_fit_score: 91, ai_skills: ['Meta Ads', 'TikTok Ads', 'ROAS 4.2x', 'GA4'], ai_recommendation: 'Fast-Track' } },
+      pdf: { ms: 185, summary: 'Cloudflare AI.toMarkdown trích xuất 1,420 ký tự từ CV PDF', json: { engine: 'CF AI.toMarkdown', pages: 2, extracted_chars: 1420, links: ['https://behance.net/minhanh-ads'] } },
+      gemini: { ms: 420, summary: 'Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct) chấm Fit 91/100 · Trong ngân sách (18tr <= 25tr)', json: { model: '@cf/meta/llama-3.1-8b-instruct', is_spam: false, is_valid_cv: true, name: 'Nguyễn Minh Anh', phone: '0908123456', position: 'Performance Marketing Specialist', department: 'Phòng Marketing', expected_salary: '18.000.000 VNĐ', salary_over_budget: false, ai_fit_score: 91, ai_skills: ['Meta Ads', 'TikTok Ads', 'ROAS 4.2x', 'GA4'], ai_recommendation: 'Fast-Track' } },
       if1: { ms: 4, summary: 'TRUE — CV hợp lệ & không phải spam', json: { branch: 'true', is_spam: false, is_valid_cv: true } },
       switch: { ms: 5, summary: 'Nhánh 0: Xuất sắc (ai_fit_score >= 80)', json: { matched_rule: 'Xuất sắc (>=80)', ai_fit_score: 91 } },
       if2: { ms: 4, summary: 'TRUE — Lương kỳ vọng 18tr <= trần 25tr', json: { branch: 'true', expected_salary: '18.000.000 VNĐ', salary_over_budget: false } },
@@ -268,8 +252,8 @@ const NODE_SIZE = 62;
 
 const NODES: CanvasNode[] = [
   { id: 'trigger', label: 'Gmail Trigger', sub: 'CV / Offer Reply', x: 30, y: 150, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
-  { id: 'pdf', label: 'Extract PDF', sub: 'Read CV Text', x: 170, y: 150, color: '#E11D48', icon: <PdfFileLogo className="w-7 h-7" /> },
-  { id: 'gemini', label: 'Gemini 2.0 AI', sub: 'Score & JSON', x: 310, y: 150, color: '#6E56CF', icon: <GeminiLogo className="w-7 h-7" /> },
+  { id: 'pdf', label: 'AI.toMarkdown', sub: 'CF PDF Extract', x: 170, y: 150, color: '#F38020', icon: <PdfFileLogo className="w-7 h-7" /> },
+  { id: 'gemini', label: 'CF Workers AI', sub: 'Llama 3.1 8B JSON', x: 310, y: 150, color: '#F38020', icon: <CloudflareLogo className="w-8 h-8" /> },
   { id: 'if1', label: 'IF: Valid CV?', sub: 'Anti-Spam', x: 450, y: 150, color: '#16A34A', icon: <GitBranch className="w-6 h-6 text-emerald-600" /> },
   { id: 'switch', label: 'Switch Score', sub: '3-Tier Router', x: 590, y: 150, color: '#2563EB', icon: <Split className="w-6 h-6 text-blue-600" /> },
 

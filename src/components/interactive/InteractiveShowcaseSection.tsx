@@ -167,7 +167,7 @@ const PRODUCT_CASE_STUDIES: ProductCaseStudy[] = [
     number: '02',
     accent: 'orange',
     title: 'NetViet — ERP, Enterprise AI Copilot & n8n Automation',
-    subtitle: 'ERP & AI Systems Developer (07/2026 – Hiện tại · On-site) · 40+ Nhân sự · Cloudflare Workers + D1 + n8n ($0/tháng)',
+    subtitle: 'ERP & AI Systems Developer (07/2026 – 11/2026 · On-site) · 40+ Nhân sự · Cloudflare Workers + D1 + Workers AI + n8n ($0/tháng)',
     liveUrl: 'https://nexrall-hr-demo.netviettv-hr-manager.workers.dev/',
     liveLabelVi: 'Mở Live Demo NetViet HR',
     liveLabelEn: 'Open NetViet HR Demo',
@@ -186,12 +186,12 @@ const PRODUCT_CASE_STUDIES: ProductCaseStudy[] = [
       en: '**ERP & AI Systems Developer** — led discovery with directors & HR; architected **Cloudflare Workers + D1 SQLite (85+ tables) + R2**, **Multi-Provider AI Gateway**, and **self-hosted n8n** on Render + Supabase PG.',
     },
     solution: {
-      vi: '**1) ERP & AI Copilot:** Radar GPS 150m (HCM/HN), **24 Native Tools**, Hybrid RAG, Circuit Breaker 30s, SSE streaming & **Tool-Layer RBAC** chặn Prompt Injection. **2) n8n Automation:** **Transitive Duplicate Clustering**, **Gemini 2.0** chấm Fit Score & Shortlist, **n8n Wait 24h/48h** (Hard-Delete / Leo thang HCNS & BGĐ), **Auto Attendance Sync** & Auto-Onboard.',
-      en: '**1) ERP & AI Copilot:** 150m GPS Radar (HCMC/HN), **24 Native Tools**, Hybrid RAG, 30s Circuit Breaker, SSE streaming & **Tool-Layer RBAC**. **2) n8n Automation:** **Transitive Duplicate Clustering**, **Gemini 2.0** scoring & shortlisting, **n8n Wait 24h/48h** (Hard-Delete / HR-Exec escalation), **Auto Attendance Sync** & Auto-Onboard.',
+      vi: '**1) ERP & AI Copilot (Refactored):** Radar GPS 150m, **24 Native Tools**, **Hybrid Guardrails** (deterministic pre-LLM block, 24/24 unit & 28/28 monkey tests), **RAG Control UI**, **AI Chat History Tracker** & **Role Permission Matrix (#/permissions)**. **2) n8n v2 Automation:** Chuyển node AI sang **Cloudflare Workers AI (`@cf/meta/llama-3.1-8b-instruct` + `AI.toMarkdown`)**, **batch-safe dedup/status**, **offer-declined callback**, **48h pending-offers SLA**, **n8n Wait 24h/48h** & Auto Attendance Sync.',
+      en: '**1) ERP & AI Copilot (Refactored):** 150m GPS Radar, **24 Native Tools**, **Hybrid Guardrails** (pre-LLM scope block, 24/24 unit & 28/28 monkey tests), **RAG Control UI**, **AI Chat History Tracker** & **Role Permission Matrix (#/permissions)**. **2) n8n v2 Automation:** Migrated AI node to **Cloudflare Workers AI (`@cf/meta/llama-3.1-8b-instruct` + `AI.toMarkdown`)**, **batch-safe dedup/status**, **offer-declined callback**, **48h pending-offers SLA**, **n8n Wait 24h/48h** & Auto Attendance Sync.',
     },
     diagramTitle: {
-      vi: 'Sơ đồ Luồng Tự động hóa Tuyển dụng & Phê duyệt SLA (n8n + Gemini 2.0 Flash)',
-      en: 'AI Recruitment & Approval SLA Automation Pipeline (n8n + Gemini 2.0 Flash)',
+      vi: 'Sơ đồ Luồng Tự động hóa Tuyển dụng & Phê duyệt SLA v2 (n8n + Cloudflare Workers AI)',
+      en: 'AI Recruitment & Approval SLA Automation Pipeline v2 (n8n + Cloudflare Workers AI)',
     },
     flowSteps: [
       {

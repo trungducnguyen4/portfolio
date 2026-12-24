@@ -536,6 +536,26 @@ Commit & Push permitted ONLY after Reviewer signs off with APPROVED.`
   },
   experiences: [
     {
+      id: "lean-solutions",
+      company: "Lean Solutions",
+      role: "Full-stack Developer",
+      period: "Dec 2026 - Present",
+      duration: "Present",
+      location: "Thu Duc City, Ho Chi Minh City",
+      workType: "Full-time",
+      logo: "",
+      description: "Building digital transformation solutions and enterprise management software at **Lean Solutions** (`intro.leansolutions.vn`).",
+      responsibilities: [
+        "Develop and maintain **Full-stack** features across enterprise management systems (**HRM / CRM / ERP / POS / Timesheet**).",
+        "Collaborate with product and engineering teams to optimize **operational workflows**, API performance, and UI/UX.",
+        "Follow structured **Git Flow**, code review, and quality verification before deployment."
+      ],
+      tags: ["Full-stack Developer", "ERP / HRM", "CRM", "Digital Transformation"],
+      media: {
+        projectUrl: "https://intro.leansolutions.vn/"
+      }
+    },
+    {
       id: "netviet",
       company: "NetViet",
       role: "ERP & AI Systems Developer",
