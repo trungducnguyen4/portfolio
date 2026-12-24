@@ -204,6 +204,7 @@ const AppContent: React.FC = () => {
           <Hero
             profile={data.profile}
             education={data.education}
+            experiences={data.experiences}
             onOpenCustomizer={() => setIsCustomizerOpen(true)}
             onOpenMediaModal={handleOpenMedia}
           />

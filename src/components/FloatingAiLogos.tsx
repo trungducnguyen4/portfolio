@@ -1,15 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 
-interface LogoBody {
+interface LogoTile {
   id: string;
-  x: number; // % of container width
-  y: number; // % of container height
+  x: number;
+  y: number;
   size: number;
   shape: 'squircle' | 'circle';
   bg: string;
-  mass: number;
   baseRot: number;
-  phase: number;
+  delay: string;
   icon: React.ReactNode;
 }
 
@@ -55,8 +54,43 @@ const OpenAIIcon = () => (
   </svg>
 );
 
-const CursorIcon = () => (
+const CodexIcon = () => (
+  <svg viewBox="0 0 28 28" className="w-[58%] h-[58%]" fill="none">
+    <rect x="3" y="5" width="22" height="18" rx="4" fill="#0f172a" />
+    <path d="M8.5 11.5L12 14.5L8.5 17.5" stroke="#a8d5ba" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+    <line x1="14" y1="17.5" x2="19.5" y2="17.5" stroke="#f0f4f8" strokeWidth="2.1" strokeLinecap="round" />
+  </svg>
+);
+
+const GroqIcon = () => (
   <svg viewBox="0 0 28 28" className="w-[62%] h-[62%]" fill="none">
+    <circle cx="14" cy="14" r="10.5" fill="#F55036" />
+    <text
+      x="14"
+      y="17.5"
+      textAnchor="middle"
+      fill="#ffffff"
+      fontSize="8.5"
+      fontWeight="900"
+      fontFamily="ui-sans-serif, system-ui, sans-serif"
+      letterSpacing="-0.4"
+    >
+      groq
+    </text>
+  </svg>
+);
+
+const N8nIcon = () => (
+  <svg viewBox="0 0 28 28" className="w-[62%] h-[62%]" fill="none">
+    <circle cx="6.5" cy="14" r="3" fill="#ffffff" stroke="#EA4B71" strokeWidth="2.2" />
+    <circle cx="21" cy="8.5" r="3" fill="#ffffff" stroke="#EA4B71" strokeWidth="2.2" />
+    <circle cx="21" cy="19.5" r="3" fill="#ffffff" stroke="#EA4B71" strokeWidth="2.2" />
+    <path d="M9.3 13L18.2 9.5M9.3 15L18.2 18.5" stroke="#EA4B71" strokeWidth="2.1" strokeLinecap="round" />
+  </svg>
+);
+
+const CursorIcon = () => (
+  <svg viewBox="0 0 28 28" className="w-[60%] h-[60%]" fill="none">
     <polygon points="14,3 24,8.8 24,19.2 14,25 4,19.2 4,8.8" fill="#334155" />
     <polygon points="14,3 24,8.8 14,14.5 4,8.8" fill="#f1f5f9" />
     <polygon points="14,14.5 24,8.8 24,19.2 14,25" fill="#1e293b" />
@@ -75,248 +109,44 @@ const CopilotIcon = () => (
 );
 
 const HuggingFaceIcon = () => (
-  <span className="text-[28px] sm:text-[32px] leading-none select-none" role="img" aria-label="Hugging Face">
+  <span className="text-[28px] sm:text-[30px] leading-none select-none" role="img" aria-label="Hugging Face">
     🤗
   </span>
 );
 
-const LOGOS: LogoBody[] = [
-  {
-    id: 'gemini',
-    x: 31,
-    y: 12,
-    size: 74,
-    shape: 'squircle',
-    bg: 'bg-white/95',
-    mass: 1.0,
-    baseRot: -12,
-    phase: 0.2,
-    icon: <GeminiIcon />,
-  },
-  {
-    id: 'claude-top',
-    x: 66,
-    y: 14,
-    size: 56,
-    shape: 'circle',
-    bg: 'bg-[#f8ebe5]/95',
-    mass: 0.78,
-    baseRot: 8,
-    phase: 1.1,
-    icon: <ClaudeIcon />,
-  },
-  {
-    id: 'openai',
-    x: 56,
-    y: 38,
-    size: 76,
-    shape: 'squircle',
-    bg: 'bg-white/95',
-    mass: 1.12,
-    baseRot: 7,
-    phase: 2.0,
-    icon: <OpenAIIcon />,
-  },
-  {
-    id: 'claude-mid',
-    x: 47,
-    y: 72,
-    size: 72,
-    shape: 'circle',
-    bg: 'bg-[#f8ebe5]/95',
-    mass: 0.92,
-    baseRot: -6,
-    phase: 2.9,
-    icon: <ClaudeIcon />,
-  },
-  {
-    id: 'cursor-mid',
-    x: 62,
-    y: 62,
-    size: 46,
-    shape: 'squircle',
-    bg: 'bg-white/90',
-    mass: 0.7,
-    baseRot: -10,
-    phase: 3.7,
-    icon: <CursorIcon />,
-  },
-  {
-    id: 'hf',
-    x: 94,
-    y: 36,
-    size: 62,
-    shape: 'squircle',
-    bg: 'bg-white/95',
-    mass: 0.85,
-    baseRot: 11,
-    phase: 4.5,
-    icon: <HuggingFaceIcon />,
-  },
-  {
-    id: 'copilot-right',
-    x: 68,
-    y: 84,
-    size: 66,
-    shape: 'squircle',
-    bg: 'bg-white/95',
-    mass: 0.95,
-    baseRot: -11,
-    phase: 5.1,
-    icon: <CopilotIcon />,
-  },
-  {
-    id: 'copilot-left',
-    x: 2.5,
-    y: 63,
-    size: 56,
-    shape: 'squircle',
-    bg: 'bg-white/95',
-    mass: 0.82,
-    baseRot: 9,
-    phase: 1.8,
-    icon: <CopilotIcon />,
-  },
-  {
-    id: 'cursor-bottom',
-    x: 31,
-    y: 88,
-    size: 42,
-    shape: 'squircle',
-    bg: 'bg-white/90',
-    mass: 0.68,
-    baseRot: 14,
-    phase: 0.7,
-    icon: <CursorIcon />,
-  },
+const LOGOS: LogoTile[] = [
+  { id: 'gemini', x: 30, y: 12, size: 68, shape: 'squircle', bg: 'bg-white/95', baseRot: -10, delay: '0s', icon: <GeminiIcon /> },
+  { id: 'claude-top', x: 66, y: 14, size: 54, shape: 'circle', bg: 'bg-[#f8ebe5]/95', baseRot: 8, delay: '0.8s', icon: <ClaudeIcon /> },
+  { id: 'openai', x: 56, y: 36, size: 68, shape: 'squircle', bg: 'bg-white/95', baseRot: 7, delay: '1.4s', icon: <OpenAIIcon /> },
+  { id: 'codex', x: 42, y: 24, size: 58, shape: 'squircle', bg: 'bg-white/95', baseRot: -8, delay: '0.5s', icon: <CodexIcon /> },
+  { id: 'groq', x: 91, y: 18, size: 56, shape: 'circle', bg: 'bg-white/95', baseRot: 9, delay: '1.9s', icon: <GroqIcon /> },
+  { id: 'n8n', x: 88, y: 66, size: 62, shape: 'squircle', bg: 'bg-white/95', baseRot: -7, delay: '1.1s', icon: <N8nIcon /> },
+  { id: 'claude-mid', x: 46, y: 74, size: 64, shape: 'circle', bg: 'bg-[#f8ebe5]/95', baseRot: -6, delay: '2.2s', icon: <ClaudeIcon /> },
+  { id: 'cursor-mid', x: 64, y: 60, size: 46, shape: 'squircle', bg: 'bg-white/90', baseRot: -10, delay: '1.6s', icon: <CursorIcon /> },
+  { id: 'hf', x: 93, y: 42, size: 58, shape: 'squircle', bg: 'bg-white/95', baseRot: 11, delay: '2.8s', icon: <HuggingFaceIcon /> },
+  { id: 'copilot-right', x: 68, y: 85, size: 58, shape: 'squircle', bg: 'bg-white/95', baseRot: -11, delay: '0.9s', icon: <CopilotIcon /> },
+  { id: 'copilot-left', x: 3, y: 64, size: 52, shape: 'squircle', bg: 'bg-white/95', baseRot: 9, delay: '2.4s', icon: <CopilotIcon /> },
 ];
 
 const SPARKLES = [
-  { x: 25, y: 24, size: 16, color: '#b8a9c9', delay: 0 },
-  { x: 47, y: 38, size: 12, color: '#8fafc4', delay: 0.8 },
-  { x: 71, y: 12, size: 13, color: '#b8a9c9', delay: 1.6 },
-  { x: 64, y: 49, size: 18, color: '#8fafc4', delay: 2.1 },
-  { x: 66, y: 54, size: 11, color: '#f0b7a4', delay: 0.4 },
-  { x: 78, y: 78, size: 16, color: '#b8a9c9', delay: 1.2 },
-  { x: 56, y: 86, size: 12, color: '#8fafc4', delay: 2.6 },
-  { x: 4, y: 74, size: 14, color: '#b8a9c9', delay: 1.9 },
+  { x: 25, y: 24, size: 15, color: '#b8a9c9', delay: '0s' },
+  { x: 47, y: 38, size: 12, color: '#8fafc4', delay: '0.8s' },
+  { x: 71, y: 12, size: 13, color: '#b8a9c9', delay: '1.6s' },
+  { x: 64, y: 49, size: 16, color: '#8fafc4', delay: '2.1s' },
+  { x: 78, y: 78, size: 15, color: '#b8a9c9', delay: '1.2s' },
+  { x: 4, y: 74, size: 14, color: '#b8a9c9', delay: '1.9s' },
 ];
 
+/**
+ * Calm, static-positioned AI tool logo badges (physics engine removed per user request).
+ * Includes Gemini, Claude, OpenAI, Codex, Groq, n8n, Cursor, Hugging Face, and Copilot.
+ */
 export const FloatingAiLogos: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
-    const states = LOGOS.map((l) => ({
-      dy: 0,
-      dx: 0,
-      vy: 0,
-      vx: 0,
-      rot: l.baseRot,
-      vrot: 0,
-    }));
-
-    let lastScrollY = window.scrollY;
-    let rafId = 0;
-    const startTime = performance.now();
-
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY;
-      lastScrollY = currentY;
-      // Stronger physics impulse when user scrolls down/up
-      const clampedDelta = Math.max(-120, Math.min(120, delta));
-      states.forEach((s, i) => {
-        const mass = LOGOS[i].mass;
-        const dir = i % 2 === 0 ? 1 : -1;
-        // Downward scroll makes logos fall/bounce dynamically across the viewport
-        s.vy += (clampedDelta * 1.15) / mass;
-        s.vx += (clampedDelta * 0.28 * dir) / mass;
-        s.vrot += (clampedDelta * 0.26 * dir) / mass;
-      });
-    };
-
-    const tick = (now: number) => {
-      const t = (now - startTime) * 0.001;
-      const vHeight = window.innerHeight || 900;
-      const vWidth = window.innerWidth || 1440;
-
-      states.forEach((s, i) => {
-        const logo = LOGOS[i];
-        // Livelier spring & higher bounciness
-        const springK = 0.022;
-        const damping = 0.91;
-
-        const targetY = Math.sin(t * 1.35 + logo.phase) * 24;
-        const targetX = Math.cos(t * 1.05 + logo.phase) * 14;
-        const targetRot = logo.baseRot + Math.sin(t * 1.2 + logo.phase) * 10;
-
-        s.vy += (targetY - s.dy) * springK;
-        s.vx += (targetX - s.dx) * springK;
-        s.vrot += (targetRot - s.rot) * 0.032;
-
-        s.vy *= damping;
-        s.vx *= damping;
-        s.vrot *= 0.89;
-
-        s.dy += s.vy;
-        s.dx += s.vx;
-        s.rot += s.vrot;
-
-        // Bounce off fixed top navbar ceiling (~74px) and bottom viewport floor
-        const baseTopPx = (logo.y / 100) * vHeight;
-        const baseLeftPx = (logo.x / 100) * vWidth;
-        const minDy = -(baseTopPx - 74);
-        const maxDy = vHeight - baseTopPx - logo.size - 16;
-        const minDx = -baseLeftPx + 12;
-        const maxDx = vWidth - baseLeftPx - logo.size - 12;
-
-        if (s.dy < minDy) {
-          s.dy = minDy;
-          s.vy = Math.abs(s.vy) * 0.72;
-          s.vrot += (i % 2 === 0 ? 1 : -1) * 3.2;
-        } else if (s.dy > maxDy) {
-          s.dy = maxDy;
-          s.vy = -Math.abs(s.vy) * 0.68;
-          s.vrot += (i % 2 === 0 ? -1 : 1) * 2.8;
-        }
-
-        if (s.dx < minDx) {
-          s.dx = minDx;
-          s.vx = Math.abs(s.vx) * 0.65;
-        } else if (s.dx > maxDx) {
-          s.dx = maxDx;
-          s.vx = -Math.abs(s.vx) * 0.65;
-        }
-
-        const el = itemRefs.current[i];
-        if (el) {
-          el.style.transform = `translate3d(${s.dx.toFixed(2)}px, ${s.dy.toFixed(2)}px, 0) rotate(${s.rot.toFixed(2)}deg)`;
-        }
-      });
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   return (
     <div
-      ref={containerRef}
       aria-hidden="true"
-      className="hidden md:block fixed inset-0 pointer-events-none overflow-hidden z-20 opacity-35 transition-opacity duration-300"
+      className="hidden md:block fixed inset-0 pointer-events-none overflow-hidden z-20 opacity-35"
     >
-      {/* Subtle 4-point pastel sparkles */}
       {SPARKLES.map((sp, idx) => (
         <svg
           key={idx}
@@ -327,7 +157,7 @@ export const FloatingAiLogos: React.FC = () => {
             top: `${sp.y}%`,
             width: `${sp.size}px`,
             height: `${sp.size}px`,
-            animationDelay: `${sp.delay}s`,
+            animationDelay: sp.delay,
           }}
         >
           <path
@@ -337,23 +167,20 @@ export const FloatingAiLogos: React.FC = () => {
         </svg>
       ))}
 
-      {/* Physics-driven Floating AI Tool Logo Tiles */}
-      {LOGOS.map((logo, idx) => (
+      {LOGOS.map((logo) => (
         <div
           key={logo.id}
-          ref={(el) => {
-            itemRefs.current[idx] = el;
-          }}
           style={{
             left: `${logo.x}%`,
             top: `${logo.y}%`,
             width: `${logo.size}px`,
             height: `${logo.size}px`,
             transform: `rotate(${logo.baseRot}deg)`,
+            animationDelay: logo.delay,
           }}
-          className={`absolute flex items-center justify-center will-change-transform ${logo.bg} ${
-            logo.shape === 'circle' ? 'rounded-full' : 'rounded-[20px]'
-          } shadow-[-6px_-6px_16px_rgba(255,255,255,0.9),8px_8px_20px_rgba(163,177,198,0.42)]`}
+          className={`animate-float-gentle absolute flex items-center justify-center ${logo.bg} ${
+            logo.shape === 'circle' ? 'rounded-full' : 'rounded-[18px]'
+          } shadow-[-5px_-5px_14px_rgba(255,255,255,0.9),6px_6px_16px_rgba(163,177,198,0.38)]`}
         >
           {logo.icon}
         </div>
