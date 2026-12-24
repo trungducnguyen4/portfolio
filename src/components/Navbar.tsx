@@ -10,7 +10,6 @@ const SECTION_IDS = [
   'about',
   'live-demo',
   'agentic-workflow',
-  'experience',
   'achievements',
   'contact',
 ] as const;
@@ -66,9 +65,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   const navLinks: Array<{ id: SectionId; label: string }> = [
     { id: 'about', label: language === 'en' ? 'About' : 'Giới thiệu' },
-    { id: 'live-demo', label: language === 'en' ? 'Projects' : 'Dự án' },
+    { id: 'live-demo', label: language === 'en' ? 'Projects & Exp' : 'Dự án & Kinh nghiệm' },
     { id: 'agentic-workflow', label: language === 'en' ? 'Workflow' : 'Quy trình' },
-    { id: 'experience', label: language === 'en' ? 'Experience' : 'Kinh nghiệm' },
     { id: 'achievements', label: language === 'en' ? 'Achievements' : 'Thành tích' },
   ];
 
