@@ -33,7 +33,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#f0f4f8]/40 via-transparent to-[#f0f4f8]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative z-10 w-[92%] max-w-[1600px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Clean Landing Page Hero Copy & CTAs */}
           <div className="lg:col-span-7 text-center lg:text-left">
