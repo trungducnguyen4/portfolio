@@ -166,121 +166,28 @@ const PRODUCT_CASE_STUDIES: ProductCaseStudy[] = [
     anchorId: 'project-netviet',
     number: '02',
     accent: 'orange',
-    title: 'NetViet HR Pro & Enterprise AI Copilot',
-    subtitle: 'Production SME ERP · 40+ Nhân sự · 7 Phòng ban · Cloudflare Workers + D1 SQLite ($0/tháng)',
+    title: 'NetViet — ERP, Enterprise AI Copilot & n8n Automation',
+    subtitle: 'ERP & AI Systems Developer (07/2026 – Hiện tại · On-site) · 40+ Nhân sự · Cloudflare Workers + D1 + n8n ($0/tháng)',
     liveUrl: 'https://nexrall-hr-demo.netviettv-hr-manager.workers.dev/',
     liveLabelVi: 'Mở Live Demo NetViet HR',
     liveLabelEn: 'Open NetViet HR Demo',
     githubUrl: 'https://github.com/trungducnguyen4/nexrall-hr-manager---marketing',
     demoCredentials: 'Admin: admin / 123456 · Nhân viên (Chatbot): nhanvien / 123456',
     context: {
-      vi: 'Doanh nghiệp Marketing 40+ nhân sự thuộc 7 phòng ban quản lý chấm công, đơn nghỉ phép, tính lương 51 cột và giao việc trên nhiều file Excel rời rạc — gây sai lệch kỳ công, tốn chi phí thuê VPS/IP tĩnh (~8.4 triệu/năm) và khó kiểm soát quyền xem dữ liệu lương nhạy cảm.',
-      en: 'A 40+ person marketing agency across 7 departments managed attendance, leave, 51-column payroll, and tasks on scattered spreadsheets—causing payroll discrepancies, VPS/static-IP overhead, and salary exposure risks.',
+      vi: 'Công ty Marketing **40+ nhân sự (7 phòng ban)** quản lý chấm công, lương 51 cột, tuyển dụng và duyệt đơn trên Excel/Gmail rời rạc — dễ sai lệch, sót ứng viên trùng lặp, quên duyệt đơn quá hạn và tốn ~**8.4 triệu/năm** thuê VPS/IP tĩnh.',
+      en: 'A **40+ person marketing agency (7 departments)** managed attendance, 51-col payroll, hiring, and approvals via scattered Excel/Gmail—risking errors, duplicate applicants, missed SLAs, and ~**8.4M VND/yr** in VPS/static-IP costs.',
     },
     goal: {
-      vi: 'Số hóa trọn vẹn 12 phân hệ nhân sự & vận hành nội bộ (PWA Mobile + Desktop) với chi phí hạ tầng $0/tháng, tích hợp Trợ lý ảo AI Copilot gọi trực tiếp 24 công cụ nghiệp vụ kèm bảo mật phân quyền chặt ở tầng mã nguồn (Zero-Trust Tool-Layer RBAC).',
-      en: 'Digitize 12 HR & operations modules (PWA Mobile + Desktop) at $0/month cloud cost, powered by an Enterprise AI Copilot with 24 native tools guarded by code-level Zero-Trust Tool-Layer RBAC.',
+      vi: 'Số hóa trọn vẹn **12 phân hệ HR** + tự động hóa khép kín **Tuyển dụng ATS & Phê duyệt SLA 24/7** với chi phí hạ tầng **$0/tháng**, đảm bảo bảo mật phân quyền lương chặt chẽ ở tầng mã nguồn.',
+      en: 'Digitize **12 HR modules** and automate **24/7 ATS hiring & approval SLAs** at **$0/month** cloud cost with strict code-level salary RBAC.',
     },
     role: {
-      vi: 'End-to-End Full-stack & AI Systems Developer — khảo sát trực tiếp Ban Giám đốc & phòng HCNS để chuẩn hóa nghiệp vụ; thiết kế kiến trúc Cloudflare Workers + D1 SQLite (85+ bảng) + Durable Objects, chấm công Radar GPS Haversine, công thức lương chuẩn hóa và Multi-Provider AI Gateway.',
-      en: 'End-to-End Full-stack & AI Systems Developer — conducted stakeholder discovery with directors and HR; engineered Cloudflare Workers + D1 SQLite (85+ tables) + Durable Objects, Haversine GPS geofencing, payroll engine, and Multi-Provider AI Gateway.',
+      vi: '**ERP & AI Systems Developer** — khảo sát trực tiếp BGĐ & HCNS; thiết kế & triển khai trọn gói **Cloudflare Workers + D1 SQLite (85+ bảng) + R2**, **Multi-Provider AI Gateway** và **n8n Self-Host** trên Render + Supabase PG.',
+      en: '**ERP & AI Systems Developer** — led discovery with directors & HR; architected **Cloudflare Workers + D1 SQLite (85+ tables) + R2**, **Multi-Provider AI Gateway**, and **self-hosted n8n** on Render + Supabase PG.',
     },
     solution: {
-      vi: '1) Hạ tầng Serverless 0đ trên Cloudflare Workers + D1 + R2, thay thế hoàn toàn máy chấm công Wifi IP tĩnh bằng Radar GPS bán kính 150m (VP HCM & Hà Nội). 2) Multi-Provider AI Gateway (Gemini / OpenAI / Workers AI) có Circuit Breaker 30s, Hybrid RAG (Vector + Keyword + RRF), SSE Streaming và kiểm tra JWT ở tầng thực thi Tool để chặn tuyệt đối Prompt Injection.',
-      en: '1) Zero-cost Serverless stack on Cloudflare Workers + D1 + R2, replacing static-IP Wi-Fi attendance with 150m Haversine GPS radar (HCMC & Hanoi offices). 2) Multi-Provider AI Gateway (Gemini / OpenAI / Workers AI) with 30s Circuit Breaker, Hybrid RAG, SSE streaming, and code-level JWT Tool RBAC blocking Prompt Injection.',
-    },
-    diagramTitle: {
-      vi: 'Sơ đồ kiến trúc Serverless $0 & Zero-Trust AI Copilot (NetViet HR Pro)',
-      en: 'Zero-Cost Serverless & Zero-Trust AI Copilot Architecture (NetViet HR Pro)',
-    },
-    flowSteps: [
-      {
-        step: '01',
-        titleVi: 'PWA Client (Mobile/Web)',
-        titleEn: 'PWA Client (Mobile/Web)',
-        detailVi: '12 phân hệ HR, Check-in GPS 1 chạm & Widget Chat SSE',
-        detailEn: '12 HR modules, 1-tap GPS check-in & SSE Chat widget',
-      },
-      {
-        step: '02',
-        titleVi: 'Cloudflare Workers Edge',
-        titleEn: 'Cloudflare Workers Edge',
-        detailVi: 'REST API + Haversine Geofence 150m (Không cần VPS/IP tĩnh)',
-        detailEn: 'REST API + 150m Haversine Geofence ($0 VPS/static IP)',
-      },
-      {
-        step: '03',
-        titleVi: 'Multi-Provider AI Gateway',
-        titleEn: 'Multi-Provider AI Gateway',
-        detailVi: 'Gemini / OpenAI / Workers AI + Circuit Breaker 30s + Hybrid RAG',
-        detailEn: 'Gemini / OpenAI / Workers AI + 30s Circuit Breaker + Hybrid RAG',
-      },
-      {
-        step: '04',
-        titleVi: 'Tool-Layer RBAC Guard',
-        titleEn: 'Tool-Layer RBAC Guard',
-        detailVi: 'Xác thực JWT trước khi chạy 24 Tools — Chặn Prompt Injection (403)',
-        detailEn: 'Verify JWT before 24 tools execute — Block Prompt Injection (403)',
-      },
-      {
-        step: '05',
-        titleVi: 'Cloudflare D1 & R2',
-        titleEn: 'Cloudflare D1 & R2',
-        detailVi: 'SQLite 85+ bảng, Audit Logs & Durable Objects Realtime',
-        detailEn: '85+ table SQLite DB, Audit Logs & Realtime Durable Objects',
-      },
-    ],
-    screenshots: [
-      {
-        url: '/images/netviet-hr-dashboard.png',
-        captionVi: 'Trang chủ Tổng quan Vận hành & Bản đồ Radar Check-in GPS (HCM & Hà Nội)',
-        captionEn: 'Operations Dashboard & Multi-Office GPS Check-in Radar (HCMC & Hanoi)',
-      },
-      {
-        url: '/images/netviet-ai-copilot-chat.png',
-        captionVi: 'Trợ lý ảo HR AI Copilot: Hybrid RAG, 24 Tools & Telemetry thực tế',
-        captionEn: 'HR AI Copilot: Hybrid RAG, 24 Tools & Realtime Telemetry',
-      },
-      {
-        url: '/images/netviet-lighthouse-perf.png',
-        captionVi: 'Hiệu năng Production đạt Lighthouse Performance 99/100 (LCP 0.8s, TBT 0ms)',
-        captionEn: 'Production Lighthouse Performance 99/100 (LCP 0.8s, TBT 0ms)',
-      },
-    ],
-    metrics: [
-      { labelVi: 'Nhân sự vận hành thực tế', labelEn: 'Active Production Users', value: '40+ users' },
-      { labelVi: 'Chi phí hạ tầng Serverless', labelEn: 'Cloud Infra Cost', value: '$0/tháng' },
-      { labelVi: 'Tiết kiệm chi phí cố định', labelEn: 'Annual Infra Savings', value: '8.4tr/năm' },
-      { labelVi: 'Native AI Function Tools', labelEn: 'Native AI Tools', value: '24 tools' },
-    ],
-    techTags: ['Cloudflare Workers', 'D1 SQLite', 'Durable Objects', 'Hybrid RAG', 'Multi-Provider Gateway', 'Tool-Layer RBAC', 'Haversine GPS'],
-  },
-  {
-    id: 'n8n-ats',
-    anchorId: 'project-n8n-ats',
-    number: '03',
-    accent: 'purple',
-    title: 'NetViet HR — AI Recruitment & Operations Automation (n8n)',
-    subtitle: 'Zero-Touch ATS & Approval SLA · n8n Wait 24h/48h · Transitive Clustering · Gemini 2.0 Flash · Auto Attendance Sync',
-    liveUrl: 'https://nexrall-hr-demo.netviettv-hr-manager.workers.dev/#/apply',
-    liveLabelVi: 'Mở Cổng Ứng Tuyển (#/apply)',
-    liveLabelEn: 'Open Apply Portal (#/apply)',
-    githubUrl: 'https://github.com/trungducnguyen4/nexrall-hr-manager---marketing',
-    context: {
-      vi: 'Phòng HCNS nhận CV rải rác từ Gmail, TopCV và form tuyển dụng: mất 15–20 phút/hồ sơ để đọc lọc, dễ bỏ sót ứng viên nộp trùng nhiều lần bằng SĐT/Email khác nhau và có rủi ro gửi nhầm email. Song song đó, đơn nghỉ phép / OT / WFH thường bị quản lý quên duyệt quá hạn và phải cập nhật lại bảng chấm công thủ công cuối tháng.',
-      en: 'HR received CVs across Gmail, TopCV, and web forms—spending 15–20 minutes per resume, struggling with repeat applicants using alternate emails/phones, and risking accidental emails. Meanwhile, Leave/OT/WFH approvals stalled without SLA alerts and required manual attendance sheet reconciliation.',
-    },
-    goal: {
-      vi: 'Tự động hóa khép kín 24/7 cả hai trụ cột vận hành với chi phí $0/tháng: (1) Vòng đời tuyển dụng ATS (Gom cụm trùng lặp bắc cầu → AI sàng lọc & Automated Shortlisting → n8n Wait 24h Hard-Delete / Offer Letter → Auto-Onboard) và (2) Approval Auto-Escalation (n8n Wait 24h/48h) kèm Auto Attendance Sync.',
-      en: 'Automate both HR pillars 24/7 at $0/month: (1) Full ATS lifecycle (Transitive Duplicate Clustering → AI Fit & Automated Shortlisting → n8n Wait 24h Hard-Delete / Offer → Auto-Onboard) and (2) Approval Auto-Escalation (n8n Wait 24h/48h) with Auto Attendance Calendar Sync.',
-    },
-    role: {
-      vi: 'AI Automation Architect & Full-stack Engineer — tách bạch App (state, shadcn/ui table, Split-Screen Drawer 85%, RBAC, leave_balance_ledger) và n8n (AI bóc tách, n8n Wait 24h/48h timers, Gmail OAuth2); tự deploy n8n Docker trên Render 512MB + Supabase PostgreSQL + Cloudflare Cron Keep-Alive kèm bộ Unit/Integration tests đầy đủ.',
-      en: 'AI Automation Architect & Full-stack Engineer — decoupled App ownership (state, shadcn/ui table, 85% Split-Screen Drawer, RBAC, ledger) from n8n orchestration (AI parsing, n8n Wait 24h/48h timers, Gmail OAuth2); self-hosted Dockerized n8n on Render 512MB + Supabase PG + Cron Keep-Alive with automated test suites.',
-    },
-    solution: {
-      vi: '1) ATS & Clustering: Chuẩn hóa Email/SĐT (+84/09xx) chạy Transitive Duplicate Clustering gom cụm trùng bắc cầu (A-B-C), Automated Shortlisting theo quy tắc cứng & Fit Score (≥75 Shortlist, ≤40 hẹn n8n Wait 24h gửi mail từ chối & Hard-Delete), tích hợp 1-click Demo Auto-Fill trên #/apply và Auto-Onboard khi đồng ý Offer. 2) Approval SLA & Sync: Đơn Nghỉ phép / OT / WFH kích hoạt n8n Wait 24h/48h — sau 24h nhắc người duyệt, sau 48h tự Leo thang 48h lên HCNS / BGĐ; khi duyệt chốt tự động chạy Auto Attendance Sync (bỏ qua Chủ nhật, tự xóa cờ đi muộn) và ghi sổ cái phép năm.',
-      en: '1) ATS & Clustering: Email/Phone normalization powers Transitive Duplicate Clustering (A-B-C adjacency), rule + AI Fit Automated Shortlisting (≥75 shortlist, ≤40 n8n Wait 24h reject + Hard-Delete), 1-click Demo Auto-Fill on #/apply, and Auto-Onboard. 2) Approval SLA & Sync: Leave/OT/WFH trigger n8n Wait 24h/48h (24h reminder → 48h escalation to HR/Directors), while approved leave runs Auto Attendance Calendar Sync (skipping Sundays, clearing late flags) with ledger accounting.',
+      vi: '**1) ERP & AI Copilot:** Radar GPS 150m (HCM/HN), **24 Native Tools**, Hybrid RAG, Circuit Breaker 30s, SSE streaming & **Tool-Layer RBAC** chặn Prompt Injection. **2) n8n Automation:** **Transitive Duplicate Clustering**, **Gemini 2.0** chấm Fit Score & Shortlist, **n8n Wait 24h/48h** (Hard-Delete / Leo thang HCNS & BGĐ), **Auto Attendance Sync** & Auto-Onboard.',
+      en: '**1) ERP & AI Copilot:** 150m GPS Radar (HCMC/HN), **24 Native Tools**, Hybrid RAG, 30s Circuit Breaker, SSE streaming & **Tool-Layer RBAC**. **2) n8n Automation:** **Transitive Duplicate Clustering**, **Gemini 2.0** scoring & shortlisting, **n8n Wait 24h/48h** (Hard-Delete / HR-Exec escalation), **Auto Attendance Sync** & Auto-Onboard.',
     },
     diagramTitle: {
       vi: 'Sơ đồ Luồng Tự động hóa Tuyển dụng & Phê duyệt SLA (n8n + Gemini 2.0 Flash)',
@@ -325,28 +232,28 @@ const PRODUCT_CASE_STUDIES: ProductCaseStudy[] = [
     ],
     screenshots: [
       {
-        url: '/images/netviet-approval-escalation-sync.png',
-        captionVi: 'Approval Auto-Escalation (Leo thang 48h → HCNS/BGĐ) & Tự động đồng bộ bảng chấm công',
-        captionEn: 'Approval Auto-Escalation (48h → HR/Exec) & Auto Attendance Calendar Sync',
+        url: '/images/netviet-hr-dashboard.png',
+        captionVi: 'Tổng quan Vận hành NetViet HR Pro, Radar GPS & AI Copilot (24 Tools)',
+        captionEn: 'NetViet HR Pro Dashboard, GPS Radar & AI Copilot (24 Tools)',
       },
       {
         url: '/images/netviet-recruitment-duplicate-cluster.png',
-        captionVi: 'Bảng Tuyển dụng shadcn/ui: Gom cụm ứng viên trùng SĐT/Email (Trùng SĐT · Cùng cụm) & bộ lọc Shortlist',
-        captionEn: 'shadcn/ui Recruitment Table: Duplicate Applicant Clustering & Auto-Shortlist Filters',
+        captionVi: 'Tuyển dụng ATS: Gom cụm trùng SĐT/Email & Approval Auto-Escalation 24h/48h',
+        captionEn: 'ATS Hiring: Duplicate Applicant Clustering & 24h/48h Approval Escalation',
       },
       {
-        url: '/images/netviet-cloudflare-observatory.png',
-        captionVi: 'Hạ tầng Cloudflare Workers & Cron Keep-Alive vận hành ổn định 24/7 ($0/tháng)',
-        captionEn: 'Cloudflare Workers & Cron Keep-Alive running 24/7 at $0/month',
+        url: '/images/netviet-lighthouse-perf.png',
+        captionVi: 'Hiệu năng Production đạt Lighthouse Performance 99/100 (LCP 0.8s, TBT 0ms)',
+        captionEn: 'Production Lighthouse Performance 99/100 (LCP 0.8s, TBT 0ms)',
       },
     ],
     metrics: [
-      { labelVi: 'Giảm thời gian sàng lọc CV', labelEn: 'CV Screening Reduced', value: '-80%' },
-      { labelVi: 'Leo thang duyệt đơn tự động', labelEn: 'Auto-Escalation SLA', value: '24h / 48h' },
-      { labelVi: 'Chi phí vận hành 24/7', labelEn: '24/7 Infra Cost', value: '$0/tháng' },
-      { labelVi: 'Luồng tự động hóa n8n', labelEn: 'Active n8n Flows', value: '5+ Flows' },
+      { labelVi: 'Nhân sự vận hành thực tế', labelEn: 'Active Production Users', value: '40+ users' },
+      { labelVi: 'Chi phí hạ tầng 24/7', labelEn: '24/7 Cloud Infra Cost', value: '$0/tháng' },
+      { labelVi: 'Giảm thời gian lọc CV', labelEn: 'CV Screening Reduced', value: '-80%' },
+      { labelVi: 'Tiết kiệm chi phí cố định', labelEn: 'Annual Infra Savings', value: '8.4tr/năm' },
     ],
-    techTags: ['n8n Self-Host', 'Gemini 2.0 Flash', 'Gmail OAuth2', 'Render + Supabase PG', 'Cloudflare Cron', 'Anti-Misclick Guard'],
+    techTags: ['Cloudflare Workers', 'D1 SQLite', 'Hybrid RAG', 'Tool-Layer RBAC', 'n8n Self-Host', 'Gemini 2.0 Flash', 'Gmail OAuth2'],
   },
 ];
 
@@ -363,7 +270,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
   experiences = [],
 }) => {
   const { language } = useLanguage();
-  const visibleExperiences = experiences.filter((item) => item.id !== 'vco');
+  const visibleExperiences = experiences.filter((item) => item.id !== 'vco' && item.id !== 'netviet');
 
   const getAccentStyles = (accent: ProductCaseStudy['accent']) => {
     if (accent === 'teal') {
@@ -440,7 +347,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                   {p.id === 'examtrust'
                     ? 'ExamTrust'
                     : p.id === 'netviet'
-                      ? 'NetViet HR Pro'
+                      ? 'NetViet (ERP · AI · n8n)'
                       : 'AI Recruitment & n8n'}
                 </span>
               </a>
@@ -610,8 +517,8 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                     </div>
                   </div>
 
-                  {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (n8n dùng Interactive Flow Canvas) */}
-                  {project.id === 'n8n-ats' ? (
+                  {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (NetViet dùng Interactive n8n Flow Canvas) */}
+                  {project.id === 'netviet' || project.id === 'n8n-ats' ? (
                     <div className="rounded-2xl overflow-hidden border border-zinc-200/90 shadow-2xs bg-white">
                       <N8nWorkflowScreenInScreen />
                     </div>

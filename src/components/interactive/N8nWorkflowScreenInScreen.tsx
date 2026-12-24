@@ -1,20 +1,65 @@
 import React, { useState, useEffect } from 'react';
 import {
   Play,
-  Mail,
-  FileText,
-  Sparkles,
   GitBranch,
   Split,
   Clock,
-  Send,
-  UserPlus,
   CheckCircle2,
-  Database,
   RotateCcw,
   Terminal,
+  Mail,
 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+
+const GmailLogo: React.FC<{ className?: string }> = ({ className = 'w-8 h-8' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path fill="#4285F4" d="M2 6.5V18a2 2 0 0 0 2 2h2V10.5l6 4.5 6-4.5V20h2a2 2 0 0 0 2-2V6.5c0-1.6-1.8-2.5-3.1-1.5L12 10.2 5.1 5C3.8 4 2 4.9 2 6.5Z" />
+    <path fill="#34A853" d="M18 10.5V20h2a2 2 0 0 0 2-2V6.5l-4 4Z" />
+    <path fill="#FBBC05" d="M18 10.5l4-4c0-1.6-1.8-2.5-3.1-1.5L18 5.7v4.8Z" />
+    <path fill="#EA4335" d="M6 10.5V5.7L12 10.2l6-4.5v4.8l-6 4.5-6-4.5Z" />
+    <path fill="#C5221F" d="M2 6.5c0-1.6 1.8-2.5 3.1-1.5L6 5.7v4.8l-4-4Z" />
+  </svg>
+);
+
+const CloudflareLogo: React.FC<{ className?: string }> = ({ className = 'w-8 h-8' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path fill="#F38020" d="M16.5 16.5h-11c-1.9 0-3.5-1.5-3.5-3.4 0-1.7 1.2-3.1 2.9-3.4C5.4 7.3 7.5 5.5 10 5.5c2.2 0 4.1 1.4 4.8 3.4.5-.2 1.1-.4 1.7-.4 2.2 0 4 1.8 4 4s-1.8 4-4 4Z" />
+    <path fill="#FAAE40" d="M18.8 11.4c-.4-.1-.9-.2-1.3-.2-2 0-3.6 1.5-3.8 3.4h7.3c.6 0 1-.4 1-1 0-1.1-.8-2-1.9-2.2h-1.3Z" />
+  </svg>
+);
+
+const GeminiLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="n8n-gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#1BA1E3" />
+        <stop offset="50%" stopColor="#6E56CF" />
+        <stop offset="100%" stopColor="#EA4335" />
+      </linearGradient>
+    </defs>
+    <path
+      fill="url(#n8n-gemini-grad)"
+      d="M12 2c.3 5.2 4.8 9.7 10 10-5.2.3-9.7 4.8-10 10-.3-5.2-4.8-9.7-10-10 5.2-.3 9.7-4.8 10-10Z"
+    />
+  </svg>
+);
+
+const N8nWebhookLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <circle cx="6" cy="12" r="2.6" fill="none" stroke="#EA4B71" strokeWidth="2.2" />
+    <circle cx="18" cy="7" r="2.6" fill="none" stroke="#EA4B71" strokeWidth="2.2" />
+    <circle cx="18" cy="17" r="2.6" fill="none" stroke="#EA4B71" strokeWidth="2.2" />
+    <path d="M8.5 11L15.5 8M8.5 13L15.5 16" stroke="#EA4B71" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+const PdfFileLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path fill="#E11D48" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
+    <path fill="#FDA4AF" d="M14 2v5h5l-5-5Z" />
+    <text x="12" y="16.5" textAnchor="middle" fill="#ffffff" fontSize="6.5" fontWeight="800" fontFamily="ui-sans-serif, system-ui, sans-serif">PDF</text>
+  </svg>
+);
 
 interface DemoScenario {
   id: string;
@@ -219,39 +264,39 @@ interface CanvasNode {
   icon: React.ReactNode;
 }
 
-const NODE_WIDTH = 122;
+const NODE_SIZE = 62;
 
 const NODES: CanvasNode[] = [
-  { id: 'trigger', label: '1. Gmail Trigger', sub: 'CV / Offer Reply', x: 14, y: 158, color: '#EA4335', icon: <Mail className="w-3.5 h-3.5" /> },
-  { id: 'pdf', label: '2. Extract PDF', sub: 'Read CV Text', x: 152, y: 158, color: '#64748B', icon: <FileText className="w-3.5 h-3.5" /> },
-  { id: 'gemini', label: '3. Gemini 2.0 AI', sub: 'Score & JSON', x: 290, y: 158, color: '#8B5CF6', icon: <Sparkles className="w-3.5 h-3.5" /> },
-  { id: 'if1', label: 'IF 1: Hợp lệ?', sub: 'Anti-Spam', x: 428, y: 158, color: '#10B981', icon: <GitBranch className="w-3.5 h-3.5" /> },
-  { id: 'switch', label: 'SWITCH: Score', sub: '3-Tier Router', x: 566, y: 158, color: '#3B82F6', icon: <Split className="w-3.5 h-3.5" /> },
+  { id: 'trigger', label: 'Gmail Trigger', sub: 'CV / Offer Reply', x: 30, y: 150, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
+  { id: 'pdf', label: 'Extract PDF', sub: 'Read CV Text', x: 170, y: 150, color: '#E11D48', icon: <PdfFileLogo className="w-7 h-7" /> },
+  { id: 'gemini', label: 'Gemini 2.0 AI', sub: 'Score & JSON', x: 310, y: 150, color: '#6E56CF', icon: <GeminiLogo className="w-7 h-7" /> },
+  { id: 'if1', label: 'IF: Valid CV?', sub: 'Anti-Spam', x: 450, y: 150, color: '#16A34A', icon: <GitBranch className="w-6 h-6 text-emerald-600" /> },
+  { id: 'switch', label: 'Switch Score', sub: '3-Tier Router', x: 590, y: 150, color: '#2563EB', icon: <Split className="w-6 h-6 text-blue-600" /> },
 
   // Branch A: >= 80
-  { id: 'if2', label: 'IF 2: Ngân sách?', sub: '<= Budget Max', x: 708, y: 40, color: '#10B981', icon: <GitBranch className="w-3.5 h-3.5" /> },
-  { id: 'fast_api', label: '[A1] Fast-Track', sub: 'POST NetViet HR', x: 850, y: 8, color: '#EE4D2D', icon: <Database className="w-3.5 h-3.5" /> },
-  { id: 'fast_mail', label: '[A1] Mời PV', sub: 'Gmail Reply', x: 990, y: 8, color: '#EA4335', icon: <Send className="w-3.5 h-3.5" /> },
-  { id: 'bgd_api', label: '[A2] Chờ BGĐ', sub: 'POST NetViet HR', x: 850, y: 84, color: '#F59E0B', icon: <Database className="w-3.5 h-3.5" /> },
-  { id: 'bgd_mail', label: '[A2] Báo BGĐ', sub: 'Gmail Escalate', x: 990, y: 84, color: '#EA4335', icon: <Send className="w-3.5 h-3.5" /> },
+  { id: 'if2', label: 'IF: Budget?', sub: '<= Budget Max', x: 730, y: 40, color: '#16A34A', icon: <GitBranch className="w-6 h-6 text-emerald-600" /> },
+  { id: 'fast_api', label: 'Fast-Track', sub: 'Cloudflare Worker', x: 870, y: 4, color: '#F38020', icon: <CloudflareLogo className="w-8 h-8" /> },
+  { id: 'fast_mail', label: 'Invite Interview', sub: 'Gmail Reply', x: 1010, y: 4, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
+  { id: 'bgd_api', label: 'Exec Approval', sub: 'Cloudflare Worker', x: 870, y: 102, color: '#F38020', icon: <CloudflareLogo className="w-8 h-8" /> },
+  { id: 'bgd_mail', label: 'Alert Director', sub: 'Gmail Escalate', x: 1010, y: 102, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
 
   // Branch B: 55-79
-  { id: 'mid_api', label: '[B] Tiềm năng', sub: 'POST NetViet HR', x: 708, y: 158, color: '#0EA5E9', icon: <Database className="w-3.5 h-3.5" /> },
-  { id: 'mid_wait', label: '[B] Wait 48h', sub: 'SLA Timer', x: 850, y: 158, color: '#6366F1', icon: <Clock className="w-3.5 h-3.5" /> },
-  { id: 'mid_sla', label: '[B] Nhắc HCNS', sub: 'SLA Alert Mail', x: 990, y: 158, color: '#EA4335', icon: <Send className="w-3.5 h-3.5" /> },
+  { id: 'mid_api', label: 'Potential Pool', sub: 'Cloudflare Worker', x: 730, y: 198, color: '#F38020', icon: <CloudflareLogo className="w-8 h-8" /> },
+  { id: 'mid_wait', label: 'Wait 48h', sub: 'SLA Timer', x: 870, y: 198, color: '#6366F1', icon: <Clock className="w-6 h-6 text-indigo-600" /> },
+  { id: 'mid_sla', label: 'SLA Alert', sub: 'Gmail Remind', x: 1010, y: 198, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
 
   // Branch C: < 55
-  { id: 'if3', label: 'IF 3: Vị trí khác?', sub: 'Alt Job Match', x: 708, y: 248, color: '#10B981', icon: <GitBranch className="w-3.5 h-3.5" /> },
-  { id: 'alt_mail', label: '[C1] Gợi ý vị trí', sub: 'Gmail Reply', x: 850, y: 248, color: '#A855F7', icon: <Send className="w-3.5 h-3.5" /> },
+  { id: 'if3', label: 'Wait 24h', sub: 'Auto-Reject', x: 730, y: 300, color: '#16A34A', icon: <Clock className="w-6 h-6 text-amber-600" /> },
+  { id: 'alt_mail', label: 'Alt Role Mail', sub: 'Gmail & Delete', x: 870, y: 300, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
 
   // Offer Onboard shortcut
-  { id: 'onboard_api', label: '[OFFER] Tạo NV', sub: 'POST /onboard', x: 428, y: 274, color: '#EE4D2D', icon: <UserPlus className="w-3.5 h-3.5" /> },
-  { id: 'onboard_mail', label: '[OFFER] Welcome', sub: 'Send Pass@123', x: 566, y: 274, color: '#10B981', icon: <Send className="w-3.5 h-3.5" /> },
+  { id: 'onboard_api', label: 'Auto-Onboard', sub: 'Cloudflare D1', x: 450, y: 300, color: '#F38020', icon: <CloudflareLogo className="w-8 h-8" /> },
+  { id: 'onboard_mail', label: 'Welcome Mail', sub: 'Gmail Pass@123', x: 590, y: 300, color: '#EA4335', icon: <GmailLogo className="w-8 h-8" /> },
 
   // Approval SLA 24h/48h & Attendance Sync lane
-  { id: 'leave_hook', label: '[HR] Đơn Nghỉ/OT', sub: 'Webhook SLA', x: 14, y: 274, color: '#E11D48', icon: <Clock className="w-3.5 h-3.5" /> },
-  { id: 'sla_wait', label: 'Wait 24h / 48h', sub: 'Remind → BGĐ', x: 152, y: 274, color: '#F59E0B', icon: <GitBranch className="w-3.5 h-3.5" /> },
-  { id: 'escalate_sync', label: 'Sync Bảng Công', sub: 'Ledger & Clear Late', x: 290, y: 274, color: '#0D9488', icon: <Database className="w-3.5 h-3.5" /> },
+  { id: 'leave_hook', label: 'Leave / OT', sub: 'n8n Webhook', x: 30, y: 300, color: '#EA4B71', icon: <N8nWebhookLogo className="w-7 h-7" /> },
+  { id: 'sla_wait', label: 'Wait 24h / 48h', sub: 'Remind → BGĐ', x: 170, y: 300, color: '#F59E0B', icon: <Clock className="w-6 h-6 text-amber-600" /> },
+  { id: 'escalate_sync', label: 'Sync Calendar', sub: 'Cloudflare D1', x: 310, y: 300, color: '#F38020', icon: <CloudflareLogo className="w-8 h-8" /> },
 ];
 
 const EDGES: [string, string][] = [
@@ -372,15 +417,9 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
         })}
       </div>
 
-      {/* Full-Width n8n Light Dotted Canvas (Nothing covering the workflow!) */}
-      <div
-        className="w-full overflow-x-auto p-4 sm:p-5 bg-white relative"
-        style={{
-          backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
-          backgroundSize: '18px 18px',
-        }}
-      >
-        <div className="relative mx-auto" style={{ width: '1128px', height: '350px' }}>
+      {/* Full-Width Pure White Canvas (Clean n8n style, no dot grid) */}
+      <div className="w-full overflow-x-auto p-5 sm:p-6 bg-white relative">
+        <div className="relative mx-auto" style={{ width: '1120px', height: '405px' }}>
           {/* SVG Edges */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none">
             {EDGES.map(([fromId, toId], idx) => {
@@ -388,10 +427,10 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
               const b = NODES.find(n => n.id === toId);
               if (!a || !b) return null;
               if (fromId === 'trigger' && toId === 'gemini' && scenario.id !== 'offer-onboard') return null;
-              const x1 = a.x + NODE_WIDTH;
-              const y1 = a.y + 26;
+              const x1 = a.x + NODE_SIZE;
+              const y1 = a.y + NODE_SIZE / 2;
               const x2 = b.x;
-              const y2 = b.y + 26;
+              const y2 = b.y + NODE_SIZE / 2;
               const mx = (x1 + x2) / 2;
               const isEdgeActive =
                 visitedSet.has(fromId) &&
@@ -402,57 +441,57 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
                   <path
                     d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
                     fill="none"
-                    stroke={isEdgeActive ? '#10B981' : '#CBD5E1'}
-                    strokeWidth={isEdgeActive ? 2.5 : 1.75}
+                    stroke={isEdgeActive ? '#10B981' : '#94A3B8'}
+                    strokeWidth={isEdgeActive ? 2.25 : 1.5}
                     strokeDasharray={isEdgeActive ? '6 3' : undefined}
                   />
-                  <circle cx={x1} cy={y1} r={3} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
-                  <circle cx={x2} cy={y2} r={3} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
+                  <circle cx={x1} cy={y1} r={3.5} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
+                  <circle cx={x2} cy={y2} r={3.5} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
                 </g>
               );
             })}
           </svg>
 
-          {/* n8n Light-Mode Nodes */}
+          {/* Clean n8n-Style Square Brand Logo Nodes with Label Underneath */}
           {NODES.map((node) => {
             const isVisited = visitedSet.has(node.id);
             const isSelected = selectedNodeId === node.id;
             const out = scenario.nodeOutputs[node.id];
             return (
-              <button
+              <div
                 key={node.id}
-                type="button"
-                onClick={() => out && setSelectedNodeId(node.id)}
-                style={{ left: `${node.x}px`, top: `${node.y}px`, width: `${NODE_WIDTH}px` }}
-                className={`absolute rounded-xl p-2 text-left transition-all border cursor-pointer ${
-                  isSelected
-                    ? 'bg-white border-[#EE4D2D] ring-2 ring-[#EE4D2D]/25 shadow-md z-10'
-                    : isVisited
-                      ? 'bg-white border-emerald-500 shadow-sm hover:shadow-md'
-                      : 'bg-white/90 border-slate-200 opacity-55 hover:opacity-90 shadow-2xs'
-                }`}
+                style={{ left: `${node.x}px`, top: `${node.y}px`, width: `${NODE_SIZE}px` }}
+                className="absolute flex flex-col items-center"
               >
-                <div className="flex items-center gap-1.5">
-                  <div
-                    className="w-6 h-6 rounded-lg flex items-center justify-center text-white shrink-0 shadow-2xs"
-                    style={{ backgroundColor: node.color }}
-                  >
-                    {node.icon}
+                <button
+                  type="button"
+                  onClick={() => out && setSelectedNodeId(node.id)}
+                  style={{ width: `${NODE_SIZE}px`, height: `${NODE_SIZE}px` }}
+                  className={`relative rounded-[14px] flex items-center justify-center transition-all border cursor-pointer bg-white ${
+                    isSelected
+                      ? 'border-[#EE4D2D] ring-2 ring-[#EE4D2D]/25 shadow-md z-10'
+                      : isVisited
+                        ? 'border-emerald-500 shadow-sm hover:shadow-md'
+                        : 'border-slate-300 opacity-70 hover:opacity-100 hover:border-slate-400'
+                  }`}
+                >
+                  {node.icon}
+                  {isVisited && out && (
+                    <span className="absolute -top-2 -right-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-mono font-bold shadow-xs">
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                      {out.ms}
+                    </span>
+                  )}
+                </button>
+                <div className="mt-1.5 text-center w-[112px] pointer-events-none">
+                  <div className="text-[11px] font-bold text-slate-800 leading-tight truncate">
+                    {node.label}
                   </div>
-                  <div className="min-w-0">
-                    <div className="text-[10.5px] font-extrabold text-slate-900 truncate">{node.label}</div>
-                    <div className="text-[9.5px] text-slate-500 truncate font-medium">{node.sub}</div>
+                  <div className="text-[9.5px] text-slate-400 leading-tight truncate">
+                    {node.sub}
                   </div>
                 </div>
-                {isVisited && out && (
-                  <div className="mt-1.5 pt-1 border-t border-slate-100 flex items-center justify-between text-[9px] font-mono font-bold text-emerald-600">
-                    <span className="inline-flex items-center gap-0.5">
-                      <CheckCircle2 className="w-2.5 h-2.5" /> OK
-                    </span>
-                    <span>{out.ms}ms</span>
-                  </div>
-                )}
-              </button>
+              </div>
             );
           })}
         </div>
