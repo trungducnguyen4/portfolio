@@ -535,10 +535,30 @@ Chỉ khi reviewer xác nhận APPROVED mới đủ điều kiện Commit & Push
   },
   experiences: [
     {
+      id: "lean-solutions",
+      company: "Lean Solutions",
+      role: "Full-stack Developer",
+      period: "Tháng 12/2026 - Hiện tại",
+      duration: "Hiện tại",
+      location: "TP. Thủ Đức, TP. Hồ Chí Minh",
+      workType: "Full-time",
+      logo: "",
+      description: "Tham gia phát triển các giải pháp chuyển đổi số và phần mềm quản trị doanh nghiệp tại **Công ty TNHH Công nghệ và Giải pháp Tinh Gọn (Lean Solutions)**.",
+      responsibilities: [
+        "Phát triển và bảo trì các tính năng **Full-stack** cho hệ thống quản trị doanh nghiệp (**HRM / CRM / ERP / POS / Timesheet**).",
+        "Phối hợp chặt chẽ với đội ngũ sản phẩm để tối ưu hóa **quy trình vận hành**, hiệu năng API và trải nghiệm người dùng.",
+        "Tuân thủ quy trình **Git Flow**, code review và kiểm thử chất lượng trước khi triển khai."
+      ],
+      tags: ["Full-stack Developer", "ERP / HRM", "CRM", "Digital Transformation"],
+      media: {
+        projectUrl: "https://intro.leansolutions.vn/"
+      }
+    },
+    {
       id: "netviet",
       company: "NetViet",
       role: "ERP & AI Systems Developer",
-      period: "Tháng 07/2026 - Hiện tại",
+      period: "Tháng 07/2026 - Tháng 11/2026",
       duration: "3 tháng",
       location: "TP. Hồ Chí Minh · On-site",
       workType: "Internship",
