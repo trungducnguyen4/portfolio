@@ -227,55 +227,69 @@ export const FloatingAiLogos: React.FC = () => {
       const currentY = window.scrollY;
       const delta = currentY - lastScrollY;
       lastScrollY = currentY;
-      // Apply upward inertia impulse when user scrolls down (hitting top ceiling)
-      const clampedDelta = Math.max(-80, Math.min(80, delta));
+      // Stronger physics impulse when user scrolls down/up
+      const clampedDelta = Math.max(-120, Math.min(120, delta));
       states.forEach((s, i) => {
         const mass = LOGOS[i].mass;
         const dir = i % 2 === 0 ? 1 : -1;
-        s.vy += (-clampedDelta * 0.48) / mass;
-        s.vx += (clampedDelta * 0.08 * dir) / mass;
-        s.vrot += (clampedDelta * 0.09 * dir) / mass;
+        // Downward scroll makes logos fall/bounce dynamically across the viewport
+        s.vy += (clampedDelta * 1.15) / mass;
+        s.vx += (clampedDelta * 0.28 * dir) / mass;
+        s.vrot += (clampedDelta * 0.26 * dir) / mass;
       });
     };
 
     const tick = (now: number) => {
       const t = (now - startTime) * 0.001;
-      const container = containerRef.current;
-      const cHeight = container?.clientHeight || 720;
+      const vHeight = window.innerHeight || 900;
+      const vWidth = window.innerWidth || 1440;
 
       states.forEach((s, i) => {
         const logo = LOGOS[i];
-        // Gentle spring back toward origin
-        const springK = 0.042;
-        const damping = 0.87;
+        // Livelier spring & higher bounciness
+        const springK = 0.022;
+        const damping = 0.91;
 
-        const targetY = Math.sin(t * 0.9 + logo.phase) * 9;
-        const targetX = Math.cos(t * 0.7 + logo.phase) * 5;
+        const targetY = Math.sin(t * 1.35 + logo.phase) * 24;
+        const targetX = Math.cos(t * 1.05 + logo.phase) * 14;
+        const targetRot = logo.baseRot + Math.sin(t * 1.2 + logo.phase) * 10;
 
         s.vy += (targetY - s.dy) * springK;
         s.vx += (targetX - s.dx) * springK;
-        s.vrot += (logo.baseRot - s.rot) * 0.04;
+        s.vrot += (targetRot - s.rot) * 0.032;
 
         s.vy *= damping;
         s.vx *= damping;
-        s.vrot *= 0.86;
+        s.vrot *= 0.89;
 
         s.dy += s.vy;
         s.dx += s.vx;
         s.rot += s.vrot;
 
-        // Top ceiling bounce (right under fixed navbar ~72px from hero top)
-        const baseTopPx = (logo.y / 100) * cHeight;
-        const minDy = -(baseTopPx - 14);
-        const maxDy = cHeight - baseTopPx - logo.size - 12;
+        // Bounce off fixed top navbar ceiling (~74px) and bottom viewport floor
+        const baseTopPx = (logo.y / 100) * vHeight;
+        const baseLeftPx = (logo.x / 100) * vWidth;
+        const minDy = -(baseTopPx - 74);
+        const maxDy = vHeight - baseTopPx - logo.size - 16;
+        const minDx = -baseLeftPx + 12;
+        const maxDx = vWidth - baseLeftPx - logo.size - 12;
 
         if (s.dy < minDy) {
           s.dy = minDy;
-          s.vy = Math.abs(s.vy) * 0.58; // Soft elastic bounce off the top ceiling
-          s.vrot += (i % 2 === 0 ? 1 : -1) * 1.4;
+          s.vy = Math.abs(s.vy) * 0.72;
+          s.vrot += (i % 2 === 0 ? 1 : -1) * 3.2;
         } else if (s.dy > maxDy) {
           s.dy = maxDy;
-          s.vy = -Math.abs(s.vy) * 0.52;
+          s.vy = -Math.abs(s.vy) * 0.68;
+          s.vrot += (i % 2 === 0 ? -1 : 1) * 2.8;
+        }
+
+        if (s.dx < minDx) {
+          s.dx = minDx;
+          s.vx = Math.abs(s.vx) * 0.65;
+        } else if (s.dx > maxDx) {
+          s.dx = maxDx;
+          s.vx = -Math.abs(s.vx) * 0.65;
         }
 
         const el = itemRefs.current[i];
@@ -300,7 +314,7 @@ export const FloatingAiLogos: React.FC = () => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden z-0"
+      className="hidden md:block fixed inset-0 pointer-events-none overflow-hidden z-20 opacity-85"
     >
       {/* Subtle 4-point pastel sparkles */}
       {SPARKLES.map((sp, idx) => (
