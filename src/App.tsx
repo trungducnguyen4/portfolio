@@ -11,6 +11,7 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
 import { CustomizerModal } from './components/CustomizerModal';
+import { ScrollReveal } from './components/ScrollReveal';
 import { EtpTesolDemoPage } from './pages/EtpTesolDemoPage';
 import { InteractiveShowcaseSection } from './components/interactive/InteractiveShowcaseSection';
 import type { ActiveDemoProject } from './components/interactive/InteractiveShowcaseSection';
@@ -221,37 +222,47 @@ const AppContent: React.FC = () => {
             onOpenMediaModal={handleOpenMedia}
           />
 
-          <InteractiveShowcaseSection
-            activeProject={activeDemoProject}
-            examTrustScreen={examTrustSubScreen}
-            onSelectProject={handleSelectDemoProject}
-            onOpenMediaModal={handleOpenMedia}
-          />
+          <ScrollReveal>
+            <InteractiveShowcaseSection
+              activeProject={activeDemoProject}
+              examTrustScreen={examTrustSubScreen}
+              onSelectProject={handleSelectDemoProject}
+              onOpenMediaModal={handleOpenMedia}
+            />
+          </ScrollReveal>
 
-          <AgenticWorkflowSection
-            data={data.agenticWorkflow || defaultData.agenticWorkflow}
-            onOpenMediaModal={handleOpenMedia}
-          />
+          <ScrollReveal>
+            <AgenticWorkflowSection
+              data={data.agenticWorkflow || defaultData.agenticWorkflow}
+              onOpenMediaModal={handleOpenMedia}
+            />
+          </ScrollReveal>
 
-          <TimelineSection
-            experiences={data.experiences}
-            onOpenMediaModal={handleOpenMedia}
-            onOpenCustomizer={() => setIsCustomizerOpen(true)}
-            onLaunchDemo={handleLaunchDemoAndScroll}
-          />
+          <ScrollReveal>
+            <TimelineSection
+              experiences={data.experiences}
+              onOpenMediaModal={handleOpenMedia}
+              onOpenCustomizer={() => setIsCustomizerOpen(true)}
+              onLaunchDemo={handleLaunchDemoAndScroll}
+            />
+          </ScrollReveal>
 
-          <AchievementsSection
-            certifications={data.certifications || defaultData.certifications}
-            activities={data.activities || defaultData.activities}
-            highSchoolAchievement={data.highSchoolAchievement || defaultData.highSchoolAchievement}
-            onOpenMediaModal={handleOpenMedia}
-          />
+          <ScrollReveal>
+            <AchievementsSection
+              certifications={data.certifications || defaultData.certifications}
+              activities={data.activities || defaultData.activities}
+              highSchoolAchievement={data.highSchoolAchievement || defaultData.highSchoolAchievement}
+              onOpenMediaModal={handleOpenMedia}
+            />
+          </ScrollReveal>
         </main>
 
         {/* Footer */}
-        <Footer
-          profile={data.profile}
-        />
+        <ScrollReveal>
+          <Footer
+            profile={data.profile}
+          />
+        </ScrollReveal>
       </div>
 
       {/* Video / Image Lightbox Modal */}
