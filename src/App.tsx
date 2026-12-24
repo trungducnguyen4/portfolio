@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
 import { CustomizerModal } from './components/CustomizerModal';
 import { ScrollReveal } from './components/ScrollReveal';
+import { FloatingAiLogos } from './components/FloatingAiLogos';
 import { EtpTesolDemoPage } from './pages/EtpTesolDemoPage';
 import { InteractiveShowcaseSection } from './components/interactive/InteractiveShowcaseSection';
 import type { ActiveDemoProject } from './components/interactive/InteractiveShowcaseSection';
@@ -211,6 +212,9 @@ const AppContent: React.FC = () => {
       <Navbar
         onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
+
+      {/* Global Physics-Driven Floating AI Logos (fall & bounce across all sections) */}
+      <FloatingAiLogos />
 
       {/* Main Content + Footer offset for Fixed Top Landing Navbar */}
       <div className="pt-16">

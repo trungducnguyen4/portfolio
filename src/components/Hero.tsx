@@ -2,7 +2,6 @@ import React from 'react';
 import type { ProfileInfo, EducationItem } from '../types/portfolio';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RichText } from './RichText';
-import { FloatingAiLogos } from './FloatingAiLogos';
 
 interface HeroProps {
   profile: ProfileInfo;
@@ -33,9 +32,6 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#f0f4f8]/92 via-[#f0f4f8]/80 to-[#f0f4f8]/65" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#f0f4f8]/40 via-transparent to-[#f0f4f8]" />
       </div>
-
-      {/* Physics-Driven Floating AI Tool Logos (React to scroll & bounce off top ceiling) */}
-      <FloatingAiLogos />
 
       <div className="relative z-10 w-[92%] max-w-[1600px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
