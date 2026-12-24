@@ -6,7 +6,6 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AgenticWorkflowSection } from './components/AgenticWorkflowSection';
-import { TimelineSection } from './components/TimelineSection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
@@ -150,23 +149,6 @@ const AppContent: React.FC = () => {
     }
   };
 
-  const handleLaunchDemoAndScroll = (
-    project: ActiveDemoProject,
-    subScreen?: ExamTrustSubScreen
-  ) => {
-    handleSelectDemoProject(project, subScreen);
-    const targetId =
-      project === 'examtrust'
-        ? 'project-examtrust'
-        : project === 'netviet'
-          ? 'project-netviet'
-          : 'project-n8n-ats';
-    const el = document.getElementById(targetId) || document.getElementById('live-demo');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   // Save handler from customizer
   const handleSaveData = (newData: PortfolioData) => {
     setData(newData);
@@ -232,6 +214,7 @@ const AppContent: React.FC = () => {
               examTrustScreen={examTrustSubScreen}
               onSelectProject={handleSelectDemoProject}
               onOpenMediaModal={handleOpenMedia}
+              experiences={data.experiences}
             />
           </ScrollReveal>
 
@@ -239,15 +222,6 @@ const AppContent: React.FC = () => {
             <AgenticWorkflowSection
               data={data.agenticWorkflow || defaultData.agenticWorkflow}
               onOpenMediaModal={handleOpenMedia}
-            />
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <TimelineSection
-              experiences={data.experiences}
-              onOpenMediaModal={handleOpenMedia}
-              onOpenCustomizer={() => setIsCustomizerOpen(true)}
-              onLaunchDemo={handleLaunchDemoAndScroll}
             />
           </ScrollReveal>
 

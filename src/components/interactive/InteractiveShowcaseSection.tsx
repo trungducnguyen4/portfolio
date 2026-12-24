@@ -15,8 +15,13 @@ import {
   GitBranch,
   FolderKanban,
   KeyRound,
+  Briefcase,
+  Calendar,
+  MapPin,
+  Play,
 } from 'lucide-react';
 import { Card, Chip, Separator, buttonVariants } from '@heroui/react';
+import type { TimelineItem } from '../../types/portfolio';
 import { GithubIcon } from '../Icons';
 import { RichText } from '../RichText';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -350,12 +355,15 @@ interface InteractiveShowcaseSectionProps {
   examTrustScreen?: ExamTrustSubScreen;
   onSelectProject?: (project: ActiveDemoProject, subScreen?: ExamTrustSubScreen) => void;
   onOpenMediaModal?: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
+  experiences?: TimelineItem[];
 }
 
 export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProps> = ({
   onOpenMediaModal,
+  experiences = [],
 }) => {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
+  const visibleExperiences = experiences.filter((item) => item.id !== 'vco');
 
   const getAccentStyles = (accent: ProductCaseStudy['accent']) => {
     if (accent === 'teal') {
@@ -406,20 +414,20 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
             <div className="mb-3">
               <div className="neu-badge inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold text-[#5b7f95]">
                 <FolderKanban className="w-3.5 h-3.5 text-[#7c9eb2]" />
-                {language === 'en' ? '3 Flagship Product Case Studies' : '3 Dự án Tiêu biểu · Case Studies'}
+                {language === 'en' ? 'Projects & Work Experience' : 'Dự án & Kinh nghiệm làm việc'}
               </div>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#2d3748] tracking-tight">
-              {t('liveDemoTitle')}
+              {language === 'en' ? 'Projects & Experience' : 'Dự án & Kinh nghiệm làm việc'}
             </h2>
             <p className="mt-2.5 text-[#718096] text-sm sm:text-base leading-relaxed font-medium">
               {language === 'en'
-                ? 'Each project is documented end-to-end: Context, Goal, Role & Contributions, Architecture Diagram & Solution, Live Demo / Visual Proofs, and Quantified Impact Metrics.'
-                : 'Mỗi dự án được trình bày trọn vẹn theo cấu trúc Case Study: Bối cảnh, Mục tiêu, Vai trò & Đóng góp, Quy trình / Sơ đồ kiến trúc, Hình ảnh thực tế / Link Demo và Kết quả đo lường.'}
+                ? 'Flagship product case studies and hands-on work experience presented in one unified format: Context, Role, Process/Solution, Diagrams, Demos & Impact.'
+                : 'Toàn bộ dự án tiêu biểu và kinh nghiệm làm việc thực chiến được gộp chung theo cấu trúc Case Study thống nhất: Bối cảnh, Vai trò, Giải pháp, Sơ đồ, Demo và Kết quả.'}
             </p>
           </div>
 
-          {/* Quick Jump Pills to the 3 Projects */}
+          {/* Quick Jump Pills to the 3 Projects + Experiences */}
           <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
             {PRODUCT_CASE_STUDIES.map((p) => (
               <a
@@ -435,6 +443,18 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                       ? 'NetViet HR Pro'
                       : 'AI Recruitment & n8n'}
                 </span>
+              </a>
+            ))}
+            {visibleExperiences.map((exp, idx) => (
+              <a
+                key={exp.id}
+                href={`#exp-${exp.id}`}
+                className="neu-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold"
+              >
+                <span className="font-mono text-[10px] text-[#8b7ba8] font-bold">
+                  {String(PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0')}
+                </span>
+                <span>{exp.company}</span>
               </a>
             ))}
           </div>
@@ -684,6 +704,193 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                       ))}
                     </div>
                   </div>
+                </Card.Content>
+              </Card>
+            );
+          })}
+
+          {/* Merged Work Experience Cards (Same Case Study Format) */}
+          {visibleExperiences.map((exp, idx) => {
+            const expNumber = String(PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0');
+            return (
+              <Card
+                key={exp.id}
+                id={`exp-${exp.id}`}
+                className="scroll-mt-16 heroui-surface rounded-3xl overflow-hidden"
+              >
+                <Card.Content className="p-6 sm:p-8 space-y-6">
+                  {/* Header */}
+                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-zinc-100">
+                    <div className="flex items-start gap-4 min-w-0">
+                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] text-white flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                        {exp.logo ? (
+                          <img
+                            src={exp.logo}
+                            alt={exp.company}
+                            className="w-full h-full object-contain bg-white p-1"
+                            onError={(e) => {
+                              (e.target as HTMLElement).style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <Briefcase className="w-5 h-5" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <Chip
+                            variant="soft"
+                            size="sm"
+                            className="h-5 px-2 text-[10.5px] font-bold border font-mono bg-[#edf3f7] text-[#456072] border-[#c3d6e3]"
+                          >
+                            {language === 'en' ? `EXPERIENCE ${expNumber}` : `KINH NGHIỆM ${expNumber}`}
+                          </Chip>
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b7f95]">
+                            <Calendar className="w-3.5 h-3.5" />
+                            {exp.period} {exp.duration && `· ${exp.duration}`}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {exp.location}
+                          </span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-[-0.02em]">
+                          {exp.role} — {exp.company}
+                        </h3>
+                        <p className="text-xs font-semibold text-zinc-500 mt-0.5">{exp.workType}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {exp.media?.videoUrl && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenMediaModal?.({
+                              type: 'video',
+                              url: exp.media!.videoUrl!,
+                              title: exp.media!.videoTitle || `${exp.company} - ${exp.role}`,
+                            })
+                          }
+                          className={buttonVariants({
+                            variant: 'primary',
+                            size: 'sm',
+                            className: 'rounded-xl h-9 px-4 text-xs font-bold shadow-xs neu-btn-primary text-white',
+                          })}
+                        >
+                          <Play className="w-3.5 h-3.5 fill-white" />
+                          <span>Video</span>
+                        </button>
+                      )}
+                      {exp.media?.projectUrl && (
+                        <a
+                          href={exp.media.projectUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={buttonVariants({
+                            variant: 'primary',
+                            size: 'sm',
+                            className: 'rounded-xl h-9 px-4 text-xs font-bold shadow-xs neu-btn-primary text-white',
+                          })}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Website</span>
+                        </a>
+                      )}
+                      {exp.media?.repoUrl && (
+                        <a
+                          href={exp.media.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={buttonVariants({
+                            variant: 'secondary',
+                            size: 'sm',
+                            className:
+                              'rounded-xl h-9 px-3.5 text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/80',
+                          })}
+                        >
+                          <GithubIcon className="w-3.5 h-3.5" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Description & Responsibilities in unified neu-inset grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="neu-inset p-4 space-y-1.5">
+                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                        <Briefcase className="w-4 h-4 text-[#7c9eb2] shrink-0" />
+                        {language === 'en' ? 'Role Overview' : 'Tổng quan vai trò'}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
+                        <RichText text={exp.description} />
+                      </p>
+                    </div>
+
+                    <div className="neu-inset p-4 space-y-1.5">
+                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                        <Layers className="w-4 h-4 text-[#7c9eb2] shrink-0" />
+                        {language === 'en' ? 'Key Contributions' : 'Đóng góp chính'}
+                      </div>
+                      <ul className="space-y-1.5">
+                        {exp.responsibilities.map((resp, rIdx) => (
+                          <li key={rIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#4a5568]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#7c9eb2] mt-2 shrink-0" />
+                            <span className="leading-relaxed">
+                              <RichText text={resp} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Experience Images (Clickable Zoom Gallery) */}
+                  {exp.media?.images && exp.media.images.length > 0 && (
+                    <div className="space-y-3">
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <ImageIcon className="w-4 h-4 text-[#7c9eb2]" />
+                        {language === 'en'
+                          ? 'Real Photos (Click to Enlarge)'
+                          : 'Hình ảnh thực tế (Bấm để phóng to)'}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {exp.media.images.map((img, imgIdx) => (
+                          <button
+                            key={imgIdx}
+                            type="button"
+                            onClick={() =>
+                              onOpenMediaModal?.({
+                                type: 'image',
+                                url: img.url,
+                                title: `${exp.company} — ${img.caption}`,
+                              })
+                            }
+                            className="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-[#7c9eb2] hover:shadow-md transition-all cursor-pointer flex flex-col"
+                          >
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                              <img
+                                src={img.url}
+                                alt={img.caption}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              />
+                              <div className="absolute inset-0 bg-slate-950/15 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
+                                <span className="p-2 rounded-full bg-white/95 text-[#5b7f95] shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <ZoomIn className="w-4 h-4" />
+                                </span>
+                              </div>
+                            </div>
+                            <div className="p-3 bg-white flex-1 border-t border-slate-100">
+                              <p className="text-xs font-semibold text-slate-700 leading-snug group-hover:text-[#5b7f95] transition-colors">
+                                {img.caption}
+                              </p>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </Card.Content>
               </Card>
             );
