@@ -29,6 +29,7 @@ import type { ExamTrustSubScreen } from './ExamTrustScreenInScreen';
 import { N8nWorkflowScreenInScreen } from './N8nWorkflowScreenInScreen';
 import { AnimatedCounter, SpotlightCard } from '../ui/MotionPrimitives';
 import { RadialScoreGauge, ImpactComparisonBars, MiniSparkline } from '../ui/DynamicCharts';
+import { computeJobDuration, formatDurationLabel } from '../../utils/experienceDuration';
 
 export type ActiveDemoProject = 'examtrust' | 'netviet' | 'n8n-ats';
 
@@ -716,6 +717,8 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
           {/* Merged Work Experience Cards (Same Case Study Format) */}
           {visibleExperiences.map((exp, idx) => {
             const expNumber = String(PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0');
+            const liveDuration = computeJobDuration(exp);
+            const durationText = formatDurationLabel(liveDuration.months, liveDuration.isOngoing, language);
             return (
               <Card
                 key={exp.id}
@@ -751,7 +754,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                           </Chip>
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b7f95]">
                             <Calendar className="w-3.5 h-3.5" />
-                            {exp.period} {exp.duration && `· ${exp.duration}`}
+                            {exp.period} · {durationText}
                           </span>
                           <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
                             <MapPin className="w-3.5 h-3.5" />

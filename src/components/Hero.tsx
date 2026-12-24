@@ -1,18 +1,22 @@
 import React from 'react';
-import type { ProfileInfo, EducationItem } from '../types/portfolio';
+import type { ProfileInfo, EducationItem, TimelineItem } from '../types/portfolio';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RichText } from './RichText';
 import { AnimatedCounter, SpotlightCard } from './ui/MotionPrimitives';
+import { computeTotalExperienceMonths } from '../utils/experienceDuration';
 
 interface HeroProps {
   profile: ProfileInfo;
   education?: EducationItem;
+  experiences?: TimelineItem[];
   onOpenCustomizer?: () => void;
   onOpenMediaModal?: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
+export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = [] }) => {
   const { language, t } = useLanguage();
+  const totalExpMonths = computeTotalExperienceMonths(experiences);
+  const expLabel = language === 'en' ? `${totalExpMonths}+ mos` : `${totalExpMonths} Th.`;
 
   return (
     <section
@@ -107,18 +111,18 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
             </div>
           </div>
 
-          {/* Right Column: Serenity-Style Neumorphic Profile & Portrait Card */}
+          {/* Right Column: Enlarged Serenity-Style Neumorphic Profile & Portrait Card */}
           <div className="animate-fade-up animate-delay-3 lg:col-span-5 relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full max-w-lg lg:max-w-[540px]">
               {/* Floating Top-Right Pill (Gentle floating transition) */}
-              <div className="animate-float-gentle hidden sm:flex neu-badge absolute -top-4 -right-3 z-20 px-4 py-2 text-xs font-bold text-[#4a6b82]">
+              <div className="animate-float-gentle hidden sm:flex neu-badge absolute -top-4 -right-3 z-20 px-4 py-2 text-xs sm:text-sm font-bold text-[#4a6b82]">
                 GPA 8.34 · {language === 'en' ? 'Very Good' : 'Loại Giỏi'}
               </div>
 
-              <SpotlightCard className="neu-card neu-card-hover p-6 sm:p-7 space-y-5 text-left group">
+              <SpotlightCard className="neu-card neu-card-hover p-7 sm:p-9 space-y-6 text-left group">
                 {/* Portrait Cutout + Header */}
-                <div className="flex items-center gap-4">
-                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl neu-inset overflow-hidden shrink-0 flex items-end justify-center pt-1.5">
+                <div className="flex items-center gap-5">
+                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl neu-inset overflow-hidden shrink-0 flex items-end justify-center pt-1.5">
                     <img
                       src="/images/trungduc-portrait-cutout.png"
                       alt="Nguyễn Trung Đức"
@@ -126,18 +130,18 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold text-[#718096]">
+                    <div className="text-xs sm:text-sm font-semibold text-[#718096]">
                       {language === 'en' ? 'Academic Profile' : 'Hồ sơ Học vấn'}
                     </div>
-                    <div className="text-base sm:text-lg font-bold text-[#2d3748] mt-0.5 leading-snug">
+                    <div className="text-lg sm:text-2xl font-bold text-[#2d3748] mt-0.5 leading-snug">
                       {education?.school || 'ĐH Tôn Đức Thắng'}
                     </div>
                     {education?.logo && (
-                      <div className="mt-1.5 inline-flex items-center gap-1.5">
+                      <div className="mt-2 inline-flex items-center gap-1.5">
                         <img
                           src={education.logo}
                           alt=""
-                          className="h-5 w-auto object-contain opacity-90"
+                          className="h-6 w-auto object-contain opacity-90"
                         />
                       </div>
                     )}
@@ -145,41 +149,41 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
                 </div>
 
                 {/* Inset Degree & Honor Summary */}
-                <div className="neu-inset p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#718096]">
+                <div className="neu-inset p-4 sm:p-5 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-[#718096]">
                     <span>{education?.degree}</span>
                     <span className="font-mono tabular-nums">{education?.period}</span>
                   </div>
-                  <p className="text-xs sm:text-[13px] font-semibold text-[#4a5568] leading-relaxed">
+                  <p className="text-xs sm:text-sm font-semibold text-[#4a5568] leading-relaxed">
                     {language === 'en'
                       ? '4th Place & Most Favorite Project — AISC 2024 (UIT VNU-HCM)'
                       : 'Giải Khuyến Khích & Đề tài Yêu thích nhất — AISC 2024 (UIT ĐHQG-HCM)'}
                   </p>
                 </div>
 
-                {/* 3 Compact Neumorphic Stat Tiles with Animated Counters */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="neu-inset fx-sheen p-3 text-center">
-                    <div className="text-xl font-bold text-[#5b7f95] font-mono tabular-nums">
+                {/* 3 Enlarged Neumorphic Stat Tiles with Real-Time Experience Counter */}
+                <div className="grid grid-cols-3 gap-3.5">
+                  <div className="neu-inset fx-sheen p-4 text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-[#5b7f95] font-mono tabular-nums">
                       <AnimatedCounter value={profile.stats.gpa} />
                     </div>
-                    <div className="text-[10.5px] font-semibold text-[#718096] mt-0.5">
+                    <div className="text-xs font-semibold text-[#718096] mt-1">
                       GPA
                     </div>
                   </div>
-                  <div className="neu-inset fx-sheen p-3 text-center">
-                    <div className="text-xl font-bold text-[#2d3748] font-mono tabular-nums">
-                      <AnimatedCounter value={profile.stats.experienceMonths} />
+                  <div className="neu-inset fx-sheen p-4 text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-[#2d3748] font-mono tabular-nums">
+                      <AnimatedCounter value={expLabel} />
                     </div>
-                    <div className="text-[10.5px] font-semibold text-[#718096] mt-0.5">
-                      {language === 'en' ? 'Production' : 'Thực chiến'}
+                    <div className="text-xs font-semibold text-[#718096] mt-1">
+                      {language === 'en' ? 'Real-time Exp' : 'Thực chiến'}
                     </div>
                   </div>
-                  <div className="neu-inset fx-sheen p-3 text-center">
-                    <div className="text-xl font-bold text-[#8b7ba8] font-mono tabular-nums">
+                  <div className="neu-inset fx-sheen p-4 text-center">
+                    <div className="text-2xl sm:text-3xl font-bold text-[#8b7ba8] font-mono tabular-nums">
                       <AnimatedCounter value={profile.stats.aiDeliveryRate} />
                     </div>
-                    <div className="text-[10.5px] font-semibold text-[#718096] mt-0.5">
+                    <div className="text-xs font-semibold text-[#718096] mt-1">
                       {language === 'en' ? 'AI Speed' : 'Tốc độ AI'}
                     </div>
                   </div>
