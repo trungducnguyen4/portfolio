@@ -314,7 +314,7 @@ export const FloatingAiLogos: React.FC = () => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="hidden md:block fixed inset-0 pointer-events-none overflow-hidden z-20 opacity-85"
+      className="hidden md:block fixed inset-0 pointer-events-none overflow-hidden z-20 opacity-35 transition-opacity duration-300"
     >
       {/* Subtle 4-point pastel sparkles */}
       {SPARKLES.map((sp, idx) => (

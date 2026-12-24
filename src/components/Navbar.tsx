@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { ScrollProgressBar } from './ui/MotionPrimitives';
 
 interface NavbarProps {
   onOpenCustomizer?: () => void;
@@ -77,6 +78,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 h-16 z-40 bg-[#f0f4f8]/95 backdrop-blur-md shadow-[0_2px_16px_rgba(163,177,198,0.22)]">
+      <ScrollProgressBar />
       <div className="w-[92%] max-w-[1600px] mx-auto h-full flex items-center justify-between gap-4">
         {/* Left: Minimal Brand */}
         <a
@@ -102,10 +104,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 href={`#${item.id}`}
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all ${
+                className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ease-out ${
                   isActive
-                    ? 'neu-inset text-[#4a6b82] font-bold'
-                    : 'text-[#718096] hover:text-[#2d3748]'
+                    ? 'neu-inset text-[#4a6b82] font-bold fx-pop'
+                    : 'text-[#718096] hover:text-[#2d3748] hover:bg-white/40'
                 }`}
               >
                 {item.label}

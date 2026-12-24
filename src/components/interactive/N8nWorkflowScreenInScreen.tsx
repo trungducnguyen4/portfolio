@@ -426,8 +426,9 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
                     d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
                     fill="none"
                     stroke={isEdgeActive ? '#10B981' : '#94A3B8'}
-                    strokeWidth={isEdgeActive ? 2.25 : 1.5}
+                    strokeWidth={isEdgeActive ? 2.4 : 1.5}
                     strokeDasharray={isEdgeActive ? '6 3' : undefined}
+                    className={isEdgeActive ? 'fx-edge-flow' : undefined}
                   />
                   <circle cx={x1} cy={y1} r={3.5} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
                   <circle cx={x2} cy={y2} r={3.5} fill={isEdgeActive ? '#10B981' : '#94A3B8'} />
@@ -461,7 +462,7 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
                 >
                   {node.icon}
                   {isVisited && out && (
-                    <span className="absolute -top-2 -right-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-mono font-bold shadow-xs">
+                    <span className="fx-pop absolute -top-2 -right-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-mono font-bold shadow-xs">
                       <CheckCircle2 className="w-2.5 h-2.5" />
                       {out.ms}
                     </span>
@@ -499,7 +500,7 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
         </div>
 
         {activeOutput && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div key={`${scenario.id}-${selectedNodeId}`} className="fx-rise grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Left: Summary + Optional Gmail Preview */}
             <div className="lg:col-span-6 space-y-3">
               <div className="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 font-medium leading-relaxed shadow-2xs">

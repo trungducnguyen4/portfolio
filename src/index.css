@@ -39,6 +39,14 @@
   --accent: #7c9eb2;
   --accent-foreground: #ffffff;
   --focus: #7c9eb2;
+
+  /* affectUI Motion Timing Tokens */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur-std: 160ms;
+  --dur-calm: 220ms;
+  --dur-enter: 380ms;
 }
 
 html {
@@ -213,11 +221,136 @@ h1, h2, h3, h4, h5 {
   transform: translateY(0) scale(1);
 }
 
+/* affectUI + Recordmee Micro-Interaction Primitives */
+@keyframes fx-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fx-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fx-twinkle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(124, 158, 178, 0.45);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(124, 158, 178, 0);
+  }
+}
+
+@keyframes fx-sheen-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes fx-edge-march {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fx-rise {
+  animation: fx-rise-in var(--dur-enter) var(--ease-calm) both;
+}
+
+.fx-pop {
+  animation: fx-pop-in var(--dur-calm) var(--ease-pop) both;
+}
+
+.fx-twinkle {
+  animation: fx-twinkle-pulse 2.4s ease-in-out infinite;
+}
+
+.fx-edge-flow {
+  animation: fx-edge-march 0.9s linear infinite;
+}
+
+.fx-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.fx-sheen:hover::after {
+  animation: fx-sheen-sweep 0.85s var(--ease-calm);
+}
+
+.fx-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(124, 158, 178, 0.11),
+    rgba(184, 169, 201, 0.05) 35%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-calm) var(--ease-calm);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fx-spotlight:hover::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-float-gentle,
   .animate-blob-drift,
-  .scroll-reveal {
+  .scroll-reveal,
+  .fx-rise,
+  .fx-pop,
+  .fx-twinkle,
+  .fx-edge-flow,
+  .fx-sheen::after,
+  .fx-spotlight::before {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
