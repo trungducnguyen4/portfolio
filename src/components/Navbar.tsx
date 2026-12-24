@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 h-16 z-40 bg-[#f0f4f8]/95 backdrop-blur-md shadow-[0_2px_16px_rgba(163,177,198,0.22)]">
-      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="w-[92%] max-w-[1600px] mx-auto h-full flex items-center justify-between gap-4">
         {/* Left: Minimal Brand */}
         <a
           href="#about"
