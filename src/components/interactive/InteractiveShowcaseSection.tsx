@@ -399,7 +399,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
       id="live-demo"
       className="scroll-mt-16 py-16 sm:py-20 relative bg-[#e8eef4]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="w-[92%] max-w-[1600px] mx-auto space-y-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">

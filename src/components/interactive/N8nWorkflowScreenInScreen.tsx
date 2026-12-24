@@ -298,7 +298,7 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
         setStepIdx(next);
         setSelectedNodeId(scenario.activePath[next]);
       }
-    }, 420);
+    }, 900);
     return () => clearTimeout(timer);
   }, [isRunning, stepIdx, scenario]);
 

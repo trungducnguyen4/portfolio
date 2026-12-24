@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
     <>
       {/* Serenity-Style 2-Column Contact Card Section (Matches reference screenshot) */}
       <section id="contact" className="py-16 sm:py-24 bg-[#e8eef4]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-[92%] max-w-[1600px] mx-auto">
           <div className="neu-card p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Column: Headline & Primary/Secondary Action Buttons */}
             <div className="lg:col-span-6 space-y-5 text-left">
@@ -123,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
 
       {/* Serenity Dark Slate Footer (#4a5568) */}
       <footer className="bg-[#4a5568] text-white py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div className="w-[92%] max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] flex items-center justify-center text-white font-bold text-xs">
               TĐ
