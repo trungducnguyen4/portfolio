@@ -360,31 +360,31 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
   const getAccentStyles = (accent: ProductCaseStudy['accent']) => {
     if (accent === 'teal') {
       return {
-        borderTop: 'border-t-4 border-t-[#148296]',
-        badgeBg: 'bg-teal-50 text-teal-800 border-teal-200',
-        iconBox: 'bg-[#148296] text-white',
-        stepBadge: 'bg-[#148296] text-white',
-        btnPrimary: 'bg-[#148296] hover:bg-[#0f6d7e] text-white',
-        metricText: 'text-[#0f6d7e]',
+        borderTop: '',
+        badgeBg: 'bg-[#edf3f7] text-[#456072] border-[#c3d6e3]',
+        iconBox: 'bg-gradient-to-br from-[#7c9eb2] to-[#8fafc4] text-white',
+        stepBadge: 'bg-[#7c9eb2] text-white',
+        btnPrimary: 'neu-btn-primary text-white',
+        metricText: 'text-[#55768b]',
       };
     }
     if (accent === 'orange') {
       return {
-        borderTop: 'border-t-4 border-t-[#EE4D2D]',
-        badgeBg: 'bg-orange-50 text-[#c93b1d] border-orange-200',
-        iconBox: 'bg-[#EE4D2D] text-white',
-        stepBadge: 'bg-[#EE4D2D] text-white',
-        btnPrimary: 'bg-[#EE4D2D] hover:bg-[#d84223] text-white',
-        metricText: 'text-[#d84223]',
+        borderTop: '',
+        badgeBg: 'bg-[#edf3f7] text-[#456072] border-[#c3d6e3]',
+        iconBox: 'bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] text-white',
+        stepBadge: 'bg-[#7c9eb2] text-white',
+        btnPrimary: 'neu-btn-primary text-white',
+        metricText: 'text-[#55768b]',
       };
     }
     return {
-      borderTop: 'border-t-4 border-t-purple-600',
-      badgeBg: 'bg-purple-50 text-purple-800 border-purple-200',
-      iconBox: 'bg-purple-600 text-white',
-      stepBadge: 'bg-purple-600 text-white',
-      btnPrimary: 'bg-purple-600 hover:bg-purple-700 text-white',
-      metricText: 'text-purple-700',
+      borderTop: '',
+      badgeBg: 'bg-[#f2eff7] text-[#5e4f78] border-[#d8cfe6]',
+      iconBox: 'bg-gradient-to-br from-[#9f8fb8] to-[#b8a9c9] text-white',
+      stepBadge: 'bg-[#8b7ba8] text-white',
+      btnPrimary: 'neu-btn-primary text-white',
+      metricText: 'text-[#6c5c8a]',
     };
   };
 

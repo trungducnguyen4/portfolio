@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@theme {
+  /* Global Serenity Steel-Blue Palette Override (matches Hero Image 1 across all sections) */
+  --color-red-50: #edf3f7;
+  --color-red-100: #dce7ef;
+  --color-red-200: #c3d6e3;
+  --color-red-300: #a2bfd1;
+  --color-red-400: #8fafc4;
+  --color-red-500: #7c9eb2;
+  --color-red-600: #688ca2;
+  --color-red-700: #55768b;
+  --color-red-800: #456072;
+  --color-red-900: #364c5b;
+  --color-red-950: #253540;
+}
+
 :root {
   /* Serenity Soft UI / Neumorphism Design System (uupm.cc/demo/mental-health) */
   --color-bg: #f0f4f8;
