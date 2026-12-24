@@ -199,11 +199,27 @@ h1, h2, h3, h4, h5 {
     filter 0.25s ease;
 }
 
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.988);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-float-gentle,
-  .animate-blob-drift {
+  .animate-blob-drift,
+  .scroll-reveal {
     animation: none !important;
+    transition: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
