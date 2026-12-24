@@ -13,6 +13,7 @@ import {
 import { Card, Chip, Separator } from '@heroui/react';
 import { RichText } from './RichText';
 import { useLanguage } from '../contexts/LanguageContext';
+import { AnimatedCounter } from './ui/MotionPrimitives';
 
 interface AgenticWorkflowSectionProps {
   data?: AgenticWorkflowData;
@@ -82,10 +83,12 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
                   <Separator className="my-6 bg-zinc-100" />
                   <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
                     {data.stats.map((stat, sIdx) => (
-                      <div key={sIdx} className="p-3.5 rounded-2xl bg-zinc-50/90 border border-zinc-200/80 hover:border-zinc-300 transition-colors">
-                        <div className="text-xl sm:text-2xl font-black text-zinc-950 font-mono tabular-nums">{stat.val}</div>
-                        <div className="text-xs font-bold text-red-600 mt-0.5">{stat.label}</div>
-                        <div className="text-[11px] text-zinc-500 mt-1 line-clamp-1">{stat.desc}</div>
+                      <div key={sIdx} className="neu-inset fx-sheen p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+                        <div className="text-xl sm:text-2xl font-bold text-[#2d3748] font-mono tabular-nums">
+                          <AnimatedCounter value={stat.val} />
+                        </div>
+                        <div className="text-xs font-bold text-[#5b7f95] mt-0.5">{stat.label}</div>
+                        <div className="text-[11px] text-[#718096] mt-1 line-clamp-1">{stat.desc}</div>
                       </div>
                     ))}
                   </div>

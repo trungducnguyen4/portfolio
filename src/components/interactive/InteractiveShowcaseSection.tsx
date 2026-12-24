@@ -27,6 +27,8 @@ import { RichText } from '../RichText';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { ExamTrustSubScreen } from './ExamTrustScreenInScreen';
 import { N8nWorkflowScreenInScreen } from './N8nWorkflowScreenInScreen';
+import { AnimatedCounter, SpotlightCard } from '../ui/MotionPrimitives';
+import { RadialScoreGauge, ImpactComparisonBars, MiniSparkline } from '../ui/DynamicCharts';
 
 export type ActiveDemoProject = 'examtrust' | 'netviet' | 'n8n-ats';
 
@@ -461,10 +463,10 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                       {project.metrics.map((m, idx) => (
                         <div
                           key={idx}
-                          className="neu-inset p-3.5 flex flex-col justify-center"
+                          className="neu-inset fx-sheen p-3.5 flex flex-col justify-center"
                         >
                           <div className={`text-xl sm:text-2xl font-bold font-mono tabular-nums ${styles.metricText}`}>
-                            {m.value}
+                            <AnimatedCounter value={m.value} />
                           </div>
                           <div className="text-xs font-semibold text-[#718096] mt-0.5">
                             {language === 'en' ? m.labelEn : m.labelVi}
@@ -472,6 +474,101 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         </div>
                       ))}
                     </div>
+
+                    {/* Dynamic Animated Impact Charts (Zero-Dependency SVG/CSS) */}
+                    <SpotlightCard className="neu-inset p-4 sm:p-5 mt-3">
+                      {project.id === 'examtrust' ? (
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center gap-4">
+                            <RadialScoreGauge
+                              value={95}
+                              max={100}
+                              displayValue="95%+"
+                              label={language === 'en' ? 'Judge Verification' : 'Độ chính xác Judge'}
+                              sublabel={language === 'en' ? 'LLM-as-a-Judge + AI Diff' : 'Kiểm định tự động câu hỏi'}
+                              strokeColor="#7c9eb2"
+                              size={72}
+                            />
+                            <div className="flex-1 w-full">
+                              <MiniSparkline
+                                label={language === 'en' ? 'Authoring Velocity' : 'Tốc độ soạn đề'}
+                                badge="3.2x faster"
+                                points={[18, 24, 38, 52, 69, 88, 95]}
+                                color="#7c9eb2"
+                              />
+                            </div>
+                          </div>
+                          <div className="lg:col-span-8">
+                            <ImpactComparisonBars
+                              beforeTitle={language === 'en' ? 'Manual' : 'Thủ công'}
+                              afterTitle="ExamTrust AI"
+                              items={[
+                                {
+                                  label: language === 'en' ? 'Exam Authoring (60 MCQs)' : 'Soạn đề thi (60 câu hỏi)',
+                                  beforeLabel: '180p',
+                                  afterLabel: '45p (-75%)',
+                                  beforePct: 100,
+                                  afterPct: 25,
+                                },
+                                {
+                                  label: language === 'en' ? 'Duplicate Check & Difficulty Tag' : 'Lọc trùng & gán độ khó Bloom',
+                                  beforeLabel: '60p',
+                                  afterLabel: '5p (-92%)',
+                                  beforePct: 80,
+                                  afterPct: 10,
+                                  color: 'linear-gradient(90deg, #9f8fb8 0%, #7c9eb2 100%)',
+                                },
+                              ]}
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center gap-4">
+                            <RadialScoreGauge
+                              value={99}
+                              max={100}
+                              displayValue="99"
+                              label="Lighthouse Perf"
+                              sublabel="LCP 0.8s · TBT 0ms"
+                              strokeColor="#a8d5ba"
+                              size={72}
+                            />
+                            <div className="flex-1 w-full">
+                              <MiniSparkline
+                                label={language === 'en' ? 'SLA On-Time Rate' : 'Tỉ lệ duyệt đơn đúng hạn'}
+                                badge="24h/48h SLA"
+                                points={[54, 62, 71, 80, 89, 94, 98]}
+                                color="#8fafc4"
+                              />
+                            </div>
+                          </div>
+                          <div className="lg:col-span-8">
+                            <ImpactComparisonBars
+                              beforeTitle={language === 'en' ? 'Excel / Gmail' : 'Thủ công (Excel)'}
+                              afterTitle="NetViet AI + n8n"
+                              items={[
+                                {
+                                  label: language === 'en' ? 'CV Screening Time' : 'Thời gian sàng lọc mỗi CV',
+                                  beforeLabel: '18p',
+                                  afterLabel: '3.5p (-80%)',
+                                  beforePct: 100,
+                                  afterPct: 20,
+                                },
+                                {
+                                  label: language === 'en' ? 'Monthly Cloud Infra Cost' : 'Chi phí hạ tầng / tháng',
+                                  beforeLabel: '700k đ',
+                                  afterLabel: '0 đ (-100%)',
+                                  beforePct: 90,
+                                  afterPct: 4,
+                                  color: 'linear-gradient(90deg, #a8d5ba 0%, #7c9eb2 100%)',
+                                },
+                              ]}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </SpotlightCard>
                   </div>
 
                   {/* 3. Bối cảnh, Mục tiêu, Vai trò & Đóng góp, Quy trình / Giải pháp */}

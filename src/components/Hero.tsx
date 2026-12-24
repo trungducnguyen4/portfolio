@@ -2,6 +2,7 @@ import React from 'react';
 import type { ProfileInfo, EducationItem } from '../types/portfolio';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RichText } from './RichText';
+import { AnimatedCounter, SpotlightCard } from './ui/MotionPrimitives';
 
 interface HeroProps {
   profile: ProfileInfo;
@@ -37,9 +38,10 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Clean Landing Page Hero Copy & CTAs */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            {/* Soft Status Pill (No icons) */}
+            {/* Soft Status Pill with affectUI twinkle dot */}
             <div className="animate-fade-up animate-delay-1 mb-6 flex justify-center lg:justify-start">
-              <span className="neu-badge inline-flex items-center px-4 py-1.5 text-xs font-bold text-[#5b7f95]">
+              <span className="neu-badge inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold text-[#5b7f95]">
+                <span className="w-2 h-2 rounded-full bg-[#7c9eb2] fx-twinkle shrink-0" />
                 {profile.status}
               </span>
             </div>
@@ -70,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
               </a>
 
               <a
-                href="#experience"
+                href="#exp-lean-solutions"
                 className="neu-btn-secondary inline-flex items-center justify-center px-7 py-3.5 font-bold text-sm"
               >
                 {t('heroBtnExperience')}
@@ -113,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
                 GPA 8.34 · {language === 'en' ? 'Very Good' : 'Loại Giỏi'}
               </div>
 
-              <div className="neu-card neu-card-hover p-6 sm:p-7 space-y-5 text-left group">
+              <SpotlightCard className="neu-card neu-card-hover p-6 sm:p-7 space-y-5 text-left group">
                 {/* Portrait Cutout + Header */}
                 <div className="flex items-center gap-4">
                   <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl neu-inset overflow-hidden shrink-0 flex items-end justify-center pt-1.5">
@@ -155,34 +157,34 @@ export const Hero: React.FC<HeroProps> = ({ profile, education }) => {
                   </p>
                 </div>
 
-                {/* 3 Compact Neumorphic Stat Tiles */}
+                {/* 3 Compact Neumorphic Stat Tiles with Animated Counters */}
                 <div className="grid grid-cols-3 gap-3">
-                  <div className="neu-inset p-3 text-center">
+                  <div className="neu-inset fx-sheen p-3 text-center">
                     <div className="text-xl font-bold text-[#5b7f95] font-mono tabular-nums">
-                      {profile.stats.gpa}
+                      <AnimatedCounter value={profile.stats.gpa} />
                     </div>
                     <div className="text-[10.5px] font-semibold text-[#718096] mt-0.5">
                       GPA
                     </div>
                   </div>
-                  <div className="neu-inset p-3 text-center">
+                  <div className="neu-inset fx-sheen p-3 text-center">
                     <div className="text-xl font-bold text-[#2d3748] font-mono tabular-nums">
-                      {profile.stats.experienceMonths}
+                      <AnimatedCounter value={profile.stats.experienceMonths} />
                     </div>
                     <div className="text-[10.5px] font-semibold text-[#718096] mt-0.5">
                       {language === 'en' ? 'Production' : 'Thực chiến'}
                     </div>
                   </div>
-                  <div className="neu-inset p-3 text-center">
+                  <div className="neu-inset fx-sheen p-3 text-center">
                     <div className="text-xl font-bold text-[#8b7ba8] font-mono tabular-nums">
-                      {profile.stats.aiDeliveryRate}
+                      <AnimatedCounter value={profile.stats.aiDeliveryRate} />
                     </div>
                     <div className="text-[10.5px] font-semibold text-[#718096] mt-0.5">
                       {language === 'en' ? 'AI Speed' : 'Tốc độ AI'}
                     </div>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </div>
         </div>

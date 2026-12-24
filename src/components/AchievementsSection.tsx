@@ -12,6 +12,7 @@ import {
   ArrowDown,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { RadialScoreGauge } from './ui/DynamicCharts';
 
 interface AchievementsSectionProps {
   certifications?: CertificationItem[];
@@ -29,6 +30,7 @@ interface TimelineEntry {
   highlight: string;
   summary: string;
   icon: 'cert' | 'grad' | 'activity';
+  gauge?: { value: number; max: number; display: string; color: string };
   externalUrl?: string;
   externalLabel?: string;
   media?: { type: 'image' | 'video'; url: string; title: string; label: string };
@@ -53,6 +55,10 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       highlight: cert.score,
       summary: `L: ${cert.skills.listening.split(' ')[0]} · R: ${cert.skills.reading.split(' ')[0]} · S: ${cert.skills.speaking.split(' ')[0]} · W: ${cert.skills.writing.split(' ')[0]} · G&V: ${cert.skills.grammarAndVocab}`,
       icon: 'cert' as const,
+      gauge: (() => {
+        const m = cert.score.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+        return m ? { value: Number(m[1]), max: Number(m[2]), display: m[1], color: '#7c9eb2' } : undefined;
+      })(),
       externalUrl: cert.credentialUrl,
       externalLabel: language === 'en' ? 'Verify' : 'Xác minh',
       media: cert.image
@@ -105,6 +111,12 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                 ? `English ${highSchoolAchievement.scores.english}/10 (Top · NQH Honor Roll No. 121) · Math ${highSchoolAchievement.scores.math} · Physics ${highSchoolAchievement.scores.physics}`
                 : `Tiếng Anh ${highSchoolAchievement.scores.english}/10 (Bảng vàng NQH STT 121) · Toán ${highSchoolAchievement.scores.math} · Lý ${highSchoolAchievement.scores.physics}`,
             icon: 'grad' as const,
+            gauge: {
+              value: Number(highSchoolAchievement.scores.totalA01) || 26.8,
+              max: 30,
+              display: String(highSchoolAchievement.scores.totalA01),
+              color: '#9f8fb8',
+            },
             externalUrl: highSchoolAchievement.scoresUrl,
             externalLabel: language === 'en' ? 'Scores' : 'Tra cứu',
             media: highSchoolAchievement.scoreImage
@@ -202,12 +214,26 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
           <div className="flex flex-col">
             {filteredEntries.map((item, idx) => (
               <React.Fragment key={item.id}>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 p-4 rounded-2xl neu-inset">
+                <div
+                  className="fx-rise flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 p-4 rounded-2xl neu-inset transition-transform duration-200 hover:-translate-y-0.5"
+                  style={{ animationDelay: `${idx * 70}ms` }}
+                >
                   {/* Date Milestone Pill */}
                   <div className="flex items-center gap-2.5 sm:w-44 shrink-0">
-                    <div className="w-8 h-8 rounded-xl bg-white shadow-xs flex items-center justify-center shrink-0">
-                      {renderIcon(item.icon)}
-                    </div>
+                    {item.gauge ? (
+                      <RadialScoreGauge
+                        value={item.gauge.value}
+                        max={item.gauge.max}
+                        displayValue={item.gauge.display}
+                        label=""
+                        size={44}
+                        strokeColor={item.gauge.color}
+                      />
+                    ) : (
+                      <div className="w-9 h-9 rounded-xl bg-white shadow-xs flex items-center justify-center shrink-0">
+                        {renderIcon(item.icon)}
+                      </div>
+                    )}
                     <span className="text-xs font-mono font-bold text-[#4a6b82] leading-tight">
                       {item.date}
                     </span>
