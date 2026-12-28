@@ -145,7 +145,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   };
 
   return (
-    <section id="achievements" className="scroll-mt-16 py-16 sm:py-20 relative bg-[#f0f4f8]">
+    <section id="achievements" className="scroll-mt-16 py-16 sm:py-20 relative bg-[#f0f4f8]/45">
       <div className="w-[92%] max-w-[1600px] mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">

@@ -30,7 +30,7 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
   const comparison = data.comparisons?.[0];
 
   return (
-    <section id="agentic-workflow" className="py-20 relative bg-[#f0f4f8]">
+    <section id="agentic-workflow" className="py-20 relative bg-[#f0f4f8]/45">
       <div className="w-[92%] max-w-[1600px] mx-auto">
         
         {/* Section Header */}
@@ -83,11 +83,11 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
                   <Separator className="my-6 bg-zinc-100" />
                   <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
                     {data.stats.map((stat, sIdx) => (
-                      <div key={sIdx} className="neu-inset fx-sheen p-3.5 transition-transform duration-200 hover:-translate-y-0.5">
-                        <div className="text-xl sm:text-2xl font-bold text-[#2d3748] font-mono tabular-nums">
+                      <div key={sIdx} className="kpi-card fx-sheen p-4">
+                        <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                           <AnimatedCounter value={stat.val} />
                         </div>
-                        <div className="text-xs font-bold text-[#5b7f95] mt-0.5">{stat.label}</div>
+                        <div className="text-xs font-bold text-[#4a6b82] mt-1">{stat.label}</div>
                         <div className="text-[11px] text-[#718096] mt-1 line-clamp-1">{stat.desc}</div>
                       </div>
                     ))}
