@@ -620,21 +620,21 @@ Commit & Push permitted ONLY after Reviewer signs off with APPROVED.`
     },
     {
       id: "rikkei",
-      company: "Rikkeisoft",
-      role: "Software Developer",
+      company: "Rikkeisoft JSC",
+      role: "Software Developer Intern",
       period: "Jan 2026 - Apr 2026",
       duration: "4 months",
-      location: "Ho Chi Minh City · Hybrid",
+      location: "Ho Chi Minh City, Vietnam",
       workType: "Internship",
       logo: "/logos/rikkei-logo.png",
-      description: "Participated in enterprise-standard **Mock Project (OneConnect)** on **Java** platform to master Git workflows and gain hands-on experience with **Scrum / Agile**.",
+      description: "Collaborated in a **7-member Agile/Scrum team** across **5 two-week sprints** to deliver an enterprise recruitment management platform.",
       responsibilities: [
-        "Worked in teams across **5 sprints** (2-week sprint cycle), actively contributing to Product Backlog creation and refinement.",
-        "Fully participated in **Sprint Planning**, **Daily Scrum**, and **Task Estimation** sessions.",
-        "Developed core authentication and authorization features: **Sign Up**, **Sign In**, **Sign Out**, **User Authorization & RBAC**, and **Account Management**.",
-        "Standardized **Git workflow**: Attached **screenshots/video demos** directly in GitHub PR descriptions as verifiable **Proof of Work** for peer code reviews (**Feature branch**, **PR reviews**, **Merge conflict resolution**)."
+        "Collaborated in a **7-member Agile/Scrum team** across **5 two-week sprints** to deliver an enterprise recruitment management platform.",
+        "Implemented **authentication, authorization, RBAC, and account-management REST APIs** using **Java Spring Boot**, with **MySQL** persistence and **unit testing**.",
+        "Applied **Clean Architecture** principles, avoided hardcoded frontend values, and used **Husky pre-commit hooks** with **ESLint** to enforce code quality and consistency.",
+        "Participated in **end-to-end development workflows**, including **sprint planning**, **backlog refinement**, **code reviews**, **pull requests**, **debugging**, and **retrospectives**."
       ],
-      tags: ["Java", "Spring Framework", "Scrum / Agile", "Git Flow", "Authentication / Authorization", "Sprint Planning", "PR Proof of Work"],
+      tags: ["Java Spring Boot", "MySQL", "Agile / Scrum", "Clean Architecture", "Husky & ESLint", "Unit Testing", "RBAC"],
       media: {
         imageUrl: "/images/rikkei-issues-list.png",
         images: [

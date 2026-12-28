@@ -619,21 +619,21 @@ Chỉ khi reviewer xác nhận APPROVED mới đủ điều kiện Commit & Push
     },
     {
       id: "rikkei",
-      company: "Rikkeisoft",
-      role: "Software Developer",
+      company: "Rikkeisoft JSC",
+      role: "Software Developer Intern",
       period: "Tháng 01/2026 - Tháng 04/2026",
       duration: "4 tháng",
       location: "TP. Hồ Chí Minh · Hybrid",
       workType: "Internship",
       logo: "/logos/rikkei-logo.png",
-      description: "Tham gia dự án mô phỏng (**Mock project**) chuẩn doanh nghiệp trên nền tảng **Java** để rèn luyện quy trình Git và tích lũy kinh nghiệm thực tế sâu sắc với **Scrum / Agile**.",
+      description: "Phối hợp trong **nhóm Agile/Scrum 7 thành viên** qua **5 sprint** (2 tuần/sprint) để xây dựng nền tảng quản lý tuyển dụng doanh nghiệp.",
       responsibilities: [
-        "Làm việc theo nhóm qua **5 sprint** (mỗi sprint 2 tuần), chủ động đóng góp vào việc khởi tạo và làm mịn **Product Backlog**.",
-        "Tham gia đầy đủ các buổi **Sprint Planning**, **Daily Scrum** và ước lượng công việc (**Task Estimation**).",
-        "Phát triển toàn diện các tính năng xác thực và phân quyền cốt lõi: **Đăng ký**, **Đăng nhập**, **Đăng xuất**, **Phân quyền người dùng (Authorization & RBAC)** và **Quản lý tài khoản**.",
-        "Thực hành chuẩn hóa **Git workflow**: Tuân thủ quy trình đính kèm **screenshot / video demo kết quả thực thi** trực tiếp vào mô tả từng **Pull Request (PR) trên GitHub** làm minh chứng kiểm thử (**Proof of Work**) cho đồng đội review trước khi merge code (**Feature branch**, **Pull Request review**, **Merge conflict resolution**)."
+        "Phối hợp trong **nhóm Agile/Scrum 7 thành viên** qua **5 sprint (2 tuần/sprint)** để bàn giao nền tảng **quản lý tuyển dụng doanh nghiệp**.",
+        "Triển khai các **REST API xác thực, phân quyền (RBAC) và quản lý tài khoản** bằng **Java Spring Boot**, lưu trữ trên **MySQL** kèm **unit testing**.",
+        "Áp dụng nguyên tắc **Clean Architecture**, tránh hardcode ở frontend và dùng **Husky pre-commit hooks** kết hợp **ESLint** để đảm bảo chất lượng & tính nhất quán mã nguồn.",
+        "Tham gia đầy đủ quy trình phát triển **end-to-end**: **sprint planning**, **backlog refinement**, **code reviews**, **pull requests**, **debugging** và **retrospectives**."
       ],
-      tags: ["Java", "Spring Framework", "Scrum / Agile", "Git Flow", "Authentication / Authorization", "Sprint Planning", "PR Proof of Work"],
+      tags: ["Java Spring Boot", "MySQL", "Agile / Scrum", "Clean Architecture", "Husky & ESLint", "Unit Testing", "RBAC"],
       media: {
         imageUrl: "/images/rikkei-issues-list.png",
         images: [

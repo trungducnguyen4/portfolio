@@ -156,8 +156,8 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
                   </div>
                   <p className="text-xs sm:text-sm font-semibold text-[#4a5568] leading-relaxed">
                     {language === 'en'
-                      ? '4th Place & Most Favorite Project — AISC 2024 (UIT VNU-HCM)'
-                      : 'Giải Khuyến Khích & Đề tài Yêu thích nhất — AISC 2024 (UIT ĐHQG-HCM)'}
+                      ? '4th Place & Most Favorite Project — AISC 2024 (UIT VNU-HCM) · Team of 5, Lead Developer'
+                      : 'Giải Khuyến Khích & Đề tài Yêu thích nhất — AISC 2024 (UIT ĐHQG-HCM) · Team 5 người, Dev chính'}
                   </p>
                 </div>
 

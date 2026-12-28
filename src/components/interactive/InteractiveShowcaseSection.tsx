@@ -27,6 +27,8 @@ import { RichText } from '../RichText';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { ExamTrustSubScreen } from './ExamTrustScreenInScreen';
 import { N8nWorkflowScreenInScreen } from './N8nWorkflowScreenInScreen';
+import { NetVietLiveChatbot } from './NetVietLiveChatbot';
+import { ExamTrustAiServiceVisualizer } from './ExamTrustAiServiceVisualizer';
 import { AnimatedCounter, SpotlightCard } from '../ui/MotionPrimitives';
 import { RadialScoreGauge, ImpactComparisonBars, MiniSparkline } from '../ui/DynamicCharts';
 import { computeJobDuration, formatDurationLabel } from '../../utils/experienceDuration';
@@ -236,18 +238,18 @@ const PRODUCT_CASE_STUDIES: ProductCaseStudy[] = [
     screenshots: [
       {
         url: '/images/netviet-hr-dashboard.png',
-        captionVi: 'Tổng quan Vận hành NetViet HR Pro, Radar GPS & AI Copilot (24 Tools)',
-        captionEn: 'NetViet HR Pro Dashboard, GPS Radar & AI Copilot (24 Tools)',
+        captionVi: 'Tổng quan Vận hành NetViet HR Pro & Radar Check-in GPS (HCM & Hà Nội)',
+        captionEn: 'NetViet HR Pro Dashboard & Multi-Office GPS Check-in Radar',
+      },
+      {
+        url: '/images/netviet-ai-copilot-chat.png',
+        captionVi: 'HR AI Chatbot (Copilot): Hybrid RAG, 24 Tools, Hybrid Guardrails & AI Chat History',
+        captionEn: 'HR AI Chatbot (Copilot): Hybrid RAG, 24 Tools, Hybrid Guardrails & Chat History',
       },
       {
         url: '/images/netviet-recruitment-duplicate-cluster.png',
         captionVi: 'Tuyển dụng ATS: Gom cụm trùng SĐT/Email & Approval Auto-Escalation 24h/48h',
         captionEn: 'ATS Hiring: Duplicate Applicant Clustering & 24h/48h Approval Escalation',
-      },
-      {
-        url: '/images/netviet-lighthouse-perf.png',
-        captionVi: 'Hiệu năng Production đạt Lighthouse Performance 99/100 (LCP 0.8s, TBT 0ms)',
-        captionEn: 'Production Lighthouse Performance 99/100 (LCP 0.8s, TBT 0ms)',
       },
     ],
     metrics: [
@@ -274,6 +276,195 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
 }) => {
   const { language } = useLanguage();
   const visibleExperiences = experiences.filter((item) => item.id !== 'vco' && item.id !== 'netviet');
+  const topExperiences = visibleExperiences.filter((item) => item.id === 'lean-solutions');
+  const laterExperiences = visibleExperiences.filter((item) => item.id !== 'lean-solutions');
+
+  const renderExperienceCard = (exp: TimelineItem, numLabel: string) => {
+    const liveDuration = computeJobDuration(exp);
+    const durationText = formatDurationLabel(liveDuration.months, liveDuration.isOngoing, language);
+    return (
+      <Card
+        key={exp.id}
+        id={`exp-${exp.id}`}
+        className="scroll-mt-16 heroui-surface rounded-3xl overflow-hidden"
+      >
+        <Card.Content className="p-6 sm:p-8 space-y-6">
+          {/* Header */}
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-zinc-100">
+            <div className="flex items-start gap-4 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] text-white flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                {exp.logo ? (
+                  <img
+                    src={exp.logo}
+                    alt={exp.company}
+                    className="w-full h-full object-contain bg-white p-1"
+                    onError={(e) => {
+                      (e.target as HTMLElement).style.display = 'none';
+                    }}
+                  />
+                ) : (
+                  <Briefcase className="w-5 h-5" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <Chip
+                    variant="soft"
+                    size="sm"
+                    className="h-5 px-2 text-[10.5px] font-bold border font-mono bg-[#edf3f7] text-[#456072] border-[#c3d6e3]"
+                  >
+                    {language === 'en' ? `EXPERIENCE ${numLabel}` : `KINH NGHIỆM ${numLabel}`}
+                  </Chip>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b7f95]">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {exp.period} · {durationText}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
+                    <MapPin className="w-3.5 h-3.5" />
+                    {exp.location}
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-[-0.02em]">
+                  {exp.role} — {exp.company}
+                </h3>
+                <p className="text-xs font-semibold text-zinc-500 mt-0.5">{exp.workType}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {exp.media?.videoUrl && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenMediaModal?.({
+                      type: 'video',
+                      url: exp.media!.videoUrl!,
+                      title: exp.media!.videoTitle || `${exp.company} - ${exp.role}`,
+                    })
+                  }
+                  className={buttonVariants({
+                    variant: 'primary',
+                    size: 'sm',
+                    className: 'rounded-xl h-9 px-4 text-xs font-bold shadow-xs neu-btn-primary text-white',
+                  })}
+                >
+                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <span>Video</span>
+                </button>
+              )}
+              {exp.media?.projectUrl && (
+                <a
+                  href={exp.media.projectUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({
+                    variant: 'primary',
+                    size: 'sm',
+                    className: 'rounded-xl h-9 px-4 text-xs font-bold shadow-xs neu-btn-primary text-white',
+                  })}
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Website</span>
+                </a>
+              )}
+              {exp.media?.repoUrl && (
+                <a
+                  href={exp.media.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({
+                    variant: 'secondary',
+                    size: 'sm',
+                    className:
+                      'rounded-xl h-9 px-3.5 text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/80',
+                  })}
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Description & Responsibilities in unified neu-inset grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="neu-inset p-4 space-y-1.5">
+              <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                <Briefcase className="w-4 h-4 text-[#7c9eb2] shrink-0" />
+                {language === 'en' ? 'Role Overview' : 'Tổng quan vai trò'}
+              </div>
+              <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
+                <RichText text={exp.description} />
+              </p>
+            </div>
+
+            <div className="neu-inset p-4 space-y-1.5">
+              <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-[#7c9eb2] shrink-0" />
+                {language === 'en' ? 'Key Contributions' : 'Đóng góp chính'}
+              </div>
+              <ul className="space-y-1.5">
+                {exp.responsibilities.map((resp, rIdx) => (
+                  <li key={rIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#4a5568]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7c9eb2] mt-2 shrink-0" />
+                    <span className="leading-relaxed">
+                      <RichText text={resp} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Experience Images (Clickable Zoom Gallery) */}
+          {exp.media?.images && exp.media.images.length > 0 && (
+            <div className="space-y-3">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-[#7c9eb2]" />
+                {language === 'en'
+                  ? 'Real Photos (Click to Enlarge)'
+                  : 'Hình ảnh thực tế (Bấm để phóng to)'}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {exp.media.images.map((img, imgIdx) => (
+                  <button
+                    key={imgIdx}
+                    type="button"
+                    onClick={() =>
+                      onOpenMediaModal?.({
+                        type: 'image',
+                        url: img.url,
+                        title: `${exp.company} — ${img.caption}`,
+                      })
+                    }
+                    className="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-[#7c9eb2] hover:shadow-md transition-all cursor-pointer flex flex-col"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                      <img
+                        src={img.url}
+                        alt={img.caption}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-slate-950/15 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
+                        <span className="p-2 rounded-full bg-white/95 text-[#5b7f95] shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                          <ZoomIn className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-white flex-1 border-t border-slate-100">
+                      <p className="text-xs font-semibold text-slate-700 leading-snug group-hover:text-[#5b7f95] transition-colors">
+                        {img.caption}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </Card.Content>
+      </Card>
+    );
+  };
 
   const getAccentStyles = (accent: ProductCaseStudy['accent']) => {
     if (accent === 'teal') {
@@ -337,15 +528,29 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
             </p>
           </div>
 
-          {/* Quick Jump Pills to the 3 Projects + Experiences */}
+          {/* Quick Jump Pills: Most recent first (Lean Solutions -> Projects -> Earlier Exp) */}
           <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
-            {PRODUCT_CASE_STUDIES.map((p) => (
+            {topExperiences.map((exp, idx) => (
+              <a
+                key={exp.id}
+                href={`#exp-${exp.id}`}
+                className="neu-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold"
+              >
+                <span className="font-mono text-[10px] text-[#7c9eb2] font-bold">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span>{exp.company}</span>
+              </a>
+            ))}
+            {PRODUCT_CASE_STUDIES.map((p, idx) => (
               <a
                 key={p.id}
                 href={`#${p.anchorId}`}
                 className="neu-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold"
               >
-                <span className="font-mono text-[10px] text-[#7c9eb2] font-bold">{p.number}</span>
+                <span className="font-mono text-[10px] text-[#7c9eb2] font-bold">
+                  {String(topExperiences.length + idx + 1).padStart(2, '0')}
+                </span>
                 <span>
                   {p.id === 'examtrust'
                     ? 'ExamTrust'
@@ -355,14 +560,14 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                 </span>
               </a>
             ))}
-            {visibleExperiences.map((exp, idx) => (
+            {laterExperiences.map((exp, idx) => (
               <a
                 key={exp.id}
                 href={`#exp-${exp.id}`}
                 className="neu-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold"
               >
                 <span className="font-mono text-[10px] text-[#8b7ba8] font-bold">
-                  {String(PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0')}
+                  {String(topExperiences.length + PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0')}
                 </span>
                 <span>{exp.company}</span>
               </a>
@@ -370,9 +575,13 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
           </div>
         </div>
 
-        {/* 3 Stacked Full Case Studies (HeroUI Cards) */}
+        {/* Stacked Cards ordered newest -> oldest */}
         <div className="space-y-8">
-          {PRODUCT_CASE_STUDIES.map((project) => {
+          {topExperiences.map((exp, idx) =>
+            renderExperienceCard(exp, String(idx + 1).padStart(2, '0'))
+          )}
+          {PRODUCT_CASE_STUDIES.map((project, projectIdx) => {
+            const displayNum = String(topExperiences.length + projectIdx + 1).padStart(2, '0');
             const styles = getAccentStyles(project.accent);
             const Icon = getProjectIcon(project.id);
 
@@ -398,7 +607,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                             size="sm"
                             className={`h-5 px-2 text-[10.5px] font-bold border font-mono ${styles.badgeBg}`}
                           >
-                            {language === 'en' ? `PROJECT ${project.number}` : `DỰ ÁN ${project.number}`}
+                            {language === 'en' ? `PROJECT ${displayNum}` : `DỰ ÁN ${displayNum}`}
                           </Chip>
                           <span className="text-xs font-medium text-zinc-500">
                             {project.subtitle}
@@ -615,11 +824,95 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                     </div>
                   </div>
 
-                  {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (NetViet dùng Interactive n8n Flow Canvas) */}
+                  {/* 4. Sơ đồ mô tả Kiến trúc & Luồng xử lý (NetViet: Diễn giải AI Chatbot + Interactive n8n Flow Canvas) */}
                   {project.id === 'netviet' || project.id === 'n8n-ats' ? (
-                    <div className="rounded-2xl overflow-hidden border border-zinc-200/90 shadow-2xs bg-white">
-                      <N8nWorkflowScreenInScreen />
+                    <div className="space-y-4">
+                      {/* Dedicated HR AI Chatbot / Copilot Breakdown */}
+                      <div className="neu-inset p-4 sm:p-5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="text-xs font-bold uppercase tracking-wider text-[#2d3748] flex items-center gap-1.5">
+                            <Layers className="w-4 h-4 text-[#7c9eb2]" />
+                            {language === 'en'
+                              ? 'HR AI Chatbot (Copilot) — Architecture & Safety'
+                              : 'Diễn giải HR AI Chatbot (Copilot) — Kiến trúc & Bảo mật'}
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-[#edf3f7] text-[#456072] border border-[#c3d6e3]">
+                            24 Native Tools · SSE · $0/tháng
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                          <div className="p-3 rounded-xl bg-white/80 space-y-1">
+                            <div className="text-xs font-bold text-[#2d3748]">
+                              {language === 'en' ? 'Multi-Provider Gateway' : 'Multi-Provider AI Gateway'}
+                            </div>
+                            <p className="text-[11.5px] text-[#4a5568] leading-relaxed">
+                              <RichText
+                                text={
+                                  language === 'en'
+                                    ? 'Resilient routing across **Google Gemini**, **OpenAI** & **Cloudflare Workers AI** with a **30s Circuit Breaker** and fallback.'
+                                    : 'Điều phối dự phòng giữa **Google Gemini**, **OpenAI** và **Cloudflare Workers AI** kèm **Circuit Breaker 30s** chống gián đoạn.'
+                                }
+                              />
+                            </p>
+                          </div>
+
+                          <div className="p-3 rounded-xl bg-white/80 space-y-1">
+                            <div className="text-xs font-bold text-[#2d3748]">
+                              {language === 'en' ? 'Hybrid RAG & Control UI' : 'Hybrid RAG & Control UI'}
+                            </div>
+                            <p className="text-[11.5px] text-[#4a5568] leading-relaxed">
+                              <RichText
+                                text={
+                                  language === 'en'
+                                    ? 'Combines **Vector Similarity + Keyword + RRF**, plus module toggles and knowledge doc manager in **RAG Control UI**.'
+                                    : 'Kết hợp **Vector Similarity + Keyword + RRF**, kèm giao diện **RAG Control UI** bật/tắt module và quản lý tài liệu.'
+                                }
+                              />
+                            </p>
+                          </div>
+
+                          <div className="p-3 rounded-xl bg-white/80 space-y-1">
+                            <div className="text-xs font-bold text-[#2d3748]">
+                              {language === 'en' ? '24 Tools & Tool-Layer RBAC' : '24 Tools & Tool-Layer RBAC'}
+                            </div>
+                            <p className="text-[11.5px] text-[#4a5568] leading-relaxed">
+                              <RichText
+                                text={
+                                  language === 'en'
+                                    ? 'Queries attendance/payroll, **job_openings** & drafts leave requests; **JWT checks run in code** before tool execution.'
+                                    : 'Tra cứu công/lương, **job_openings**, soạn đơn nghỉ phép; kiểm quyền **JWT ở tầng mã nguồn** chặn Prompt Injection.'
+                                }
+                              />
+                            </p>
+                          </div>
+
+                          <div className="p-3 rounded-xl bg-white/80 space-y-1">
+                            <div className="text-xs font-bold text-[#2d3748]">
+                              {language === 'en' ? 'Guardrails & Chat History' : 'Guardrails & Theo dõi lịch sử'}
+                            </div>
+                            <p className="text-[11.5px] text-[#4a5568] leading-relaxed">
+                              <RichText
+                                text={
+                                  language === 'en'
+                                    ? 'Pre-LLM deterministic scope block (**24/24 unit**, **28/28 monkey tests**) + Admin/Director **AI Chat History Tracker**.'
+                                    : 'Chặn ngoài phạm vi **pre-LLM** (**24/24 unit**, **28/28 monkey tests**) + **AI Chat History Tracker** cho Admin/BGĐ.'
+                                }
+                              />
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Live Interactive HR AI Chatbot calling NetViet Cloudflare Workers API */}
+                      <NetVietLiveChatbot />
+
+                      <div className="rounded-2xl overflow-hidden border border-zinc-200/90 shadow-2xs bg-white">
+                        <N8nWorkflowScreenInScreen />
+                      </div>
                     </div>
+                  ) : project.id === 'examtrust' ? (
+                    <ExamTrustAiServiceVisualizer />
                   ) : (
                     <div className="p-5 rounded-2xl bg-zinc-50/90 border border-zinc-200/90 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -714,194 +1007,13 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
             );
           })}
 
-          {/* Merged Work Experience Cards (Same Case Study Format) */}
-          {visibleExperiences.map((exp, idx) => {
-            const expNumber = String(PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0');
-            const liveDuration = computeJobDuration(exp);
-            const durationText = formatDurationLabel(liveDuration.months, liveDuration.isOngoing, language);
-            return (
-              <Card
-                key={exp.id}
-                id={`exp-${exp.id}`}
-                className="scroll-mt-16 heroui-surface rounded-3xl overflow-hidden"
-              >
-                <Card.Content className="p-6 sm:p-8 space-y-6">
-                  {/* Header */}
-                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-zinc-100">
-                    <div className="flex items-start gap-4 min-w-0">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] text-white flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
-                        {exp.logo ? (
-                          <img
-                            src={exp.logo}
-                            alt={exp.company}
-                            className="w-full h-full object-contain bg-white p-1"
-                            onError={(e) => {
-                              (e.target as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        ) : (
-                          <Briefcase className="w-5 h-5" />
-                        )}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <Chip
-                            variant="soft"
-                            size="sm"
-                            className="h-5 px-2 text-[10.5px] font-bold border font-mono bg-[#edf3f7] text-[#456072] border-[#c3d6e3]"
-                          >
-                            {language === 'en' ? `EXPERIENCE ${expNumber}` : `KINH NGHIỆM ${expNumber}`}
-                          </Chip>
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b7f95]">
-                            <Calendar className="w-3.5 h-3.5" />
-                            {exp.period} · {durationText}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
-                            <MapPin className="w-3.5 h-3.5" />
-                            {exp.location}
-                          </span>
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-[-0.02em]">
-                          {exp.role} — {exp.company}
-                        </h3>
-                        <p className="text-xs font-semibold text-zinc-500 mt-0.5">{exp.workType}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {exp.media?.videoUrl && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onOpenMediaModal?.({
-                              type: 'video',
-                              url: exp.media!.videoUrl!,
-                              title: exp.media!.videoTitle || `${exp.company} - ${exp.role}`,
-                            })
-                          }
-                          className={buttonVariants({
-                            variant: 'primary',
-                            size: 'sm',
-                            className: 'rounded-xl h-9 px-4 text-xs font-bold shadow-xs neu-btn-primary text-white',
-                          })}
-                        >
-                          <Play className="w-3.5 h-3.5 fill-white" />
-                          <span>Video</span>
-                        </button>
-                      )}
-                      {exp.media?.projectUrl && (
-                        <a
-                          href={exp.media.projectUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={buttonVariants({
-                            variant: 'primary',
-                            size: 'sm',
-                            className: 'rounded-xl h-9 px-4 text-xs font-bold shadow-xs neu-btn-primary text-white',
-                          })}
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Website</span>
-                        </a>
-                      )}
-                      {exp.media?.repoUrl && (
-                        <a
-                          href={exp.media.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={buttonVariants({
-                            variant: 'secondary',
-                            size: 'sm',
-                            className:
-                              'rounded-xl h-9 px-3.5 text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/80',
-                          })}
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>GitHub</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Description & Responsibilities in unified neu-inset grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="neu-inset p-4 space-y-1.5">
-                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
-                        <Briefcase className="w-4 h-4 text-[#7c9eb2] shrink-0" />
-                        {language === 'en' ? 'Role Overview' : 'Tổng quan vai trò'}
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#4a5568] leading-relaxed">
-                        <RichText text={exp.description} />
-                      </p>
-                    </div>
-
-                    <div className="neu-inset p-4 space-y-1.5">
-                      <div className="text-xs font-bold text-[#2d3748] uppercase tracking-wider flex items-center gap-1.5">
-                        <Layers className="w-4 h-4 text-[#7c9eb2] shrink-0" />
-                        {language === 'en' ? 'Key Contributions' : 'Đóng góp chính'}
-                      </div>
-                      <ul className="space-y-1.5">
-                        {exp.responsibilities.map((resp, rIdx) => (
-                          <li key={rIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#4a5568]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#7c9eb2] mt-2 shrink-0" />
-                            <span className="leading-relaxed">
-                              <RichText text={resp} />
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Experience Images (Clickable Zoom Gallery) */}
-                  {exp.media?.images && exp.media.images.length > 0 && (
-                    <div className="space-y-3">
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <ImageIcon className="w-4 h-4 text-[#7c9eb2]" />
-                        {language === 'en'
-                          ? 'Real Photos (Click to Enlarge)'
-                          : 'Hình ảnh thực tế (Bấm để phóng to)'}
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        {exp.media.images.map((img, imgIdx) => (
-                          <button
-                            key={imgIdx}
-                            type="button"
-                            onClick={() =>
-                              onOpenMediaModal?.({
-                                type: 'image',
-                                url: img.url,
-                                title: `${exp.company} — ${img.caption}`,
-                              })
-                            }
-                            className="group text-left rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-[#7c9eb2] hover:shadow-md transition-all cursor-pointer flex flex-col"
-                          >
-                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                              <img
-                                src={img.url}
-                                alt={img.caption}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              />
-                              <div className="absolute inset-0 bg-slate-950/15 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
-                                <span className="p-2 rounded-full bg-white/95 text-[#5b7f95] shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
-                                  <ZoomIn className="w-4 h-4" />
-                                </span>
-                              </div>
-                            </div>
-                            <div className="p-3 bg-white flex-1 border-t border-slate-100">
-                              <p className="text-xs font-semibold text-slate-700 leading-snug group-hover:text-[#5b7f95] transition-colors">
-                                {img.caption}
-                              </p>
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </Card.Content>
-              </Card>
-            );
-          })}
+          {/* Earlier Work Experience Cards */}
+          {laterExperiences.map((exp, idx) =>
+            renderExperienceCard(
+              exp,
+              String(topExperiences.length + PRODUCT_CASE_STUDIES.length + idx + 1).padStart(2, '0')
+            )
+          )}
         </div>
       </div>
     </section>
