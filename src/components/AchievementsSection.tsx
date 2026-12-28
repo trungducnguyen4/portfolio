@@ -30,6 +30,8 @@ interface TimelineEntry {
   highlight: string;
   summary: string;
   icon: 'cert' | 'grad' | 'activity';
+  logo?: string;
+  logoAlt?: string;
   gauge?: { value: number; max: number; display: string; color: string };
   externalUrl?: string;
   externalLabel?: string;
@@ -55,6 +57,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       highlight: cert.score,
       summary: `L: ${cert.skills.listening.split(' ')[0]} · R: ${cert.skills.reading.split(' ')[0]} · S: ${cert.skills.speaking.split(' ')[0]} · W: ${cert.skills.writing.split(' ')[0]} · G&V: ${cert.skills.grammarAndVocab}`,
       icon: 'cert' as const,
+      logo: '/logos/aptis-logo.jpg',
+      logoAlt: 'British Council Aptis',
       gauge: (() => {
         const m = cert.score.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
         return m ? { value: Number(m[1]), max: Number(m[2]), display: m[1], color: '#7c9eb2' } : undefined;
@@ -79,6 +83,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       highlight: act.duration || (language === 'en' ? 'Activity' : 'Hoạt động'),
       summary: act.description,
       icon: 'activity' as const,
+      logo: '/logos/vco-group-logo.png',
+      logoAlt: act.organization,
       externalUrl: act.media?.projectUrl,
       externalLabel: 'Website',
       media: act.media?.videoUrl
@@ -111,6 +117,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                 ? `English ${highSchoolAchievement.scores.english}/10 (Top · NQH Honor Roll No. 121) · Math ${highSchoolAchievement.scores.math} · Physics ${highSchoolAchievement.scores.physics}`
                 : `Tiếng Anh ${highSchoolAchievement.scores.english}/10 (Bảng vàng NQH STT 121) · Toán ${highSchoolAchievement.scores.math} · Lý ${highSchoolAchievement.scores.physics}`,
             icon: 'grad' as const,
+            logo: '/logos/vtt-school-logo.jpg',
+            logoAlt: highSchoolAchievement.school,
             gauge: {
               value: Number(highSchoolAchievement.scores.totalA01) || 26.8,
               max: 30,
@@ -239,23 +247,34 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                     </span>
                   </div>
 
-                  {/* Main Concise Info */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm sm:text-base font-bold text-[#2d3748]">
-                        {item.title}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#edf3f7] text-[#456072] border border-[#c3d6e3]">
-                        <Award className="w-3 h-3 text-[#7c9eb2]" />
-                        {item.highlight}
-                      </span>
+                  {/* Main Concise Info with Brand Logo */}
+                  <div className="flex-1 min-w-0 flex items-start gap-3">
+                    {item.logo && (
+                      <div className="w-12 h-12 rounded-xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-center overflow-hidden shrink-0 p-1">
+                        <img
+                          src={item.logo}
+                          alt={item.logoAlt || item.title}
+                          className="w-full h-full object-contain rounded-lg"
+                        />
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-sm sm:text-base font-bold text-[#2d3748]">
+                          {item.title}
+                        </h3>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#edf3f7] text-[#456072] border border-[#c3d6e3]">
+                          <Award className="w-3 h-3 text-[#7c9eb2]" />
+                          {item.highlight}
+                        </span>
+                      </div>
+                      <p className="text-xs font-semibold text-[#718096] mt-0.5">
+                        {item.subtitle}
+                      </p>
+                      <p className="text-xs text-[#4a5568] mt-1 line-clamp-2 leading-relaxed">
+                        {item.summary}
+                      </p>
                     </div>
-                    <p className="text-xs font-semibold text-[#718096] mt-0.5">
-                      {item.subtitle}
-                    </p>
-                    <p className="text-xs text-[#4a5568] mt-1 line-clamp-2 leading-relaxed">
-                      {item.summary}
-                    </p>
                   </div>
 
                   {/* Compact Action Buttons */}

@@ -161,13 +161,13 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
                   </p>
                 </div>
 
-                {/* 3 Enlarged KPI Stat Tiles with Gradient Emphasis & Real-Time Counter */}
+                {/* 3 High-Contrast KPI Stat Tiles with Real-Time Counter */}
                 <div className="grid grid-cols-3 gap-3.5">
                   <div className="kpi-card fx-sheen p-4 text-center">
                     <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                       <AnimatedCounter value={profile.stats.gpa} />
                     </div>
-                    <div className="text-xs font-bold text-[#5b7f95] mt-1">
+                    <div className="kpi-label text-xs font-bold mt-1">
                       GPA
                     </div>
                   </div>
@@ -175,7 +175,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
                     <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                       <AnimatedCounter value={expLabel} />
                     </div>
-                    <div className="text-xs font-bold text-[#5b7f95] mt-1">
+                    <div className="kpi-label text-xs font-bold mt-1">
                       {language === 'en' ? 'Real-time Exp' : 'Thực chiến'}
                     </div>
                   </div>
@@ -183,7 +183,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
                     <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                       <AnimatedCounter value={profile.stats.aiDeliveryRate} />
                     </div>
-                    <div className="text-xs font-bold text-[#5b7f95] mt-1">
+                    <div className="kpi-label text-xs font-bold mt-1">
                       {language === 'en' ? 'AI Speed' : 'Tốc độ AI'}
                     </div>
                   </div>

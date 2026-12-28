@@ -87,8 +87,8 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
                         <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                           <AnimatedCounter value={stat.val} />
                         </div>
-                        <div className="text-xs font-bold text-[#4a6b82] mt-1">{stat.label}</div>
-                        <div className="text-[11px] text-[#718096] mt-1 line-clamp-1">{stat.desc}</div>
+                        <div className="kpi-label text-xs font-bold mt-1">{stat.label}</div>
+                        <div className="kpi-desc text-[11px] mt-1 line-clamp-1">{stat.desc}</div>
                       </div>
                     ))}
                   </div>
