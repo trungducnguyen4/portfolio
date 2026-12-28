@@ -1,0 +1,480 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Play,
+  RotateCcw,
+  CheckCircle2,
+  Terminal,
+  Cpu,
+  ShieldCheck,
+  Sparkles,
+  GitBranch,
+  Layers,
+  Eye,
+  Database,
+  Wrench,
+} from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
+
+type VisualizerTab = 'pipeline' | 'langgraph' | 'providers';
+
+interface PipelineNode {
+  id: string;
+  label: string;
+  sub: string;
+  x: number;
+  y: number;
+  icon: React.ReactNode;
+  ms: number;
+  summaryVi: string;
+  summaryEn: string;
+  json: Record<string, unknown>;
+}
+
+const NestLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-7" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="#E0234E" />
+    <path d="M8 16V8l8 8V8" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </svg>
+);
+
+const RedisLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-7" aria-hidden="true">
+    <polygon points="12,3 22,8 12,13 2,8" fill="#DC382D" />
+    <polygon points="2,12 12,17 22,12 22,14.5 12,19.5 2,14.5" fill="#A41E11" />
+    <polygon points="2,16 12,21 22,16 22,18 12,23 2,18" fill="#7A130B" />
+  </svg>
+);
+
+const GeminiLogo = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-7" aria-hidden="true">
+    <defs>
+      <linearGradient id="et-gem-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#4285F4" />
+        <stop offset="50%" stopColor="#8B5CF6" />
+        <stop offset="100%" stopColor="#EA4335" />
+      </linearGradient>
+    </defs>
+    <path d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10Z" fill="url(#et-gem-grad)" />
+  </svg>
+);
+
+const PIPELINE_NODES: PipelineNode[] = [
+  {
+    id: 'api',
+    label: 'NestJS API',
+    sub: 'Enqueue AI Job',
+    x: 24,
+    y: 96,
+    icon: <NestLogo />,
+    ms: 18,
+    summaryVi: 'Controller nhận yêu cầu từ giảng viên, kiểm tra RBAC & đẩy job vào queue không chặn HTTP.',
+    summaryEn: 'Controller validates RBAC and enqueues the job without blocking the Node.js event loop.',
+    json: { endpoint: 'POST /ai-generation-jobs', queue: 'ai-generation', status: 'QUEUED', task: 'exam-questions' },
+  },
+  {
+    id: 'redis',
+    label: 'BullMQ / Redis',
+    sub: 'concurrency: 5',
+    x: 170,
+    y: 96,
+    icon: <RedisLogo />,
+    ms: 12,
+    summaryVi: 'Worker độc lập (ai-worker.ts) tiêu thụ job song song qua Redis Queue (concurrency: 5).',
+    summaryEn: 'Decoupled worker (ai-worker.ts) processes jobs concurrently from Redis queue (concurrency: 5).',
+    json: { processor: '@Processor("ai-generation")', concurrency: 5, worker: 'BE/src/ai-worker.ts', attempts: 3 },
+  },
+  {
+    id: 'router',
+    label: 'Multi-LLM Router',
+    sub: '5 Providers + Fallback',
+    x: 316,
+    y: 96,
+    icon: <GeminiLogo />,
+    ms: 680,
+    summaryVi: 'Điều phối linh hoạt giữa Google Gemini, DeepSeek, OpenRouter, NVIDIA & Ollama self-hosted.',
+    summaryEn: 'Hot-switchable routing across Gemini, DeepSeek, OpenRouter, NVIDIA & self-hosted Ollama.',
+    json: { switchable: ['openrouter', 'deepseek', 'google'], local: 'ollama (gemma3:4b)', fallback: 'active' },
+  },
+  {
+    id: 'repair',
+    label: 'JSON & Guardrails',
+    sub: 'jsonrepair + Topic',
+    x: 462,
+    y: 96,
+    icon: <Wrench className="w-6 h-6 text-[#5b7f95]" />,
+    ms: 14,
+    summaryVi: 'Tự động sửa lỗi JSON sinh ra từ LLM bằng jsonrepair & kiểm tra lệch chủ đề bằng TopicGuardrailsService.',
+    summaryEn: 'Self-heals malformed LLM JSON with jsonrepair and enforces scope via TopicGuardrailsService.',
+    json: { json_repaired: true, schema_valid: true, topic_guardrail: 'PASS' },
+  },
+  {
+    id: 'embed',
+    label: 'Vector Dedup',
+    sub: 'Cosine < 50ms',
+    x: 608,
+    y: 36,
+    icon: <Database className="w-6 h-6 text-[#6c5c8a]" />,
+    ms: 42,
+    summaryVi: 'EmbeddingService tính Cosine Similarity (< 50ms) phát hiện câu hỏi trùng lặp thay vì gọi LLM tuần tự O(N·M).',
+    summaryEn: 'EmbeddingService runs Cosine Similarity (< 50ms), replacing O(N·M) sequential LLM comparisons.',
+    json: { service: 'EmbeddingService', similarity_threshold: 0.86, duplicates_found: 0, latency_ms: 42 },
+  },
+  {
+    id: 'vision',
+    label: 'Vision Worker',
+    sub: 'Ollama Webcam',
+    x: 608,
+    y: 162,
+    icon: <Eye className="w-6 h-6 text-[#7c9eb2]" />,
+    ms: 510,
+    summaryVi: 'Phân tích ảnh webcam chu kỳ bằng Ollama Vision model self-hosted để gắn cờ tín hiệu (privacy-first).',
+    summaryEn: 'Self-hosted Ollama Vision analyzes periodic webcam frames into objective integrity signals.',
+    json: { task: 'proctoring-evidence', engine: 'ollama-vision', mode: 'human-in-the-loop', auto_fail: false },
+  },
+  {
+    id: 'gate',
+    label: 'Lecturer Gate',
+    sub: 'Human-in-the-Loop',
+    x: 758,
+    y: 96,
+    icon: <ShieldCheck className="w-6 h-6 text-emerald-600" />,
+    ms: 9,
+    summaryVi: 'Giảng viên duyệt/chỉnh sửa AI Diff trước khi lưu chính thức vào Ngân hàng câu hỏi (versioned).',
+    summaryEn: 'Lecturer reviews and approves AI diff proposals before saving into the versioned question bank.',
+    json: { approval_required: true, question_bank_versioned: true, telemetry_logged: true },
+  },
+];
+
+const PIPELINE_EDGES: [string, string][] = [
+  ['api', 'redis'],
+  ['redis', 'router'],
+  ['router', 'repair'],
+  ['repair', 'embed'],
+  ['repair', 'vision'],
+  ['embed', 'gate'],
+  ['vision', 'gate'],
+];
+
+const LANGGRAPH_NODES = [
+  {
+    id: 'architect',
+    label: '1. Architect Node',
+    file: 'architect.node.ts',
+    descVi: 'Lập ma trận đề thi theo chuẩn đầu ra, chủ đề và thang độ khó Bloom.',
+    descEn: 'Plans the exam blueprint aligned with learning outcomes, topics, and Bloom taxonomy.',
+    color: '#7c9eb2',
+  },
+  {
+    id: 'simulator',
+    label: '2. Student Simulator',
+    file: 'student-simulator.node.ts',
+    descVi: 'Giả lập sinh viên làm thử đề để phát hiện câu hỏi mơ hồ, bẫy nhiễu kém hoặc quá khó.',
+    descEn: 'Simulates student attempts to spot ambiguous stems, weak distractors, or skewed difficulty.',
+    color: '#9f8fb8',
+  },
+  {
+    id: 'judge',
+    label: '3. Rubric Judge Node',
+    file: 'rubric-judge.node.ts',
+    descVi: 'LLM-as-a-Judge chấm từng câu hỏi theo rubric chất lượng học thuật & giải thích lỗi.',
+    descEn: 'LLM-as-a-Judge scores every question against academic quality rubrics with reasoning.',
+    color: '#688ca2',
+  },
+  {
+    id: 'synth',
+    label: '4. Synthesizer Node',
+    file: 'synthesizer.node.ts',
+    descVi: 'Tổng hợp báo cáo kiểm định cuối cùng & đề xuất AI Diff để giảng viên phê duyệt.',
+    descEn: 'Compiles the final audit report and actionable AI Diff proposals for lecturer approval.',
+    color: '#5b8a72',
+  },
+];
+
+const PROVIDERS = [
+  { name: 'Google Gemini', role: 'Primary Cloud LLM', note: 'Fast structured output & Vietnamese fluency', badge: 'Switchable' },
+  { name: 'DeepSeek', role: 'Reasoning LLM', note: 'Strong STEM & algorithmic question authoring', badge: 'Switchable' },
+  { name: 'OpenRouter', role: 'Model Aggregator', note: 'nemotron-3-ultra-550b:free fallback routing', badge: 'Switchable' },
+  { name: 'NVIDIA NIM', role: 'High-Throughput API', note: 'z-ai/glm-5.2 configurable enterprise endpoint', badge: 'Optional' },
+  { name: 'Ollama (Local)', role: 'Text + Vision Worker', note: 'gemma3:4b + privacy-first webcam analysis', badge: 'Self-Hosted' },
+];
+
+const AI_TASKS = [
+  'single-question',
+  'exam-questions',
+  'draft-section',
+  'exam-quality-review',
+  'exam-risk-assessment',
+  'question-improvement',
+  'proctoring-evidence',
+  'question-duplicate-analysis',
+  'autonomous-exam-audit',
+];
+
+const NODE_SIZE = 58;
+
+export const ExamTrustAiServiceVisualizer: React.FC = () => {
+  const { language } = useLanguage();
+  const [tab, setTab] = useState<VisualizerTab>('pipeline');
+  const [selectedId, setSelectedId] = useState<string>('router');
+  const [runIdx, setRunIdx] = useState<number>(PIPELINE_NODES.length);
+  const [isRunning, setIsRunning] = useState<boolean>(false);
+
+  const runOrder = ['api', 'redis', 'router', 'repair', 'embed', 'vision', 'gate'];
+
+  useEffect(() => {
+    if (!isRunning) return;
+    const timer = setTimeout(() => {
+      const next = runIdx + 1;
+      if (next >= runOrder.length) {
+        setIsRunning(false);
+        setRunIdx(runOrder.length);
+        setSelectedId('gate');
+      } else {
+        setRunIdx(next);
+        setSelectedId(runOrder[next]);
+      }
+    }, 650);
+    return () => clearTimeout(timer);
+  }, [isRunning, runIdx]);
+
+  const handleRun = () => {
+    setTab('pipeline');
+    setRunIdx(0);
+    setSelectedId(runOrder[0]);
+    setIsRunning(true);
+  };
+
+  const visited = new Set(runOrder.slice(0, runIdx + 1));
+  const selectedNode = PIPELINE_NODES.find((n) => n.id === selectedId) || PIPELINE_NODES[2];
+
+  return (
+    <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-2xs">
+      {/* Header */}
+      <div className="px-4 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#edf3f7] text-[#456072] border border-[#c3d6e3] text-[11px] font-mono font-bold">
+            <Cpu className="w-3.5 h-3.5 text-[#7c9eb2]" />
+            ExamTrust AI Service
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 fx-twinkle" />
+            9 Queue Tasks · 5 Providers
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleRun}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#7c9eb2] hover:bg-[#688ca2] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+        >
+          {isRunning ? <RotateCcw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-white" />}
+          <span>{language === 'en' ? 'Simulate AI Pipeline' : 'Chạy mô phỏng AI Service'}</span>
+        </button>
+      </div>
+
+      {/* Mode Switcher Tabs */}
+      <div className="px-4 py-2 bg-[#f7fafc] border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+        {[
+          { id: 'pipeline', icon: Layers, labelVi: '1. Async AI Pipeline', labelEn: '1. Async AI Pipeline' },
+          { id: 'langgraph', icon: GitBranch, labelVi: '2. LangGraph Exam Audit', labelEn: '2. LangGraph Exam Audit' },
+          { id: 'providers', icon: Sparkles, labelVi: '3. 5 Providers & 9 Tasks', labelEn: '3. 5 Providers & 9 Tasks' },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id as VisualizerTab)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border shrink-0 transition-all cursor-pointer ${
+                active
+                  ? 'bg-white text-[#2d3748] border-[#7c9eb2] shadow-2xs fx-pop'
+                  : 'bg-transparent text-[#718096] border-transparent hover:bg-white/70 hover:text-[#2d3748]'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 text-[#7c9eb2]" />
+              <span>{language === 'en' ? item.labelEn : item.labelVi}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab 1: Interactive Pure-White Pipeline Canvas */}
+      {tab === 'pipeline' && (
+        <>
+          <div className="w-full overflow-x-auto p-5 bg-white">
+            <div className="relative mx-auto" style={{ width: '860px', height: '260px' }}>
+              <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                {PIPELINE_EDGES.map(([fromId, toId], idx) => {
+                  const a = PIPELINE_NODES.find((n) => n.id === fromId);
+                  const b = PIPELINE_NODES.find((n) => n.id === toId);
+                  if (!a || !b) return null;
+                  const x1 = a.x + NODE_SIZE;
+                  const y1 = a.y + NODE_SIZE / 2;
+                  const x2 = b.x;
+                  const y2 = b.y + NODE_SIZE / 2;
+                  const mx = (x1 + x2) / 2;
+                  const active = visited.has(fromId) && visited.has(toId);
+                  return (
+                    <g key={idx}>
+                      <path
+                        d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
+                        fill="none"
+                        stroke={active ? '#10B981' : '#94A3B8'}
+                        strokeWidth={active ? 2.4 : 1.5}
+                        strokeDasharray={active ? '6 3' : undefined}
+                        className={active ? 'fx-edge-flow' : undefined}
+                      />
+                      <circle cx={x1} cy={y1} r={3.5} fill={active ? '#10B981' : '#94A3B8'} />
+                      <circle cx={x2} cy={y2} r={3.5} fill={active ? '#10B981' : '#94A3B8'} />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {PIPELINE_NODES.map((node) => {
+                const isVisited = visited.has(node.id);
+                const isSelected = selectedId === node.id;
+                return (
+                  <div
+                    key={node.id}
+                    style={{ left: `${node.x}px`, top: `${node.y}px`, width: `${NODE_SIZE}px` }}
+                    className="absolute flex flex-col items-center"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(node.id)}
+                      style={{ width: `${NODE_SIZE}px`, height: `${NODE_SIZE}px` }}
+                      className={`relative rounded-[14px] flex items-center justify-center border bg-white transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-[#7c9eb2] ring-2 ring-[#7c9eb2]/30 shadow-md z-10'
+                          : isVisited
+                            ? 'border-emerald-500 shadow-sm hover:shadow-md'
+                            : 'border-slate-300 opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      {node.icon}
+                      {isVisited && (
+                        <span className="fx-pop absolute -top-2 -right-2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-mono font-bold shadow-xs">
+                          <CheckCircle2 className="w-2.5 h-2.5" />
+                          {node.ms}
+                        </span>
+                      )}
+                    </button>
+                    <div className="mt-1.5 text-center w-[116px] pointer-events-none">
+                      <div className="text-[11px] font-bold text-slate-800 leading-tight truncate">{node.label}</div>
+                      <div className="text-[9.5px] text-slate-400 leading-tight truncate">{node.sub}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Node Inspector */}
+          <div className="bg-[#f7fafc] border-t border-slate-200 p-4">
+            <div key={selectedNode.id} className="fx-rise grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div className="lg:col-span-6 space-y-2">
+                <div className="flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-[#7c9eb2]" />
+                  <span className="text-xs font-bold text-slate-900">{selectedNode.label}</span>
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono font-bold">
+                    {selectedNode.ms}ms
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200">
+                  {language === 'en' ? selectedNode.summaryEn : selectedNode.summaryVi}
+                </p>
+              </div>
+              <div className="lg:col-span-6">
+                <pre className="p-3 rounded-xl bg-white border border-slate-200 text-[11px] font-mono text-slate-800 overflow-x-auto leading-relaxed">
+                  {JSON.stringify(selectedNode.json, null, 2)}
+                </pre>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Tab 2: LangGraph Multi-Agent Exam Audit */}
+      {tab === 'langgraph' && (
+        <div className="fx-rise p-5 sm:p-6 space-y-4 bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-bold text-[#2d3748]">
+              {language === 'en'
+                ? 'Autonomous Exam Audit — 4-Node LangGraph Pipeline'
+                : 'Autonomous Exam Audit — Luồng đa tác nhân LangGraph (4 node)'}
+            </div>
+            <span className="text-[10.5px] font-mono text-slate-500">
+              BE/src/ai/langgraph/exam-audit.graph.ts
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {LANGGRAPH_NODES.map((n, idx) => (
+              <div
+                key={n.id}
+                className="fx-rise p-4 rounded-2xl border border-slate-200 bg-[#f7fafc] flex flex-col justify-between gap-2.5"
+                style={{ animationDelay: `${idx * 70}ms` }}
+              >
+                <div className="space-y-1.5">
+                  <span
+                    className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-white"
+                    style={{ backgroundColor: n.color }}
+                  >
+                    NODE {idx + 1}
+                  </span>
+                  <div className="text-xs sm:text-sm font-bold text-[#2d3748]">{n.label}</div>
+                  <p className="text-[11.5px] text-[#4a5568] leading-relaxed">
+                    {language === 'en' ? n.descEn : n.descVi}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">
+                  {n.file}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: 5 Providers & 9 Queue Task Types */}
+      {tab === 'providers' && (
+        <div className="fx-rise p-5 sm:p-6 space-y-5 bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {PROVIDERS.map((p) => (
+              <div key={p.name} className="p-3.5 rounded-2xl border border-slate-200 bg-[#f7fafc] space-y-1.5">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-bold text-[#2d3748]">{p.name}</span>
+                  <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[#edf3f7] text-[#456072] border border-[#c3d6e3]">
+                    {p.badge}
+                  </span>
+                </div>
+                <div className="text-[11px] font-semibold text-[#5b7f95]">{p.role}</div>
+                <p className="text-[10.5px] text-slate-500 leading-snug">{p.note}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              {language === 'en'
+                ? '9 Real Worker Task Types (AiTaskType in ai-generation.processor.ts)'
+                : '9 loại tác vụ AI thực tế trong Worker (AiTaskType · ai-generation.processor.ts)'}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {AI_TASKS.map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-1 rounded-lg bg-[#edf3f7] text-[#364c5b] border border-[#c3d6e3] text-[11px] font-mono font-semibold"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

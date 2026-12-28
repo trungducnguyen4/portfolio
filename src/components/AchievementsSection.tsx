@@ -9,7 +9,7 @@ import {
   FileCheck2,
   Trophy,
   Globe2,
-  ArrowDown,
+  ArrowUp,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RadialScoreGauge } from './ui/DynamicCharts';
@@ -294,12 +294,12 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Timeline Arrow Connector */}
+                {/* Timeline Arrow Connector (points UP: past -> present) */}
                 {idx < filteredEntries.length - 1 && (
                   <div className="flex items-center justify-center sm:justify-start sm:pl-[26px] py-1.5 text-[#7c9eb2]">
                     <div className="flex flex-col items-center">
+                      <ArrowUp className="w-4 h-4 -mb-1" />
                       <span className="w-0.5 h-3 bg-[#c3d6e3] rounded-full" />
-                      <ArrowDown className="w-4 h-4 -mt-1" />
                     </div>
                   </div>
                 )}
