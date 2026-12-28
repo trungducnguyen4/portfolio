@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { CertificationItem, ActivityItem, AcademicAchievementItem } from '../types/portfolio';
 import {
   Award,
@@ -32,6 +32,8 @@ interface TimelineEntry {
   icon: 'cert' | 'grad' | 'activity';
   logo?: string;
   logoAlt?: string;
+  cardClass: string;
+  badgeClass: string;
   gauge?: { value: number; max: number; display: string; color: string };
   externalUrl?: string;
   externalLabel?: string;
@@ -45,7 +47,6 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   onOpenMediaModal,
 }) => {
   const { language, t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'all' | 'certifications' | 'achievements' | 'activities'>('all');
 
   const entries: TimelineEntry[] = [
     ...certifications.map((cert) => ({
@@ -59,9 +60,11 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       icon: 'cert' as const,
       logo: '/logos/aptis-logo.jpg',
       logoAlt: 'British Council Aptis',
+      cardClass: 'bg-gradient-to-r from-[#fef2f2] via-white to-[#f7fee7] border border-[#fecaca]/90 shadow-xs',
+      badgeClass: 'bg-[#fef2f2] text-[#b91c1c] border border-[#fca5a5]',
       gauge: (() => {
         const m = cert.score.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
-        return m ? { value: Number(m[1]), max: Number(m[2]), display: m[1], color: '#7c9eb2' } : undefined;
+        return m ? { value: Number(m[1]), max: Number(m[2]), display: m[1], color: '#dc2626' } : undefined;
       })(),
       externalUrl: cert.credentialUrl,
       externalLabel: language === 'en' ? 'Verify' : 'Xác minh',
@@ -85,6 +88,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       icon: 'activity' as const,
       logo: '/logos/vco-group-logo.png',
       logoAlt: act.organization,
+      cardClass: 'bg-gradient-to-r from-[#fff1f2] via-white to-[#fee2e2]/70 border border-[#fda4af]/90 shadow-xs',
+      badgeClass: 'bg-[#fff1f2] text-[#be123c] border border-[#fda4af]',
       externalUrl: act.media?.projectUrl,
       externalLabel: 'Website',
       media: act.media?.videoUrl
@@ -119,11 +124,13 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
             icon: 'grad' as const,
             logo: '/logos/vtt-school-logo.jpg',
             logoAlt: highSchoolAchievement.school,
+            cardClass: 'bg-gradient-to-r from-[#eff6ff] via-white to-[#fef2f2]/70 border border-[#bfdbfe]/90 shadow-xs',
+            badgeClass: 'bg-[#eff6ff] text-[#1d4ed8] border border-[#93c5fd]',
             gauge: {
               value: Number(highSchoolAchievement.scores.totalA01) || 26.8,
               max: 30,
               display: String(highSchoolAchievement.scores.totalA01),
-              color: '#9f8fb8',
+              color: '#1d4ed8',
             },
             externalUrl: highSchoolAchievement.scoresUrl,
             externalLabel: language === 'en' ? 'Scores' : 'Tra cứu',
@@ -142,9 +149,6 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
         ]
       : []),
   ];
-
-  const filteredEntries =
-    activeTab === 'all' ? entries : entries.filter((item) => item.category === activeTab);
 
   const renderIcon = (icon: TimelineEntry['icon']) => {
     if (icon === 'cert') return <FileCheck2 className="w-4 h-4 text-[#5b7f95]" />;
@@ -173,57 +177,12 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
 
         {/* Compact Single Card containing ALL Achievements with Timeline Arrows */}
         <div className="heroui-surface rounded-3xl p-5 sm:p-8 max-w-5xl mx-auto">
-          {/* Compact Filter Tabs inside the single card */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pb-6 mb-6 border-b border-slate-200/70">
-            {[
-              { id: 'all', label: t('achieveAllTab'), count: entries.length },
-              {
-                id: 'certifications',
-                label: t('achieveTabCerts'),
-                count: entries.filter((e) => e.category === 'certifications').length,
-              },
-              {
-                id: 'achievements',
-                label: t('achieveTabAcademic'),
-                count: entries.filter((e) => e.category === 'achievements').length,
-              },
-              {
-                id: 'activities',
-                label: t('achieveTabActivities'),
-                count: entries.filter((e) => e.category === 'activities').length,
-              },
-            ].map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    isActive
-                      ? 'neu-btn-primary text-white'
-                      : 'neu-btn-secondary text-[#4a5568]'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isActive ? 'bg-white/25 text-white' : 'bg-[#e8eef4] text-[#5b7f95]'
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Vertical Timeline with Arrows */}
+          {/* Vertical Timeline with Arrows (logo-matched accent colors, no redundant filter tabs) */}
           <div className="flex flex-col">
-            {filteredEntries.map((item, idx) => (
+            {entries.map((item, idx) => (
               <React.Fragment key={item.id}>
                 <div
-                  className="fx-rise flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 p-4 rounded-2xl neu-inset transition-transform duration-200 hover:-translate-y-0.5"
+                  className={`fx-rise flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 p-4 rounded-2xl transition-transform duration-200 hover:-translate-y-0.5 ${item.cardClass}`}
                   style={{ animationDelay: `${idx * 70}ms` }}
                 >
                   {/* Date Milestone Pill */}
@@ -263,8 +222,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                         <h3 className="text-sm sm:text-base font-bold text-[#2d3748]">
                           {item.title}
                         </h3>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#edf3f7] text-[#456072] border border-[#c3d6e3]">
-                          <Award className="w-3 h-3 text-[#7c9eb2]" />
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${item.badgeClass}`}>
+                          <Award className="w-3 h-3" />
                           {item.highlight}
                         </span>
                       </div>
@@ -314,7 +273,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                 </div>
 
                 {/* Timeline Arrow Connector (points UP: past -> present) */}
-                {idx < filteredEntries.length - 1 && (
+                {idx < entries.length - 1 && (
                   <div className="flex items-center justify-center sm:justify-start sm:pl-[26px] py-1.5 text-[#7c9eb2]">
                     <div className="flex flex-col items-center">
                       <ArrowUp className="w-4 h-4 -mb-1" />

@@ -148,8 +148,8 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
                   </div>
                 </div>
 
-                {/* Inset Degree & Honor Summary */}
-                <div className="neu-inset p-4 sm:p-5 space-y-2.5">
+                {/* Clean Degree & Honor Summary (no nested box) */}
+                <div className="pt-4 border-t border-slate-200/75 space-y-2">
                   <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-[#718096]">
                     <span>{education?.degree}</span>
                     <span className="font-mono tabular-nums">{education?.period}</span>
