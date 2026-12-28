@@ -189,17 +189,17 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 transition-colors duration-300">
+    <div className="relative min-h-screen bg-[#f0f4f8] text-slate-900 transition-colors duration-300">
       {/* Left Sidebar Navigation (Desktop) & Mobile Drawer */}
       <Navbar
         onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
 
-      {/* Global Physics-Driven Floating AI Logos (fall & bounce across all sections) */}
+      {/* Vibrant Floating AI Logos strictly BEHIND text & cards */}
       <FloatingAiLogos />
 
       {/* Main Content + Footer offset for Fixed Top Landing Navbar */}
-      <div className="pt-16">
+      <div className="relative z-10 pt-16">
         <main>
           <Hero
             profile={data.profile}

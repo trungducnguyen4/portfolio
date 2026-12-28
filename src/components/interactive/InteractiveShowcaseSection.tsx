@@ -506,7 +506,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
   return (
     <section
       id="live-demo"
-      className="scroll-mt-16 py-16 sm:py-20 relative bg-[#e8eef4]"
+      className="scroll-mt-16 py-16 sm:py-20 relative bg-[#e8eef4]/45"
     >
       <div className="w-[92%] max-w-[1600px] mx-auto space-y-10">
         {/* Section Header */}
@@ -669,16 +669,16 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                         ? 'Measured Impact & Key Metrics'
                         : 'Kết quả & Số liệu đo lường'}
                     </div>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                       {project.metrics.map((m, idx) => (
                         <div
                           key={idx}
-                          className="neu-inset fx-sheen p-3.5 flex flex-col justify-center"
+                          className="kpi-card fx-sheen p-4 flex flex-col justify-center"
                         >
-                          <div className={`text-xl sm:text-2xl font-bold font-mono tabular-nums ${styles.metricText}`}>
+                          <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                             <AnimatedCounter value={m.value} />
                           </div>
-                          <div className="text-xs font-semibold text-[#718096] mt-0.5">
+                          <div className="text-xs font-bold text-[#5b7f95] mt-1">
                             {language === 'en' ? m.labelEn : m.labelVi}
                           </div>
                         </div>

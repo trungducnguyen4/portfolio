@@ -12,6 +12,8 @@ import {
   Eye,
   Database,
   Wrench,
+  ArrowRight,
+  Zap,
 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 
@@ -191,23 +193,29 @@ const LANGGRAPH_NODES = [
 ];
 
 const PROVIDERS = [
-  { name: 'Google Gemini', role: 'Primary Cloud LLM', note: 'Fast structured output & Vietnamese fluency', badge: 'Switchable' },
-  { name: 'DeepSeek', role: 'Reasoning LLM', note: 'Strong STEM & algorithmic question authoring', badge: 'Switchable' },
-  { name: 'OpenRouter', role: 'Model Aggregator', note: 'nemotron-3-ultra-550b:free fallback routing', badge: 'Switchable' },
-  { name: 'NVIDIA NIM', role: 'High-Throughput API', note: 'z-ai/glm-5.2 configurable enterprise endpoint', badge: 'Optional' },
-  { name: 'Ollama (Local)', role: 'Text + Vision Worker', note: 'gemma3:4b + privacy-first webcam analysis', badge: 'Self-Hosted' },
+  { name: 'Google Gemini', role: 'Primary Cloud LLM', note: 'Fast structured output & Vietnamese fluency', badge: 'Switchable', accent: '#4285F4', abbr: 'G' },
+  { name: 'DeepSeek', role: 'Reasoning LLM', note: 'Strong STEM & algorithmic question authoring', badge: 'Switchable', accent: '#4F46E5', abbr: 'DS' },
+  { name: 'OpenRouter', role: 'Model Aggregator', note: 'nemotron-3-ultra-550b:free fallback routing', badge: 'Fallback', accent: '#7c9eb2', abbr: 'OR' },
+  { name: 'NVIDIA NIM', role: 'High-Throughput API', note: 'z-ai/glm-5.2 configurable enterprise endpoint', badge: 'Optional', accent: '#76B900', abbr: 'NV' },
+  { name: 'Ollama (Local)', role: 'Text + Vision Worker', note: 'gemma3:4b + privacy-first webcam analysis', badge: 'Self-Hosted', accent: '#334155', abbr: 'OL' },
 ];
 
-const AI_TASKS = [
-  'single-question',
-  'exam-questions',
-  'draft-section',
-  'exam-quality-review',
-  'exam-risk-assessment',
-  'question-improvement',
-  'proctoring-evidence',
-  'question-duplicate-analysis',
-  'autonomous-exam-audit',
+const AI_TASK_GROUPS = [
+  {
+    group: 'Generation',
+    color: '#4a6b82',
+    tasks: ['single-question', 'exam-questions', 'draft-section'],
+  },
+  {
+    group: 'Quality & Audit',
+    color: '#6c5c8a',
+    tasks: ['exam-quality-review', 'question-improvement', 'autonomous-exam-audit'],
+  },
+  {
+    group: 'Integrity, Vision & Dedup',
+    color: '#3f7358',
+    tasks: ['exam-risk-assessment', 'proctoring-evidence', 'question-duplicate-analysis'],
+  },
 ];
 
 const NODE_SIZE = 58;
@@ -398,78 +406,130 @@ export const ExamTrustAiServiceVisualizer: React.FC = () => {
 
       {/* Tab 2: LangGraph Multi-Agent Exam Audit */}
       {tab === 'langgraph' && (
-        <div className="fx-rise p-5 sm:p-6 space-y-4 bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-xs font-bold text-[#2d3748]">
-              {language === 'en'
-                ? 'Autonomous Exam Audit — 4-Node LangGraph Pipeline'
-                : 'Autonomous Exam Audit — Luồng đa tác nhân LangGraph (4 node)'}
+        <div className="fx-rise p-5 sm:p-6 space-y-5 bg-gradient-to-br from-[#f8fbff] via-white to-[#f6f3fb]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7c9eb2] to-[#9f8fb8] text-white flex items-center justify-center shadow-xs">
+                <GitBranch className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#2d3748]">
+                {language === 'en'
+                  ? 'Autonomous Exam Audit — 4-Node LangGraph Pipeline'
+                  : 'Autonomous Exam Audit — Luồng đa tác nhân LangGraph (4 node)'}
+              </span>
             </div>
-            <span className="text-[10.5px] font-mono text-slate-500">
+            <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[10.5px] font-mono font-semibold text-[#5b7f95] shadow-2xs">
               BE/src/ai/langgraph/exam-audit.graph.ts
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             {LANGGRAPH_NODES.map((n, idx) => (
-              <div
-                key={n.id}
-                className="fx-rise p-4 rounded-2xl border border-slate-200 bg-[#f7fafc] flex flex-col justify-between gap-2.5"
-                style={{ animationDelay: `${idx * 70}ms` }}
-              >
-                <div className="space-y-1.5">
-                  <span
-                    className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-white"
-                    style={{ backgroundColor: n.color }}
-                  >
-                    NODE {idx + 1}
-                  </span>
-                  <div className="text-xs sm:text-sm font-bold text-[#2d3748]">{n.label}</div>
-                  <p className="text-[11.5px] text-[#4a5568] leading-relaxed">
-                    {language === 'en' ? n.descEn : n.descVi}
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">
-                  {n.file}
+              <div key={n.id} className="relative flex items-stretch">
+                <div
+                  className="fx-rise fx-sheen flex-1 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 overflow-hidden"
+                  style={{ animationDelay: `${idx * 80}ms` }}
+                >
+                  <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: n.color }} />
+                  <div className="space-y-2 pt-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold text-white shadow-2xs"
+                        style={{ backgroundColor: n.color }}
+                      >
+                        NODE 0{idx + 1}
+                      </span>
+                      {idx < LANGGRAPH_NODES.length - 1 && (
+                        <ArrowRight className="w-4 h-4 text-slate-400 hidden lg:block" />
+                      )}
+                    </div>
+                    <div className="text-sm font-extrabold text-[#253540]">{n.label}</div>
+                    <p className="text-xs text-[#4a5568] leading-relaxed">
+                      {language === 'en' ? n.descEn : n.descVi}
+                    </p>
+                  </div>
+                  <div className="pt-2.5 border-t border-slate-100 text-[10px] font-mono font-semibold text-[#5b7f95] truncate">
+                    {n.file}
+                  </div>
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-[#c3d6e3]/80 text-xs text-[#364c5b] shadow-2xs">
+            <span className="inline-flex items-center gap-2 font-semibold">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              {language === 'en'
+                ? 'StateGraph checkpointed with Rubric Scoring → AI Diff Proposals → Lecturer Approval Gate'
+                : 'StateGraph có chấm điểm Rubric → Đề xuất chỉnh sửa AI Diff → Chờ Giảng viên phê duyệt'}
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10.5px] font-bold">
+              Human-in-the-Loop
+            </span>
           </div>
         </div>
       )}
 
       {/* Tab 3: 5 Providers & 9 Queue Task Types */}
       {tab === 'providers' && (
-        <div className="fx-rise p-5 sm:p-6 space-y-5 bg-white">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {PROVIDERS.map((p) => (
-              <div key={p.name} className="p-3.5 rounded-2xl border border-slate-200 bg-[#f7fafc] space-y-1.5">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs font-bold text-[#2d3748]">{p.name}</span>
-                  <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[#edf3f7] text-[#456072] border border-[#c3d6e3]">
+        <div className="fx-rise p-5 sm:p-6 space-y-5 bg-gradient-to-br from-[#f8fbff] via-white to-[#f6f9f7]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {PROVIDERS.map((p, idx) => (
+              <div
+                key={p.name}
+                className="fx-rise fx-sheen relative p-4 rounded-2xl border border-slate-200/90 bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-2 overflow-hidden"
+                style={{ animationDelay: `${idx * 60}ms` }}
+              >
+                <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: p.accent }} />
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <span
+                    className="w-8 h-8 rounded-xl text-white font-mono text-xs font-black flex items-center justify-center shadow-xs shrink-0"
+                    style={{ backgroundColor: p.accent }}
+                  >
+                    {p.abbr}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-[#edf3f7] text-[#364c5b] border border-[#c3d6e3]">
                     {p.badge}
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold text-[#5b7f95]">{p.role}</div>
-                <p className="text-[10.5px] text-slate-500 leading-snug">{p.note}</p>
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold text-[#253540]">{p.name}</div>
+                  <div className="text-[11px] font-bold text-[#5b7f95]">{p.role}</div>
+                </div>
+                <p className="text-[11px] text-slate-500 leading-relaxed">{p.note}</p>
               </div>
             ))}
           </div>
 
-          <div className="space-y-2">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#364c5b]">
+              <Zap className="w-3.5 h-3.5 text-[#7c9eb2]" />
               {language === 'en'
-                ? '9 Real Worker Task Types (AiTaskType in ai-generation.processor.ts)'
+                ? '9 Real Worker Task Types (AiTaskType · ai-generation.processor.ts)'
                 : '9 loại tác vụ AI thực tế trong Worker (AiTaskType · ai-generation.processor.ts)'}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {AI_TASKS.map((t) => (
-                <span
-                  key={t}
-                  className="px-2.5 py-1 rounded-lg bg-[#edf3f7] text-[#364c5b] border border-[#c3d6e3] text-[11px] font-mono font-semibold"
-                >
-                  {t}
-                </span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {AI_TASK_GROUPS.map((g) => (
+                <div key={g.group} className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold" style={{ color: g.color }}>
+                      {g.group}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-slate-400">
+                      {g.tasks.length} tasks
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {g.tasks.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-1 rounded-lg bg-[#f4f7fa] text-[#253540] border border-[#c3d6e3] text-[10.5px] font-mono font-semibold hover:border-[#7c9eb2] hover:bg-[#edf3f7] transition-colors"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>

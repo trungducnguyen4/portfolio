@@ -21,7 +21,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
   return (
     <section
       id="about"
-      className="relative min-h-[calc(100vh-4rem)] flex items-center py-14 lg:py-20 overflow-hidden bg-[#f0f4f8]"
+      className="relative min-h-[calc(100vh-4rem)] flex items-center py-14 lg:py-20 overflow-hidden bg-transparent"
     >
       {/* Subtle Pastel Ambient Circles + Soft Degree Backdrop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -161,29 +161,29 @@ export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = []
                   </p>
                 </div>
 
-                {/* 3 Enlarged Neumorphic Stat Tiles with Real-Time Experience Counter */}
+                {/* 3 Enlarged KPI Stat Tiles with Gradient Emphasis & Real-Time Counter */}
                 <div className="grid grid-cols-3 gap-3.5">
-                  <div className="neu-inset fx-sheen p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-bold text-[#5b7f95] font-mono tabular-nums">
+                  <div className="kpi-card fx-sheen p-4 text-center">
+                    <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                       <AnimatedCounter value={profile.stats.gpa} />
                     </div>
-                    <div className="text-xs font-semibold text-[#718096] mt-1">
+                    <div className="text-xs font-bold text-[#5b7f95] mt-1">
                       GPA
                     </div>
                   </div>
-                  <div className="neu-inset fx-sheen p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-bold text-[#2d3748] font-mono tabular-nums">
+                  <div className="kpi-card fx-sheen p-4 text-center">
+                    <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                       <AnimatedCounter value={expLabel} />
                     </div>
-                    <div className="text-xs font-semibold text-[#718096] mt-1">
+                    <div className="text-xs font-bold text-[#5b7f95] mt-1">
                       {language === 'en' ? 'Real-time Exp' : 'Thực chiến'}
                     </div>
                   </div>
-                  <div className="neu-inset fx-sheen p-4 text-center">
-                    <div className="text-2xl sm:text-3xl font-bold text-[#8b7ba8] font-mono tabular-nums">
+                  <div className="kpi-card fx-sheen p-4 text-center">
+                    <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                       <AnimatedCounter value={profile.stats.aiDeliveryRate} />
                     </div>
-                    <div className="text-xs font-semibold text-[#718096] mt-1">
+                    <div className="text-xs font-bold text-[#5b7f95] mt-1">
                       {language === 'en' ? 'AI Speed' : 'Tốc độ AI'}
                     </div>
                   </div>
