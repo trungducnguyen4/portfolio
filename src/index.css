@@ -355,16 +355,16 @@ h1, h2, h3, h4, h5 {
   animation: sparkle-twinkle 3.8s ease-in-out infinite;
 }
 
-/* Highlighted Performance / KPI Metric Styling */
+/* High-Contrast Performance / KPI Metric Styling (stands out sharply against light Serenity BG) */
 .kpi-card {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
-  background: linear-gradient(155deg, #ffffff 0%, #eef3f8 100%);
-  border: 1px solid rgba(195, 214, 227, 0.75);
+  background: linear-gradient(145deg, #1e293b 0%, #2d3f54 100%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
   box-shadow:
-    -5px -5px 12px rgba(255, 255, 255, 0.92),
-    6px 6px 16px rgba(148, 163, 184, 0.24);
+    0 10px 24px -6px rgba(15, 23, 42, 0.28),
+    0 4px 10px -2px rgba(15, 23, 42, 0.16);
   transition: transform 0.24s var(--ease-calm), box-shadow 0.24s var(--ease-calm), border-color 0.24s ease;
 }
 
@@ -374,26 +374,34 @@ h1, h2, h3, h4, h5 {
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #7c9eb2 0%, #9f8fb8 55%, #a8d5ba 100%);
-  opacity: 0.9;
+  height: 3.5px;
+  background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 50%, #34d399 100%);
+  opacity: 0.95;
 }
 
 .kpi-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(124, 158, 178, 0.65);
+  border-color: rgba(56, 189, 248, 0.55);
   box-shadow:
-    -6px -6px 14px rgba(255, 255, 255, 0.96),
-    8px 12px 22px rgba(124, 158, 178, 0.26);
+    0 16px 32px -8px rgba(15, 23, 42, 0.36),
+    0 0 0 1px rgba(56, 189, 248, 0.22);
 }
 
 .kpi-value {
-  background: linear-gradient(135deg, #253540 0%, #4a6b82 55%, #7c6d9c 100%);
+  background: linear-gradient(135deg, #7dd3fc 0%, #6ee7b7 55%, #fcd34d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.025em;
   line-height: 1.15;
+}
+
+.kpi-label {
+  color: #e2e8f0;
+}
+
+.kpi-desc {
+  color: #94a3b8;
 }
 
 .fx-sheen {

@@ -678,7 +678,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                           <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
                             <AnimatedCounter value={m.value} />
                           </div>
-                          <div className="text-xs font-bold text-[#5b7f95] mt-1">
+                          <div className="kpi-label text-xs font-bold mt-1">
                             {language === 'en' ? m.labelEn : m.labelVi}
                           </div>
                         </div>
