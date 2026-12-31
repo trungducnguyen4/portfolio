@@ -5,8 +5,8 @@ import type { PortfolioData } from './types/portfolio';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { AgenticWorkflowSection } from './components/AgenticWorkflowSection';
-import { AchievementsSection } from './components/AchievementsSection';
+import type { StoryChapterKey } from './components/Hero';
+import { ChapterClosingSection } from './components/ChapterClosingSection';
 import { Footer } from './components/Footer';
 import { MediaModal } from './components/MediaModal';
 import { CustomizerModal } from './components/CustomizerModal';
@@ -135,9 +135,10 @@ const AppContent: React.FC = () => {
   // Customizer Modal state
   const [isCustomizerOpen, setIsCustomizerOpen] = useState<boolean>(false);
 
-  // Interactive Screen-in-Screen Showcase state
+  // Interactive Screen-in-Screen Showcase & Storytelling Chapter state
   const [activeDemoProject, setActiveDemoProject] = useState<ActiveDemoProject>('examtrust');
   const [examTrustSubScreen, setExamTrustSubScreen] = useState<ExamTrustSubScreen>('analytics');
+  const [activeStoryChapter, setActiveStoryChapter] = useState<StoryChapterKey>('netviet');
 
   const handleSelectDemoProject = (
     project: ActiveDemoProject,
@@ -189,8 +190,8 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#f0f4f8] text-slate-900 transition-colors duration-300">
-      {/* Left Sidebar Navigation (Desktop) & Mobile Drawer */}
+    <div className="relative min-h-screen story-canvas text-slate-900 transition-colors duration-300">
+      {/* Top Story Chapter Navigation */}
       <Navbar
         onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
@@ -198,7 +199,7 @@ const AppContent: React.FC = () => {
       {/* Vibrant Floating AI Logos strictly BEHIND text & cards */}
       <FloatingAiLogos />
 
-      {/* Main Content + Footer offset for Fixed Top Landing Navbar */}
+      {/* Main Content + Footer offset for Fixed Top Story Bar */}
       <div className="relative z-10 pt-16">
         <main>
           <Hero
@@ -207,6 +208,7 @@ const AppContent: React.FC = () => {
             experiences={data.experiences}
             onOpenCustomizer={() => setIsCustomizerOpen(true)}
             onOpenMediaModal={handleOpenMedia}
+            onJumpToChapter={setActiveStoryChapter}
           />
 
           <ScrollReveal>
@@ -216,18 +218,14 @@ const AppContent: React.FC = () => {
               onSelectProject={handleSelectDemoProject}
               onOpenMediaModal={handleOpenMedia}
               experiences={data.experiences}
+              activeChapter={activeStoryChapter}
+              onChapterChange={setActiveStoryChapter}
             />
           </ScrollReveal>
 
           <ScrollReveal>
-            <AgenticWorkflowSection
-              data={data.agenticWorkflow || defaultData.agenticWorkflow}
-              onOpenMediaModal={handleOpenMedia}
-            />
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <AchievementsSection
+            <ChapterClosingSection
+              profile={data.profile}
               certifications={data.certifications || defaultData.certifications}
               activities={data.activities || defaultData.activities}
               highSchoolAchievement={data.highSchoolAchievement || defaultData.highSchoolAchievement}
@@ -236,12 +234,10 @@ const AppContent: React.FC = () => {
           </ScrollReveal>
         </main>
 
-        {/* Footer */}
-        <ScrollReveal>
-          <Footer
-            profile={data.profile}
-          />
-        </ScrollReveal>
+        {/* Compact Storytelling Footer */}
+        <Footer
+          profile={data.profile}
+        />
       </div>
 
       {/* Video / Image Lightbox Modal */}
