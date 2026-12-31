@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ScrollProgressBar } from './ui/MotionPrimitives';
 
@@ -10,15 +10,14 @@ interface NavbarProps {
 const SECTION_IDS = [
   'about',
   'live-demo',
-  'agentic-workflow',
-  'achievements',
+  'chapter-closing',
   'contact',
 ] as const;
 
 type SectionId = (typeof SECTION_IDS)[number];
 
 export const Navbar: React.FC<NavbarProps> = () => {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const [activeSection, setActiveSection] = useState<SectionId>('about');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -33,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
         return;
       }
 
-      const offsetThreshold = 160;
+      const offsetThreshold = 180;
       let current: SectionId = 'about';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
@@ -64,11 +63,39 @@ export const Navbar: React.FC<NavbarProps> = () => {
     };
   }, []);
 
-  const navLinks: Array<{ id: SectionId; label: string }> = [
-    { id: 'about', label: language === 'en' ? 'About' : 'Giới thiệu' },
-    { id: 'live-demo', label: language === 'en' ? 'Projects & Exp' : 'Dự án & Kinh nghiệm' },
-    { id: 'agentic-workflow', label: language === 'en' ? 'Workflow' : 'Quy trình' },
-    { id: 'achievements', label: language === 'en' ? 'Achievements' : 'Thành tích' },
+  const chapters: Array<{ id: SectionId; num: string; label: string; dotColor: string; activeText: string; barColor: string }> = [
+    {
+      id: 'about',
+      num: '01',
+      label: language === 'en' ? 'Origin' : 'Khởi nguồn',
+      dotColor: 'bg-[#ff5e3a]',
+      activeText: 'text-[#e11d48]',
+      barColor: 'bg-[#ff5e3a]',
+    },
+    {
+      id: 'live-demo',
+      num: '02',
+      label: language === 'en' ? 'Real Projects' : 'Dự án thực chiến',
+      dotColor: 'bg-[#5b4bff]',
+      activeText: 'text-[#4f46e5]',
+      barColor: 'bg-[#5b4bff]',
+    },
+    {
+      id: 'chapter-closing',
+      num: '03',
+      label: language === 'en' ? 'AI Craft & Honors' : 'Quy trình & Thành tựu',
+      dotColor: 'bg-[#10b981]',
+      activeText: 'text-[#059669]',
+      barColor: 'bg-[#10b981]',
+    },
+    {
+      id: 'contact',
+      num: '04',
+      label: language === 'en' ? 'Next Chapter' : 'Chương tiếp theo',
+      dotColor: 'bg-[#f59e0b]',
+      activeText: 'text-[#d97706]',
+      barColor: 'bg-[#f59e0b]',
+    },
   ];
 
   const handleNavClick = (id: SectionId) => {
@@ -77,136 +104,116 @@ export const Navbar: React.FC<NavbarProps> = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-16 z-40 bg-[#f0f4f8]/95 backdrop-blur-md shadow-[0_2px_16px_rgba(163,177,198,0.22)]">
+    <header className="fixed top-0 left-0 right-0 h-16 z-40 bg-[#fffdf8]/92 backdrop-blur-md border-b border-slate-900/10 shadow-[0_4px_24px_rgba(15,23,42,0.05)]">
       <ScrollProgressBar />
-      <div className="w-[92%] max-w-[1600px] mx-auto h-full flex items-center justify-between gap-4">
-        {/* Left: Minimal Brand */}
+      <div className="w-[92%] max-w-[1440px] mx-auto h-full flex items-center justify-between gap-4">
+        {/* Left: Story Brand Mark */}
         <a
           href="#about"
           onClick={() => handleNavClick('about')}
           className="flex items-center gap-2.5 group shrink-0"
         >
-          <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#7c9eb2] to-[#b8a9c9] flex items-center justify-center text-white font-bold text-sm shadow-[-2px_-2px_6px_rgba(255,255,255,0.85),2px_2px_6px_rgba(163,177,198,0.45)]">
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5e3a] to-[#ff8552] border-[1.5px] border-slate-900 flex items-center justify-center text-white font-black text-xs shadow-[0_3px_0_#0f172a] group-hover:-translate-y-0.5 transition-transform">
             TĐ
           </span>
-          <span className="font-bold text-base text-[#2d3748] group-hover:text-[#5b7f95] transition-colors">
-            Trung Đức
+          <span className="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">
+            {language === 'en' ? "Trung Duc's Story" : 'TĐ · Câu chuyện Trung Đức'}
           </span>
         </a>
 
-        {/* Center: Clean Icon-Free Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
-          {navLinks.map((item) => {
-            const isActive = activeSection === item.id;
+        {/* Center: Visual 4-Chapter Story Stepper */}
+        <nav className="hidden lg:flex items-center gap-2" aria-label="Story Chapters">
+          {chapters.map((ch, idx) => {
+            const isActive = activeSection === ch.id;
             return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => handleNavClick(item.id)}
-                aria-current={isActive ? 'location' : undefined}
-                className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ease-out ${
-                  isActive
-                    ? 'neu-inset text-[#4a6b82] font-bold fx-pop'
-                    : 'text-[#718096] hover:text-[#2d3748] hover:bg-white/40'
-                }`}
-              >
-                {item.label}
-              </a>
+              <React.Fragment key={ch.id}>
+                <a
+                  href={`#${ch.id}`}
+                  onClick={() => handleNavClick(ch.id)}
+                  className={`relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                    isActive
+                      ? `bg-white border border-slate-900/15 shadow-xs ${ch.activeText}`
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.04]'
+                  }`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full ${ch.dotColor} ${
+                      isActive ? 'scale-125 ring-4 ring-current/15' : 'opacity-65'
+                    } transition-all`}
+                  />
+                  <span className="font-mono text-[11px] opacity-70">{ch.num}.</span>
+                  <span>{ch.label}</span>
+                  {isActive && (
+                    <span className={`absolute -bottom-[11px] left-3 right-3 h-[2.5px] rounded-full ${ch.barColor}`} />
+                  )}
+                </a>
+                {idx < chapters.length - 1 && (
+                  <span className="w-5 h-[1.5px] bg-slate-300/80 rounded-full" aria-hidden="true" />
+                )}
+              </React.Fragment>
             );
           })}
         </nav>
 
-        {/* Right: Language Switch + Primary CTA */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
-          <div className="neu-inset flex items-center p-1 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => setLanguage('vi')}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                language === 'vi'
-                  ? 'bg-[#7c9eb2] text-white'
-                  : 'text-[#718096] hover:text-[#2d3748]'
-              }`}
-            >
-              VI
-            </button>
-            <button
-              type="button"
-              onClick={() => setLanguage('en')}
-              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                language === 'en'
-                  ? 'bg-[#7c9eb2] text-white'
-                  : 'text-[#718096] hover:text-[#2d3748]'
-              }`}
-            >
-              EN
-            </button>
-          </div>
+        {/* Right: Language Toggle + Vibrant Story CTA */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'vi' ? 'en' : 'vi')}
+            className="px-3 py-1.5 rounded-full border border-slate-900/15 bg-white text-xs font-extrabold text-slate-700 hover:border-slate-900/35 hover:text-slate-900 transition-colors cursor-pointer"
+            title={language === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+          >
+            {language === 'vi' ? 'VI / EN' : 'EN / VI'}
+          </button>
 
           <a
             href="#contact"
             onClick={() => handleNavClick('contact')}
-            className="neu-btn-primary px-5 py-2 text-sm font-bold"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold story-cta-btn"
           >
-            {t('navContact')}
+            <span>{language === 'en' ? 'Invite to Interview' : 'Mời phỏng vấn'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </a>
-        </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((v) => !v)}
-          className="md:hidden neu-btn-secondary p-2 text-[#2d3748]"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="lg:hidden p-2 rounded-xl border border-slate-900/15 bg-white text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#f0f4f8] px-4 pb-5 pt-2 shadow-lg space-y-2">
-          {navLinks.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={() => handleNavClick(item.id)}
-              className={`block px-4 py-2.5 rounded-xl text-sm font-bold ${
-                activeSection === item.id ? 'neu-inset text-[#4a6b82]' : 'text-[#4a5568]'
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
-          <div className="pt-2 flex items-center justify-between gap-3">
-            <div className="neu-inset flex items-center p-1 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setLanguage('vi')}
-                className={`px-3 py-1 rounded-lg ${
-                  language === 'vi' ? 'bg-[#7c9eb2] text-white' : 'text-[#718096]'
+        <div className="lg:hidden absolute top-16 left-0 right-0 bg-[#fffdf8] border-b-2 border-slate-900 shadow-xl px-5 py-4 space-y-2">
+          {chapters.map((ch) => {
+            const isActive = activeSection === ch.id;
+            return (
+              <a
+                key={ch.id}
+                href={`#${ch.id}`}
+                onClick={() => handleNavClick(ch.id)}
+                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                  isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                VI
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-3 py-1 rounded-lg ${
-                  language === 'en' ? 'bg-[#7c9eb2] text-white' : 'text-[#718096]'
-                }`}
-              >
-                EN
-              </button>
-            </div>
-            <a
-              href="#contact"
-              onClick={() => handleNavClick('contact')}
-              className="neu-btn-primary flex-1 text-center py-2.5 text-sm font-bold"
-            >
-              {t('navContact')}
-            </a>
-          </div>
+                <span className={`w-2.5 h-2.5 rounded-full ${ch.dotColor}`} />
+                <span className="font-mono text-xs opacity-75">{ch.num}.</span>
+                <span>{ch.label}</span>
+              </a>
+            );
+          })}
+          <a
+            href="#contact"
+            onClick={() => handleNavClick('contact')}
+            className="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold story-cta-btn"
+          >
+            <span>{language === 'en' ? 'Invite to Interview' : 'Mời phỏng vấn'}</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       )}
     </header>

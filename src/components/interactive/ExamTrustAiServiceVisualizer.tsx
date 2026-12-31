@@ -14,10 +14,15 @@ import {
   Wrench,
   ArrowRight,
   Zap,
+  Clock,
+  BookOpen,
+  FileWarning,
+  CopyCheck,
+  Keyboard,
 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-type VisualizerTab = 'pipeline' | 'langgraph' | 'providers';
+type VisualizerTab = 'compare' | 'pipeline' | 'langgraph' | 'providers';
 
 interface PipelineNode {
   id: string;
@@ -218,11 +223,107 @@ const AI_TASK_GROUPS = [
   },
 ];
 
+const TRADITIONAL_STEPS = [
+  {
+    step: '01',
+    icon: BookOpen,
+    titleVi: 'Rà ngân hàng cũ / đọc lại giáo án',
+    titleEn: 'Reuse past bank / re-read syllabus',
+    descVi: 'Môn cũ thì gom từ Word/Excel tích lũy qua nhiều kỳ; môn mới phải lật PDF/slide từ đầu.',
+    descEn: 'Reuse accumulated Word/Excel banks for old courses, or read PDFs from scratch for new ones.',
+    time: '~45p',
+  },
+  {
+    step: '02',
+    icon: Layers,
+    titleVi: 'Cân đối ma trận & độ khó Bloom',
+    titleEn: 'Balance matrix & Bloom level',
+    descVi: 'Tự chọn câu giữa các mức Nhớ / Hiểu / Vận dụng — khó biết câu cũ còn chuẩn hay quá dễ.',
+    descEn: 'Manually balance Recall/Understand/Apply without data on whether past items stay effective.',
+    time: '~20p',
+  },
+  {
+    step: '03',
+    icon: FileWarning,
+    titleVi: 'Sửa tay / viết biến thể chống lộ đề',
+    titleEn: 'Manually rewrite variants',
+    descVi: 'Ngân hàng dùng lặp dễ bị sinh viên truyền tay; phải tự nghĩ ngữ cảnh và đáp án nhiễu mới.',
+    descEn: 'Reused questions leak across cohorts; writing fresh distractors by hand takes time.',
+    time: '~65p',
+  },
+  {
+    step: '04',
+    icon: CopyCheck,
+    titleVi: 'So sánh trùng lặp bằng mắt',
+    titleEn: 'Check duplicates by eye',
+    descVi: 'Kho đề tích lũy nhiều năm rời rạc, khó phát hiện hết câu hỏi gần giống về ngữ nghĩa.',
+    descEn: 'Scattered multi-year banks hide semantically duplicated questions.',
+    time: '~25p',
+  },
+  {
+    step: '05',
+    icon: Keyboard,
+    titleVi: 'Nhập liệu & chỉnh format lặp lại',
+    titleEn: 'Manual formatting & entry',
+    descVi: 'Copy-paste lên Word / LMS, thiếu lịch sử phiên bản và dữ liệu đo chất lượng sau thi.',
+    descEn: 'Copy-paste into Word/LMS without version history or post-exam item analytics.',
+    time: '~25p',
+  },
+];
+
+const AI_AUTHORING_STEPS = [
+  {
+    step: '01',
+    icon: BookOpen,
+    titleVi: 'Import kho đề cũ hoặc giáo trình mới',
+    titleEn: 'Import existing bank or new PDF',
+    descVi: 'Giữ nguyên tài sản câu hỏi giảng viên đã tích lũy, hoặc tự chunk tài liệu cho chương mới.',
+    descEn: 'Keep lecturers’ existing banks intact, or auto-chunk new syllabus documents.',
+    time: '~1p',
+  },
+  {
+    step: '02',
+    icon: Cpu,
+    titleVi: 'Sinh biến thể & nháp đề chuẩn Bloom',
+    titleEn: 'Generate variants & Bloom drafts',
+    descVi: 'AI Worker (BullMQ + Redis) tạo câu mới cho môn mới hoặc viết lại biến thể chống lộ đề.',
+    descEn: 'BullMQ + Redis worker drafts new items or creates anti-leakage variants.',
+    time: '~12p',
+  },
+  {
+    step: '03',
+    icon: Wrench,
+    titleVi: 'Tự sửa lỗi & kiểm định bằng dữ liệu',
+    titleEn: 'jsonrepair & analytics refinement',
+    descVi: 'Chặn lệch chủ đề và dùng dữ liệu sau thi (độ phân biệt, tỉ lệ sai) để gợi ý sửa câu yếu.',
+    descEn: 'Blocks off-topic output and flags weak items using post-exam discrimination metrics.',
+    time: '< 1p',
+  },
+  {
+    step: '04',
+    icon: Database,
+    titleVi: 'Vector Dedup toàn kho (< 50ms)',
+    titleEn: 'Vector Cosine Dedup (< 50ms)',
+    descVi: 'EmbeddingService quét trùng nghĩa xuyên suốt cả câu hỏi cũ nhiều năm lẫn câu AI mới tạo.',
+    descEn: 'EmbeddingService catches near-duplicates across both legacy and newly drafted items.',
+    time: '< 1p',
+  },
+  {
+    step: '05',
+    icon: ShieldCheck,
+    titleVi: 'Giảng viên duyệt AI Diff & versioning',
+    titleEn: 'Lecturer approves AI Diff & versions',
+    descVi: 'Giảng viên giữ 100% quyền chọn/sửa/duyệt trước khi lưu thành ngân hàng đề sống có version.',
+    descEn: 'Lecturers retain 100% approval control before saving to a versioned living bank.',
+    time: '~30p',
+  },
+];
+
 const NODE_SIZE = 58;
 
 export const ExamTrustAiServiceVisualizer: React.FC = () => {
   const { language } = useLanguage();
-  const [tab, setTab] = useState<VisualizerTab>('pipeline');
+  const [tab, setTab] = useState<VisualizerTab>('compare');
   const [selectedId, setSelectedId] = useState<string>('router');
   const [runIdx, setRunIdx] = useState<number>(PIPELINE_NODES.length);
   const [isRunning, setIsRunning] = useState<boolean>(false);
@@ -283,9 +384,10 @@ export const ExamTrustAiServiceVisualizer: React.FC = () => {
       {/* Mode Switcher Tabs */}
       <div className="px-4 py-2 bg-[#f7fafc] border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
         {[
-          { id: 'pipeline', icon: Layers, labelVi: '1. Async AI Pipeline', labelEn: '1. Async AI Pipeline' },
-          { id: 'langgraph', icon: GitBranch, labelVi: '2. LangGraph Exam Audit', labelEn: '2. LangGraph Exam Audit' },
-          { id: 'providers', icon: Sparkles, labelVi: '3. 5 Providers & 9 Tasks', labelEn: '3. 5 Providers & 9 Tasks' },
+          { id: 'compare', icon: Clock, labelVi: '1. Truyền thống vs AI', labelEn: '1. Traditional vs AI' },
+          { id: 'pipeline', icon: Layers, labelVi: '2. Async AI Pipeline', labelEn: '2. Async AI Pipeline' },
+          { id: 'langgraph', icon: GitBranch, labelVi: '3. LangGraph Exam Audit', labelEn: '3. LangGraph Exam Audit' },
+          { id: 'providers', icon: Sparkles, labelVi: '4. 5 Providers & 9 Tasks', labelEn: '4. 5 Providers & 9 Tasks' },
         ].map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -307,7 +409,118 @@ export const ExamTrustAiServiceVisualizer: React.FC = () => {
         })}
       </div>
 
-      {/* Tab 1: Interactive Pure-White Pipeline Canvas */}
+      {/* Tab 1: Traditional vs AI Question Authoring Flow */}
+      {tab === 'compare' && (
+        <div className="fx-rise p-5 sm:p-6 bg-gradient-to-br from-[#f8fbff] via-white to-[#f6f9f7]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+            {/* LEFT: Traditional Manual Flow */}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+                  <div>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 uppercase tracking-wider">
+                      {language === 'en' ? 'Traditional Flow' : 'Quy trình truyền thống'}
+                    </span>
+                    <h4 className="text-sm sm:text-base font-extrabold text-slate-800 mt-1">
+                      {language === 'en' ? 'Manual Question Authoring' : 'Soạn câu hỏi thủ công'}
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-mono font-bold shrink-0">
+                    ~180p / 60 câu
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {TRADITIONAL_STEPS.map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <div key={s.step} className="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200/80">
+                        <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-slate-800">
+                              {s.step}. {language === 'en' ? s.titleEn : s.titleVi}
+                            </span>
+                            <span className="text-[10px] font-mono font-bold text-slate-500 shrink-0">{s.time}</span>
+                          </div>
+                          <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                            {language === 'en' ? s.descEn : s.descVi}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="px-3.5 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] font-semibold text-amber-900">
+                {language === 'en'
+                  ? 'Pain points: Reused banks leak across cohorts, scattered files hide duplicates, and weak items go unnoticed.'
+                  : 'Hạn chế: Đề cũ dùng lặp dễ lộ đề, khó lọc trùng nghĩa trong kho nhiều năm, và thiếu dữ liệu sửa câu hỏi yếu.'}
+              </div>
+            </div>
+
+            {/* RIGHT: AI-Assisted Flow (ExamTrust) */}
+            <div className="rounded-2xl border border-[#7c9eb2]/60 bg-gradient-to-br from-[#edf3f7]/80 via-white to-[#f0fdf4]/70 p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-sm">
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#c3d6e3]/70">
+                  <div>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#7c9eb2] text-white uppercase tracking-wider">
+                      <Sparkles className="w-3 h-3" />
+                      {language === 'en' ? 'ExamTrust AI Flow' : 'Quy trình AI · ExamTrust'}
+                    </span>
+                    <h4 className="text-sm sm:text-base font-extrabold text-[#253540] mt-1">
+                      {language === 'en' ? 'AI-Assisted Authoring & Review' : 'Soạn câu hỏi bằng AI có kiểm duyệt'}
+                    </h4>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold shrink-0">
+                    ~45p (-75%)
+                  </span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {AI_AUTHORING_STEPS.map((s) => {
+                    const Icon = s.icon;
+                    return (
+                      <div key={s.step} className="fx-sheen flex items-start gap-3 p-3 rounded-xl bg-white border border-[#c3d6e3]/80 shadow-2xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#edf3f7] text-[#4a6b82] flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-[#253540]">
+                              {s.step}. {language === 'en' ? s.titleEn : s.titleVi}
+                            </span>
+                            <span className="text-[10px] font-mono font-bold text-emerald-700 shrink-0">{s.time}</span>
+                          </div>
+                          <p className="text-[11px] text-[#4a5568] leading-relaxed mt-0.5">
+                            {language === 'en' ? s.descEn : s.descVi}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-[11px] font-semibold text-emerald-900 flex items-center justify-between gap-2">
+                <span>
+                  {language === 'en'
+                    ? 'Turns static question banks into living, versioned banks — lecturers keep 100% final approval.'
+                    : 'Biến kho đề tĩnh thành kho đề sống có kiểm định — giảng viên vẫn giữ 100% quyền duyệt cuối.'}
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white border border-emerald-200 font-mono text-[10px] font-bold text-emerald-700 shrink-0">
+                  -75%
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Interactive Pure-White Pipeline Canvas */}
       {tab === 'pipeline' && (
         <>
           <div className="w-full overflow-x-auto p-5 bg-white">

@@ -81,16 +81,18 @@ export const AgenticWorkflowSection: React.FC<AgenticWorkflowSectionProps> = ({
               {data.stats && data.stats.length > 0 && (
                 <>
                   <Separator className="my-6 bg-zinc-100" />
-                  <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    {data.stats.map((stat, sIdx) => (
-                      <div key={sIdx} className="kpi-card fx-sheen p-4">
-                        <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
-                          <AnimatedCounter value={stat.val} />
+                  <div className="relative z-10 neu-inset p-3.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {data.stats.map((stat, sIdx) => (
+                        <div key={sIdx} className="kpi-card fx-sheen px-3 py-2.5">
+                          <div className="kpi-value text-lg sm:text-xl xl:text-2xl font-extrabold font-mono tabular-nums">
+                            <AnimatedCounter value={stat.val} />
+                          </div>
+                          <div className="kpi-label text-[11px] font-bold mt-0.5 truncate">{stat.label}</div>
+                          <div className="kpi-desc text-[10.5px] mt-0.5 line-clamp-1">{stat.desc}</div>
                         </div>
-                        <div className="kpi-label text-xs font-bold mt-1">{stat.label}</div>
-                        <div className="kpi-desc text-[11px] mt-1 line-clamp-1">{stat.desc}</div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </>
               )}

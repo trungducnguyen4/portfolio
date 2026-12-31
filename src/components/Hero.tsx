@@ -1,9 +1,20 @@
 import React from 'react';
+import {
+  BookOpen,
+  Zap,
+  CheckCircle2,
+  Cloud,
+  Trophy,
+  ArrowRight,
+  MapPin,
+  Sparkles,
+} from 'lucide-react';
 import type { ProfileInfo, EducationItem, TimelineItem } from '../types/portfolio';
 import { useLanguage } from '../contexts/LanguageContext';
-import { RichText } from './RichText';
-import { AnimatedCounter, SpotlightCard } from './ui/MotionPrimitives';
+import { AnimatedCounter } from './ui/MotionPrimitives';
 import { computeTotalExperienceMonths } from '../utils/experienceDuration';
+
+export type StoryChapterKey = 'lean-solutions' | 'examtrust' | 'netviet' | 'rikkeisoft';
 
 interface HeroProps {
   profile: ProfileInfo;
@@ -11,185 +22,331 @@ interface HeroProps {
   experiences?: TimelineItem[];
   onOpenCustomizer?: () => void;
   onOpenMediaModal?: (media: { type: 'video' | 'image'; url: string; title: string }) => void;
+  onJumpToChapter?: (chapter: StoryChapterKey) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ profile, education, experiences = [] }) => {
-  const { language, t } = useLanguage();
+const HOOK_TICKER_ITEMS = [
+  { labelVi: 'Lighthouse 99/100', labelEn: 'Lighthouse 99/100', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+  { labelVi: '40+ Users thực tế', labelEn: '40+ Active Users', color: 'bg-indigo-100 text-indigo-800 border-indigo-300' },
+  { labelVi: '$0/tháng Serverless', labelEn: '$0/mo Serverless', color: 'bg-violet-100 text-violet-800 border-violet-300' },
+  { labelVi: '24 AI Tools + Hybrid RAG', labelEn: '24 AI Tools + Hybrid RAG', color: 'bg-orange-100 text-orange-800 border-orange-300' },
+  { labelVi: '-75% thời gian soạn đề', labelEn: '-75% Exam Authoring', color: 'bg-teal-100 text-teal-800 border-teal-300' },
+  { labelVi: '-80% thời gian lọc CV', labelEn: '-80% CV Screening', color: 'bg-rose-100 text-rose-800 border-rose-300' },
+  { labelVi: '95%+ LLM-as-a-Judge', labelEn: '95%+ LLM-as-a-Judge', color: 'bg-sky-100 text-sky-800 border-sky-300' },
+  { labelVi: 'AISC 2024 Favorite Project', labelEn: 'AISC 2024 Favorite Project', color: 'bg-amber-100 text-amber-900 border-amber-300' },
+];
+
+export const Hero: React.FC<HeroProps> = ({
+  profile,
+  education,
+  experiences = [],
+  onJumpToChapter,
+}) => {
+  const { language } = useLanguage();
   const totalExpMonths = computeTotalExperienceMonths(experiences);
-  const expLabel = language === 'en' ? `${totalExpMonths}+ mos` : `${totalExpMonths} Th.`;
+  const expLabel = language === 'en' ? `${totalExpMonths}+ mos` : `${totalExpMonths}+ Th.`;
+
+  const jumpAndScroll = (chapter?: StoryChapterKey, anchor = 'live-demo') => {
+    if (chapter && onJumpToChapter) {
+      onJumpToChapter(chapter);
+    }
+    const el = document.getElementById(anchor);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const milestones: Array<{
+    num: string;
+    title: string;
+    sub: string;
+    color: string;
+    active?: boolean;
+    onClick: () => void;
+  }> = [
+    {
+      num: '1',
+      title: 'TDTU 8.34',
+      sub: language === 'en' ? 'Honors SE' : 'KTPM Giỏi',
+      color: 'bg-[#5b4bff] text-white',
+      onClick: () => jumpAndScroll(undefined, 'chapter-closing'),
+    },
+    {
+      num: '2',
+      title: 'AISC 2024',
+      sub: 'UIT · Lead Dev',
+      color: 'bg-[#ff5e3a] text-white',
+      onClick: () => jumpAndScroll(undefined, 'chapter-closing'),
+    },
+    {
+      num: '3',
+      title: 'Rikkeisoft',
+      sub: 'Java Intern',
+      color: 'bg-[#0ea5e9] text-white',
+      onClick: () => jumpAndScroll('rikkeisoft', 'live-demo'),
+    },
+    {
+      num: '4',
+      title: 'NetVietTV',
+      sub: 'HR AI & n8n',
+      color: 'bg-[#f97316] text-white',
+      onClick: () => jumpAndScroll('netviet', 'live-demo'),
+    },
+    {
+      num: '5',
+      title: 'Lean Solutions',
+      sub: language === 'en' ? 'Current' : 'Hiện tại',
+      color: 'bg-[#10b981] text-white',
+      active: true,
+      onClick: () => jumpAndScroll('lean-solutions', 'live-demo'),
+    },
+  ];
 
   return (
-    <section
-      id="about"
-      className="relative min-h-[calc(100vh-4rem)] flex items-center py-14 lg:py-20 overflow-hidden bg-transparent"
-    >
-      {/* Subtle Pastel Ambient Circles + Soft Degree Backdrop */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="animate-blob-drift absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#a8d5ba]/25 blur-3xl" />
-        <div className="animate-blob-drift absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#ffdab9]/25 blur-3xl" style={{ animationDelay: '-4s' }} />
-        <div className="animate-blob-drift absolute -bottom-20 right-10 w-96 h-96 rounded-full bg-[#b8a9c9]/25 blur-3xl" style={{ animationDelay: '-8s' }} />
-        <img
-          src="/images/tdtu-bachelor-degree.jpg"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover object-center scale-105 blur-[3px] opacity-[0.09] mix-blend-multiply"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f0f4f8]/92 via-[#f0f4f8]/80 to-[#f0f4f8]/65" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#f0f4f8]/40 via-transparent to-[#f0f4f8]" />
-      </div>
-
-      <div className="relative z-10 w-[92%] max-w-[1600px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Clean Landing Page Hero Copy & CTAs */}
-          <div className="lg:col-span-7 text-center lg:text-left">
-            {/* Soft Status Pill with affectUI twinkle dot */}
-            <div className="animate-fade-up animate-delay-1 mb-6 flex justify-center lg:justify-start">
-              <span className="neu-badge inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold text-[#5b7f95]">
-                <span className="w-2 h-2 rounded-full bg-[#7c9eb2] fx-twinkle shrink-0" />
+    <section id="about" className="relative pt-8 pb-6 lg:pt-10 lg:pb-8 overflow-hidden">
+      <div className="w-[92%] max-w-[1440px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT COLUMN (7 cols): Editorial Storytelling Opening */}
+          <div className="lg:col-span-7 space-y-5 text-left">
+            {/* Chapter Pill + Live Status */}
+            <div className="animate-fade-up flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-black uppercase tracking-wider text-indigo-700">
+                <BookOpen className="w-3.5 h-3.5" />
+                {language === 'en' ? 'CHAPTER 01 · PROLOGUE' : 'CHƯƠNG 01 · MỞ ĐẦU'}
+              </span>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 {profile.status}
               </span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="animate-fade-up animate-delay-2 text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-[#2d3748] leading-[1.14]">
-              {t('heroGreeting')}{' '}
-              <span className="neu-gradient-text block mt-1">{profile.name}</span>
+            {/* Expressive Storytelling Headline */}
+            <h1 className="animate-fade-up animate-delay-1 text-3xl sm:text-5xl xl:text-[52px] font-black tracking-tight text-slate-900 leading-[1.12]">
+              {language === 'en' ? (
+                <>
+                  I turn messy operational bottlenecks into{' '}
+                  <span className="story-highlight text-slate-950">production AI systems</span>
+                </>
+              ) : (
+                <>
+                  Tôi biến những bài toán vận hành rối rắm thành{' '}
+                  <span className="story-highlight text-slate-950">hệ thống AI chạy thật</span>
+                </>
+              )}
             </h1>
 
-            {/* Role Line */}
-            <p className="animate-fade-up animate-delay-2 mt-4 text-lg sm:text-xl font-bold text-[#4a5568]">
-              {profile.title}
+            {/* Crisp Identity Subline */}
+            <p className="animate-fade-up animate-delay-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-medium">
+              <strong className="font-extrabold text-slate-900">{profile.name}</strong> ·{' '}
+              {language === 'en'
+                ? 'B.S. Software Engineering (Honors, GPA 8.34 — Ton Duc Thang University) · AI-Augmented Software Engineer building Multi-LLM Gateways, Hybrid RAG & n8n automation at 3x delivery speed.'
+                : 'Cử nhân Kỹ thuật Phần mềm loại Giỏi ĐH Tôn Đức Thắng (GPA 8.34) · AI-Augmented Software Engineer chuyên kiến trúc Multi-LLM, Hybrid RAG & tự động hóa n8n với tốc độ bàn giao 3x.'}
             </p>
 
-            {/* Bio Paragraph */}
-            <p className="animate-fade-up animate-delay-3 mt-4 text-sm sm:text-base text-[#718096] max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-              <RichText text={profile.bio} strongClassName="font-bold text-[#2d3748]" />
-            </p>
+            {/* VISUAL JOURNEY MAP (5 Clickable Story Milestones) */}
+            <div className="animate-fade-up animate-delay-2 story-card p-4 sm:p-5 bg-white/95">
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-500">
+                  <Sparkles className="w-3.5 h-3.5 text-[#ff5e3a]" />
+                  <span>
+                    {language === 'en'
+                      ? '5-MILESTONE JOURNEY MAP (CLICK TO JUMP)'
+                      : 'BẢN ĐỒ HÀNH TRÌNH 5 CỘT MỐC (BẤM ĐỂ XEM)'}
+                  </span>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10.5px] font-extrabold">
+                  {language === 'en' ? 'Now: Lean Solutions' : 'Hiện tại: Lean Solutions'}
+                </span>
+              </div>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="animate-fade-up animate-delay-4 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              <a
-                href="#live-demo"
-                className="neu-btn-primary inline-flex items-center justify-center px-7 py-3.5 font-bold text-sm"
-              >
-                {t('heroBtnLiveDemo')}
-              </a>
+              <div className="relative">
+                {/* Curving Dotted Journey Line (Desktop) */}
+                <svg
+                  className="hidden sm:block absolute top-4 left-6 right-6 w-[calc(100%-3rem)] h-8 pointer-events-none"
+                  viewBox="0 0 600 40"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 10 22 Q 110 4, 210 22 T 410 18 T 590 20"
+                    stroke="#6366f1"
+                    strokeWidth="2.5"
+                    strokeDasharray="6 6"
+                    strokeLinecap="round"
+                    opacity="0.55"
+                  />
+                </svg>
 
-              <a
-                href="#exp-lean-solutions"
-                className="neu-btn-secondary inline-flex items-center justify-center px-7 py-3.5 font-bold text-sm"
-              >
-                {t('heroBtnExperience')}
-              </a>
+                <div className="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                  {milestones.map((m) => (
+                    <button
+                      key={m.num}
+                      type="button"
+                      onClick={m.onClick}
+                      className={`group flex flex-col items-center text-center p-2 rounded-2xl transition-all cursor-pointer ${
+                        m.active
+                          ? 'bg-emerald-50 border-[1.5px] border-emerald-400 shadow-xs'
+                          : 'hover:bg-slate-50 border border-transparent hover:border-slate-200'
+                      }`}
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-full ${m.color} border-[1.5px] border-slate-900 flex items-center justify-center text-xs font-black shadow-[0_2px_0_#0f172a] group-hover:scale-110 transition-transform`}
+                      >
+                        {m.num}
+                      </span>
+                      <span className="mt-1.5 text-xs font-extrabold text-slate-900 leading-tight">
+                        {m.title}
+                      </span>
+                      <span className="text-[10.5px] font-semibold text-slate-500 mt-0.5">
+                        {m.sub}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Clean Trust / Quick Links Row (Like Serenity's 3-item trust row) */}
-            <div className="animate-fade-up animate-delay-5 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[#718096]">
-              <span>{profile.location}</span>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-[#5b7f95] transition-colors underline decoration-[#cbd5e1] underline-offset-4"
+            {/* Action CTAs + Quick Social Row */}
+            <div className="animate-fade-up animate-delay-3 flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => jumpAndScroll('netviet', 'live-demo')}
+                className="story-cta-btn inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-extrabold cursor-pointer"
               >
-                GitHub
-              </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-[#5b7f95] transition-colors underline decoration-[#cbd5e1] underline-offset-4"
+                <span>{language === 'en' ? 'Flip Through Projects' : 'Lật trang dự án thực tế'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => jumpAndScroll('examtrust', 'live-demo')}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-[1.5px] border-slate-900 text-xs sm:text-sm font-extrabold text-indigo-900 shadow-[0_3px_0_#0f172a] hover:-translate-y-0.5 transition-all cursor-pointer"
               >
-                LinkedIn
-              </a>
-              <a
-                href={`mailto:${profile.email}`}
-                className="hover:text-[#5b7f95] transition-colors"
-              >
-                {profile.email}
-              </a>
+                <span className="w-2 h-2 rounded-full bg-[#5b4bff]" />
+                <span>ExamTrust AI</span>
+              </button>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold text-slate-600 pl-1">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#5b4bff] underline decoration-slate-300 underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#5b4bff] underline decoration-slate-300 underline-offset-4 transition-colors"
+                >
+                  LinkedIn
+                </a>
+                <span className="inline-flex items-center gap-1 text-slate-500">
+                  <MapPin className="w-3.5 h-3.5 text-[#ff5e3a]" />
+                  {profile.location}
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Enlarged Serenity-Style Neumorphic Profile & Portrait Card */}
-          <div className="animate-fade-up animate-delay-3 lg:col-span-5 relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-lg lg:max-w-[540px]">
-              {/* Floating Top-Right Pill (Gentle floating transition) */}
-              <div className="animate-float-gentle hidden sm:flex neu-badge absolute -top-4 -right-3 z-20 px-4 py-2 text-xs sm:text-sm font-bold text-[#4a6b82]">
-                GPA 8.34 · {language === 'en' ? 'Very Good' : 'Loại Giỏi'}
+          {/* RIGHT COLUMN (5 cols): Editorial Portrait Stage + 4 Floating Story Stickers */}
+          <div className="animate-fade-up animate-delay-2 lg:col-span-5 relative flex justify-center lg:justify-end pt-4 lg:pt-0">
+            <div className="relative w-full max-w-[440px]">
+              {/* Top-Left Coral Sticker */}
+              <div className="story-sticker animate-orbit-1 hidden sm:inline-flex items-center gap-1.5 absolute -top-3.5 -left-4 z-20 px-3.5 py-1.5 rounded-full bg-[#ff5e3a] text-white text-xs font-black -rotate-3">
+                <Zap className="w-3.5 h-3.5 fill-current" />
+                <span>3x AI Velocity</span>
               </div>
 
-              <SpotlightCard className="neu-card neu-card-hover p-7 sm:p-9 space-y-6 text-left group">
-                {/* Portrait Cutout + Header */}
-                <div className="flex items-center gap-5">
-                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl neu-inset overflow-hidden shrink-0 flex items-end justify-center pt-1.5">
-                    <img
-                      src="/images/trungduc-portrait-cutout.png"
-                      alt="Nguyễn Trung Đức"
-                      className="w-full h-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-semibold text-[#718096]">
-                      {language === 'en' ? 'Academic Profile' : 'Hồ sơ Học vấn'}
+              {/* Top-Right Emerald Sticker */}
+              <div className="story-sticker animate-orbit-2 hidden sm:inline-flex items-center gap-1.5 absolute top-8 -right-4 z-20 px-3.5 py-1.5 rounded-full bg-[#10b981] text-white text-xs font-black rotate-2">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Lighthouse 99/100</span>
+              </div>
+
+              {/* Bottom-Left Indigo Sticker */}
+              <div className="story-sticker animate-orbit-2 hidden sm:inline-flex items-center gap-1.5 absolute bottom-20 -left-5 z-20 px-3.5 py-1.5 rounded-full bg-[#5b4bff] text-white text-xs font-black -rotate-2">
+                <Cloud className="w-3.5 h-3.5" />
+                <span>$0/tháng Serverless</span>
+              </div>
+
+              {/* Bottom-Right Peach Sticker */}
+              <div className="story-sticker animate-orbit-1 hidden sm:inline-flex items-center gap-1.5 absolute -bottom-3 -right-3 z-20 px-3.5 py-1.5 rounded-full bg-[#fed7aa] text-slate-900 text-xs font-black rotate-2">
+                <Trophy className="w-3.5 h-3.5 text-[#ea580c]" />
+                <span>AISC 2024 Favorite</span>
+              </div>
+
+              {/* Main Portrait Story Card */}
+              <div className="story-card overflow-hidden bg-white">
+                {/* Portrait Illustration Canvas */}
+                <div className="relative h-[280px] sm:h-[310px] bg-gradient-to-br from-[#eef2ff] via-[#fff7ed] to-[#ecfdf5] flex items-end justify-center overflow-hidden border-b-[1.5px] border-slate-900">
+                  {/* Decorative Color Blobs behind Portrait */}
+                  <div className="absolute -top-12 -left-10 w-44 h-44 rounded-full bg-[#5b4bff]/20 blur-2xl" />
+                  <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-[#10b981]/20 blur-2xl" />
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border-2 border-dashed border-slate-900/10" />
+
+                  <img
+                    src="/images/trungduc-portrait-cutout.png"
+                    alt="Nguyễn Trung Đức"
+                    className="relative z-10 h-[92%] w-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(15,23,42,0.18)] transition-transform duration-500 hover:scale-105"
+                  />
+
+                  {/* Subtle TDTU Badge bottom-left inside stage */}
+                  {education?.logo && (
+                    <div className="absolute top-3 left-3 z-10 flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white/90 border border-slate-900/15 shadow-xs">
+                      <img src={education.logo} alt="TDTU" className="h-5 w-auto object-contain" />
+                      <span className="text-[10.5px] font-extrabold text-slate-800">TDTU · 2022–2026</span>
                     </div>
-                    <div className="text-lg sm:text-2xl font-bold text-[#2d3748] mt-0.5 leading-snug">
-                      {education?.school || 'ĐH Tôn Đức Thắng'}
-                    </div>
-                    {education?.logo && (
-                      <div className="mt-2 inline-flex items-center gap-1.5">
-                        <img
-                          src={education.logo}
-                          alt=""
-                          className="h-6 w-auto object-contain opacity-90"
-                        />
-                      </div>
-                    )}
-                  </div>
+                  )}
                 </div>
 
-                {/* Clean Degree & Honor Summary (no nested box) */}
-                <div className="pt-4 border-t border-slate-200/75 space-y-2">
-                  <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-[#718096]">
-                    <span>{education?.degree}</span>
-                    <span className="font-mono tabular-nums">{education?.period}</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-semibold text-[#4a5568] leading-relaxed">
-                    {language === 'en'
-                      ? '4th Place & Most Favorite Project — AISC 2024 (UIT VNU-HCM) · Team of 5, Lead Developer'
-                      : 'Giải Khuyến Khích & Đề tài Yêu thích nhất — AISC 2024 (UIT ĐHQG-HCM) · Team 5 người, Dev chính'}
-                  </p>
-                </div>
-
-                {/* 3 High-Contrast KPI Stat Tiles with Real-Time Counter */}
-                <div className="grid grid-cols-3 gap-3.5">
-                  <div className="kpi-card fx-sheen p-4 text-center">
-                    <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
+                {/* Compact 3 Colorful Stat Tiles */}
+                <div className="p-4 grid grid-cols-3 gap-2.5 bg-white">
+                  <div className="rounded-2xl bg-indigo-50 border border-indigo-200 p-2.5 text-center">
+                    <div className="text-xl sm:text-2xl font-black font-mono text-indigo-700 tabular-nums">
                       <AnimatedCounter value={profile.stats.gpa} />
                     </div>
-                    <div className="kpi-label text-xs font-bold mt-1">
-                      GPA
+                    <div className="text-[10.5px] font-extrabold text-indigo-900/80 mt-0.5">
+                      GPA {language === 'en' ? 'Honors' : 'Loại Giỏi'}
                     </div>
                   </div>
-                  <div className="kpi-card fx-sheen p-4 text-center">
-                    <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
+                  <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-2.5 text-center">
+                    <div className="text-xl sm:text-2xl font-black font-mono text-emerald-700 tabular-nums">
                       <AnimatedCounter value={expLabel} />
                     </div>
-                    <div className="kpi-label text-xs font-bold mt-1">
+                    <div className="text-[10.5px] font-extrabold text-emerald-900/80 mt-0.5">
                       {language === 'en' ? 'Real-time Exp' : 'Thực chiến'}
                     </div>
                   </div>
-                  <div className="kpi-card fx-sheen p-4 text-center">
-                    <div className="kpi-value text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">
+                  <div className="rounded-2xl bg-orange-50 border border-orange-200 p-2.5 text-center">
+                    <div className="text-xl sm:text-2xl font-black font-mono text-orange-600 tabular-nums">
                       <AnimatedCounter value={profile.stats.aiDeliveryRate} />
                     </div>
-                    <div className="kpi-label text-xs font-bold mt-1">
-                      {language === 'en' ? 'AI Speed' : 'Tốc độ AI'}
+                    <div className="text-[10.5px] font-extrabold text-orange-900/80 mt-0.5">
+                      {language === 'en' ? 'AI Velocity' : 'Tốc độ AI'}
                     </div>
                   </div>
                 </div>
-              </SpotlightCard>
+              </div>
             </div>
+          </div>
+        </div>
+
+        {/* KINETIC HR HOOK TICKER STRIP (Continuous Visual Hook without vertical bloat) */}
+        <div className="mt-8 rounded-2xl border-[1.5px] border-slate-900 bg-white/90 py-2.5 overflow-hidden shadow-[0_4px_0_rgba(15,23,42,0.06)]">
+          <div className="animate-ticker gap-3 px-3">
+            {[...HOOK_TICKER_ITEMS, ...HOOK_TICKER_ITEMS].map((item, idx) => (
+              <span
+                key={idx}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border text-xs font-extrabold whitespace-nowrap ${item.color}`}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />
+                {language === 'en' ? item.labelEn : item.labelVi}
+              </span>
+            ))}
           </div>
         </div>
       </div>
