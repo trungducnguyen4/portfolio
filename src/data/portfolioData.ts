@@ -17,7 +17,7 @@ export const initialPortfolioData: PortfolioData = {
       gpaNote: "Loại Giỏi · ĐH Tôn Đức Thắng",
       experienceMonths: "3+ Th.",
       experienceNote: "Dự án Doanh nghiệp thực tế",
-      aiDeliveryRate: "3x",
+      aiDeliveryRate: "99/100",
       aiDeliveryNote: "Tốc độ bàn giao với AI"
     }
   },
@@ -274,7 +274,7 @@ export const initialPortfolioData: PortfolioData = {
     badge: "Git Flow & Pull Request Verification Standard",
     title: "Kỷ luật Pull Request & Minh chứng Kiểm thử (Proof of Work)",
     subtitle: "Đối chiếu sự khác biệt cốt lõi giữa việc dùng AI thiếu kiểm chứng (Commit bừa bãi) và Quy chuẩn Kỹ thuật chuyên nghiệp: Bắt buộc khởi chạy server thực tế, đính kèm Screenshot UI và Video demo trực tiếp trong mô tả PR trên GitHub trước khi merge.",
-    manifesto: "AI giúp gia tốc viết code gấp 3 - 5 lần, nhưng kỷ luật kỹ sư quyết định chất lượng production. Không bao giờ commit mù quáng hay merge mã nguồn mà không có ảnh chụp hoặc video minh chứng luồng người dùng thực tế trên GitHub.",
+    manifesto: "AI hỗ trợ tăng tốc triển khai và giảm boilerplate, nhưng kỷ luật kỹ sư mới quyết định chất lượng production. Không bao giờ commit mù quáng hay merge mã nguồn mà không có ảnh chụp hoặc video minh chứng luồng người dùng thực tế trên GitHub.",
     stats: [
       { label: "Pull Requests Chuẩn hóa", val: "28+ PRs", desc: "Đính kèm ảnh/video minh chứng thực tế trên GitHub" },
       { label: "Độ tin cậy Type Safety", val: "100%", desc: "Bắt buộc pass Static Typecheck (tsc -b) trước PR" },

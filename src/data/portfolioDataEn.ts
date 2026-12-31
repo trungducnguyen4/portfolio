@@ -17,7 +17,7 @@ export const initialPortfolioDataEn: PortfolioData = {
       gpaNote: "Honors Degree · TDTU",
       experienceMonths: "3+ Mos.",
       experienceNote: "Enterprise Production Experience",
-      aiDeliveryRate: "3x",
+      aiDeliveryRate: "99/100",
       aiDeliveryNote: "Delivery Velocity with AI"
     }
   },
@@ -275,7 +275,7 @@ export const initialPortfolioDataEn: PortfolioData = {
     badge: "Git Flow & Pull Request Verification Standard",
     title: "Pull Request Rigor & Verification Protocol (Proof of Work)",
     subtitle: "Highlighting the fundamental difference between unverified AI usage (sloppy commits) and professional engineering standards: Mandating local runtime verification, attaching UI screenshots and video demos directly in GitHub PR descriptions before merging.",
-    manifesto: "AI accelerates coding speed by 3x - 5x, but engineering discipline determines production quality. Never blind-commit or merge code without screenshot or video proof of real user workflows on GitHub.",
+    manifesto: "AI helps accelerate delivery and cut boilerplate, while engineering discipline determines production quality. Never blind-commit or merge code without screenshot or video proof of real user workflows on GitHub.",
     stats: [
       { label: "Standardized Pull Requests", val: "28+ PRs", desc: "Attached screenshots & video proof on GitHub" },
       { label: "Type Safety Confidence", val: "100%", desc: "Mandatory static typecheck (tsc -b) before PR" },

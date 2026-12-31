@@ -62,9 +62,9 @@ interface DemoScenario {
 const DEMO_SCENARIOS: DemoScenario[] = [
   {
     id: 'fast-track',
-    labelVi: '1. Xuất sắc · Trong ngân sách',
-    labelEn: '1. Top Talent · Within Budget',
-    badge: 'Fit 91/100',
+    labelVi: '1. CV xịn · Mời PV ngay',
+    labelEn: '1. Top CV · Fast-Track',
+    badge: 'Fit 91',
     badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     candidateName: 'Nguyễn Minh Anh',
     position: 'Performance Marketing Specialist',
@@ -93,9 +93,9 @@ const DEMO_SCENARIOS: DemoScenario[] = [
   },
   {
     id: 'bgd-escalate',
-    labelVi: '2. Xuất sắc · Vượt trần lương',
-    labelEn: '2. Top Talent · Over Budget',
-    badge: 'BGĐ Approval',
+    labelVi: '2. Đòi lương cao · Xin BGĐ',
+    labelEn: '2. Over Budget · Ask CEO',
+    badge: 'Vượt trần',
     badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
     candidateName: 'Trần Hoàng Phúc',
     position: 'Senior Performance Marketing',
@@ -124,9 +124,9 @@ const DEMO_SCENARIOS: DemoScenario[] = [
   },
   {
     id: 'potential-sla',
-    labelVi: '3. Tiềm năng · Nhắc SLA 48h',
-    labelEn: '3. Potential · 48h SLA Wait',
-    badge: 'Fit 72/100',
+    labelVi: '3. Quên duyệt · Nhắc 48h',
+    labelEn: '3. Pending · 48h Alert',
+    badge: 'SLA 48h',
     badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
     candidateName: 'Lê Thu Hà',
     position: 'Content Creator & Video Editor',
@@ -155,9 +155,9 @@ const DEMO_SCENARIOS: DemoScenario[] = [
   },
   {
     id: 'alt-role',
-    labelVi: '4. Chưa khớp · Wait 24h & Hard-Delete',
-    labelEn: '4. Low Fit · 24h Wait & Hard-Delete',
-    badge: 'Fit 38/100',
+    labelVi: '4. Rớt vòng · Tự xóa 24h',
+    labelEn: '4. Low Fit · Auto-Clean',
+    badge: '24h Wait',
     badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
     candidateName: 'Phạm Gia Bảo (Trùng SĐT · L2)',
     position: 'Performance Marketing · Auto-Screen',
@@ -185,8 +185,8 @@ const DEMO_SCENARIOS: DemoScenario[] = [
   },
   {
     id: 'offer-onboard',
-    labelVi: '5. Đồng ý Offer · Auto-Onboard',
-    labelEn: '5. Offer Accepted · Auto-Onboard',
+    labelVi: '5. Nhận Offer · Tạo acc tự động',
+    labelEn: '5. Offer OK · Auto-Onboard',
     badge: 'Zero-Touch',
     badgeColor: 'bg-orange-50 text-orange-700 border-orange-200',
     candidateName: 'Nguyễn Minh Anh',
@@ -212,9 +212,9 @@ const DEMO_SCENARIOS: DemoScenario[] = [
   },
   {
     id: 'approval-sla',
-    labelVi: '6. Đơn Nghỉ/OT · Leo thang 24h/48h & Sync Công',
-    labelEn: '6. Leave/OT · 24h/48h Escalation & Attendance Sync',
-    badge: 'SLA 24h/48h',
+    labelVi: '6. Đơn Nghỉ/OT · Leo thang SLA',
+    labelEn: '6. Leave/OT · SLA Escalation',
+    badge: '24h/48h',
     badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
     candidateName: 'Đơn nghỉ phép #LV-11 · 3 ngày công',
     position: 'Leave / OT / WFH Auto-Escalation',
@@ -376,29 +376,69 @@ export const N8nWorkflowScreenInScreen: React.FC = () => {
         </button>
       </div>
 
-      {/* Interactive Scenario Selector Pills (Light Mode) */}
-      <div className="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 shrink-0">
-          {language === 'en' ? 'Demo Cases:' : 'Chọn tình huống Demo:'}
-        </span>
-        {DEMO_SCENARIOS.map((sc) => {
-          const active = sc.id === scenario.id;
-          return (
-            <button
-              key={sc.id}
-              type="button"
-              onClick={() => handleSelectScenario(sc.id)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
-                active
-                  ? 'bg-white text-slate-900 border-[#EE4D2D] ring-1 ring-[#EE4D2D]/25 shadow-xs'
-                  : 'bg-white/70 text-slate-600 border-slate-200 hover:text-slate-900 hover:border-slate-300'
-              }`}
-            >
-              <span>{language === 'en' ? sc.labelEn : sc.labelVi}</span>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] border font-semibold ${sc.badgeColor}`}>{sc.badge}</span>
-            </button>
-          );
-        })}
+      {/* 6 Among Us Emergency-Style 3D Red Arcade Buttons */}
+      <div className="px-4 py-4 bg-[#fffdf8] border-b border-slate-200/90 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-600">
+            <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
+            {language === 'en'
+              ? 'PRESS AN EMERGENCY DEMO BUTTON (6 SCENARIOS):'
+              : 'BẤM NÚT ĐỎ ĐỂ CHẠY THỬ 6 TÌNH HUỐNG THỰC TẾ:'}
+          </span>
+          <span className="hidden sm:inline text-[11px] font-bold text-slate-400">
+            {language === 'en' ? 'Click any red button to fire the flow' : 'Bấm nút đỏ bất kỳ để kích hoạt luồng'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {DEMO_SCENARIOS.map((sc, idx) => {
+            const active = sc.id === scenario.id;
+            const shortTitle = (language === 'en' ? sc.labelEn : sc.labelVi).replace(/^\d+\.\s*/, '');
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                onClick={() => handleSelectScenario(sc.id)}
+                className={`group flex flex-col items-center text-center p-2.5 rounded-2xl border-[1.5px] transition-all cursor-pointer ${
+                  active
+                    ? 'bg-red-50/90 border-red-400 shadow-sm'
+                    : 'bg-white border-slate-200/90 hover:border-red-300 hover:bg-red-50/30'
+                }`}
+              >
+                {/* Metallic Bezel Housing */}
+                <div className="relative p-1.5 rounded-full bg-gradient-to-b from-slate-200 to-slate-400 border border-slate-500/50 shadow-inner">
+                  {/* 3D Glossy Red Emergency Button */}
+                  <span
+                    className={`relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-b from-[#ff4d4d] via-[#ef4444] to-[#b91c1c] text-white font-black text-base border border-[#7f1d1d] transition-all duration-150 ${
+                      active
+                        ? 'translate-y-[3px] shadow-[0_2px_0_#7f1d1d,0_0_16px_rgba(239,68,68,0.65)] ring-4 ring-red-400/40'
+                        : 'shadow-[0_5px_0_#7f1d1d,0_8px_14px_rgba(185,28,28,0.32)] group-hover:from-[#ff6666] group-active:translate-y-[4px] group-active:shadow-[0_1px_0_#7f1d1d]'
+                    }`}
+                  >
+                    {/* Top-left glossy highlight */}
+                    <span
+                      className="absolute top-1.5 left-2.5 w-4 h-2 rounded-full bg-white/45 -rotate-25 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)] font-mono">
+                      0{idx + 1}
+                    </span>
+                  </span>
+                </div>
+
+                {/* Short Punchy Label */}
+                <span className="mt-2.5 text-[11px] font-extrabold text-slate-900 leading-snug line-clamp-2">
+                  {shortTitle}
+                </span>
+
+                {/* Compact Badge */}
+                <span className={`mt-1 px-2 py-0.5 rounded-full text-[9.5px] font-black border ${sc.badgeColor}`}>
+                  {sc.badge}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Full-Width Pure White Canvas (Clean n8n style, no dot grid) */}
