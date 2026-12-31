@@ -116,8 +116,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
           <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5e3a] to-[#ff8552] border-[1.5px] border-slate-900 flex items-center justify-center text-white font-black text-xs shadow-[0_3px_0_#0f172a] group-hover:-translate-y-0.5 transition-transform">
             TĐ
           </span>
-          <span className="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">
-            {language === 'en' ? "Trung Duc's Story" : 'TĐ · Câu chuyện Trung Đức'}
+          <span className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
+            Portfolio
           </span>
         </a>
 
@@ -130,18 +130,18 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 <a
                   href={`#${ch.id}`}
                   onClick={() => handleNavClick(ch.id)}
-                  className={`relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-extrabold transition-all ${
                     isActive
                       ? `bg-white border border-slate-900/15 shadow-xs ${ch.activeText}`
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.04]'
+                      : 'text-slate-700 hover:text-slate-900 hover:bg-slate-900/[0.04]'
                   }`}
                 >
                   <span
-                    className={`w-2 h-2 rounded-full ${ch.dotColor} ${
-                      isActive ? 'scale-125 ring-4 ring-current/15' : 'opacity-65'
+                    className={`w-2.5 h-2.5 rounded-full ${ch.dotColor} ${
+                      isActive ? 'scale-115 ring-4 ring-current/15' : 'opacity-70'
                     } transition-all`}
                   />
-                  <span className="font-mono text-[11px] opacity-70">{ch.num}.</span>
+                  <span className="font-mono text-xs opacity-75">{ch.num}.</span>
                   <span>{ch.label}</span>
                   {isActive && (
                     <span className={`absolute -bottom-[11px] left-3 right-3 h-[2.5px] rounded-full ${ch.barColor}`} />

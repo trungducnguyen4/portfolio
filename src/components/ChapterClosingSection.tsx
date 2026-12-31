@@ -84,6 +84,18 @@ export const ChapterClosingSection: React.FC<ChapterClosingSectionProps> = ({
     url?: string;
   }> = [
     {
+      title: 'DataCamp AI Engineer',
+      subtitle: language === 'en' ? 'Associate · Valid 2026–2028' : 'Associate · 10/2026–10/2028',
+      logo: '/logos/datacamp-logo.svg',
+      bgClass: 'bg-[#f0fdf4] border-[#4ade80]',
+      media: {
+        type: 'image',
+        url: '/images/datacamp-ai-engineer-cert.png',
+        title: 'DataCamp — AI Engineer For Developers Associate (ID: AIEDA0013230479916 · 25/10/2026 – 24/10/2028)',
+      },
+      url: 'https://www.datacamp.com/certificate/AIEDA0013230479916',
+    },
+    {
       title: 'TDTU · GPA 8.34',
       subtitle: language === 'en' ? 'B.S. SE (Honors)' : 'Cử nhân KTPM Giỏi',
       logo: '/logos/tdtu-logo.png',
@@ -97,6 +109,7 @@ export const ChapterClosingSection: React.FC<ChapterClosingSectionProps> = ({
     {
       title: 'AISC 2024 · UIT',
       subtitle: language === 'en' ? 'Favorite Project · Lead Dev' : 'Đề tài Yêu thích nhất · Dev chính',
+      logo: '/logos/uit-logo.png',
       bgClass: 'bg-[#ecfdf5] border-[#6ee7b7]',
       media: {
         type: 'image',
@@ -131,7 +144,7 @@ export const ChapterClosingSection: React.FC<ChapterClosingSectionProps> = ({
         : undefined,
     },
     {
-      title: highSchoolAchievement ? 'THPT Võ Thị Sáu' : 'VTT High School',
+      title: highSchoolAchievement?.school || 'THPT Võ Trường Toản',
       subtitle: highSchoolAchievement
         ? `A01: ${highSchoolAchievement.scores.totalA01}/30 · Anh ${highSchoolAchievement.scores.english}`
         : 'A01 Top Honors',
@@ -161,8 +174,8 @@ export const ChapterClosingSection: React.FC<ChapterClosingSectionProps> = ({
 
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
                 {language === 'en'
-                  ? 'How I use AI to ship 3x faster'
-                  : 'Cách tôi dùng AI để đi nhanh gấp 3x'}
+                  ? 'Verifiable AI-Augmented Workflow'
+                  : 'Quy trình AI-Augmented có kiểm chứng'}
               </h2>
             </div>
 
@@ -201,11 +214,18 @@ export const ChapterClosingSection: React.FC<ChapterClosingSectionProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
                 {milestones.map((m, idx) => (
-                  <button
+                  <div
                     key={idx}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => {
                       if (m.media && onOpenMediaModal) {
+                        onOpenMediaModal(m.media);
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if ((e.key === 'Enter' || e.key === ' ') && m.media && onOpenMediaModal) {
+                        e.preventDefault();
                         onOpenMediaModal(m.media);
                       }
                     }}
@@ -224,14 +244,28 @@ export const ChapterClosingSection: React.FC<ChapterClosingSectionProps> = ({
                           {m.title}
                         </span>
                       </div>
-                      {m.media && (
-                        <ZoomIn className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 shrink-0" />
-                      )}
+                      <div className="flex items-center gap-1 shrink-0">
+                        {m.url && (
+                          <a
+                            href={m.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="p-0.5 rounded hover:bg-white/70 text-emerald-700 hover:text-emerald-900 transition-colors"
+                            title={language === 'en' ? 'Verify credential' : 'Xác minh chứng chỉ'}
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {m.media && (
+                          <ZoomIn className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900" />
+                        )}
+                      </div>
                     </div>
                     <div className="text-[11px] font-semibold text-slate-600 mt-1 line-clamp-1">
                       {m.subtitle}
                     </div>
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>

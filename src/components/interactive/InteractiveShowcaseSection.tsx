@@ -7,7 +7,6 @@ import {
   Flag,
   Cpu,
   Sparkles,
-  Layers,
   Image as ImageIcon,
   BookOpen,
   ZoomIn,
@@ -15,6 +14,8 @@ import {
   ArrowRight,
   Clock,
   CheckCircle2,
+  BarChart3,
+  Workflow,
 } from 'lucide-react';
 import type { TimelineItem } from '../../types/portfolio';
 import type { StoryChapterKey } from '../Hero';
@@ -24,12 +25,15 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import type { ExamTrustSubScreen } from './ExamTrustScreenInScreen';
 import { N8nWorkflowScreenInScreen } from './N8nWorkflowScreenInScreen';
 import { NetVietChatbotArchitecture } from './NetVietChatbotArchitecture';
+import { NetVietCvScannerDemo } from './NetVietCvScannerDemo';
 import { ExamTrustAiServiceVisualizer } from './ExamTrustAiServiceVisualizer';
+import { RadialScoreGauge, ImpactComparisonBars, MiniSparkline } from '../ui/DynamicCharts';
+import { BentoRadarWidget, BentoModuleGrid, BentoQaBar } from '../bento/BentoPrimitives';
 import { computeJobDuration, formatDurationLabel } from '../../utils/experienceDuration';
 
 export type ActiveDemoProject = 'examtrust' | 'netviet' | 'n8n-ats';
 
-type StorySubView = 'story' | 'architecture' | 'gallery';
+type StorySubView = 'story' | 'gallery';
 
 interface StoryChapterData {
   id: StoryChapterKey;
@@ -186,7 +190,7 @@ const STORY_CHAPTERS: StoryChapterData[] = [
     liveLabelVi: 'Mở Live Demo',
     liveLabelEn: 'Open Live Demo',
     githubUrl: 'https://github.com/trungducnguyen4',
-    demoCredentials: 'Demo Admin / Nhân viên trên Cloudflare Workers (xem kiến trúc AI & n8n ở tab bên cạnh)',
+    demoCredentials: 'Demo Admin / Nhân viên trên Cloudflare Workers',
     act1Pain: {
       vi: '**40+ nhân sự across 7 phòng ban** kẹt giữa Excel thủ công, chấm công rời rạc, lọc hàng trăm CV bằng tay và chi phí **VPS/IP tĩnh ~8.4tr/năm**.',
       en: '**40+ staff across 7 departments** stuck on manual Excel sheets, fragmented attendance, slow manual CV screening, and **8.4M VND/yr VPS/static IP costs**.',
@@ -204,9 +208,9 @@ const STORY_CHAPTERS: StoryChapterData[] = [
       en: 'HR AI Copilot + n8n Serverless Flow',
     },
     act3Bullets: [
-      { vi: 'Multi-Provider AI Gateway (Gemini, OpenAI, Workers AI) + Circuit Breaker 30s.', en: 'Multi-Provider AI Gateway (Gemini, OpenAI, Workers AI) + 30s Circuit Breaker.' },
-      { vi: 'Hybrid RAG (Vector + Keyword + RRF), 24 Tools & JWT Tool-Layer RBAC chặn lộ lương.', en: 'Hybrid RAG (Vector + Keyword + RRF), 24 Tools & JWT Tool-Layer RBAC.' },
-      { vi: 'n8n + HMAC webhooks: AI scan CV (Llama-3.1-8b), lọc trùng Union-Find & SLA 24h/48h.', en: 'n8n + HMAC webhooks: AI CV scan (Llama-3.1-8b), Union-Find dedup & 24h/48h SLA.' },
+      { vi: 'Chấm công GPS thay IP tĩnh (tiết kiệm chi phí SME) — mở rộng riêng bán kính cho cơ sở Hà Nội trong chung cư do nhiễu GPS lớn hơn VP TP.HCM.', en: 'GPS Geofencing replacing costly static IP for SMEs — wider custom radius for Hanoi apartment office due to higher GPS drift vs. HCMC.' },
+      { vi: 'AI Copilot: Multi-Provider Gateway (Gemini, OpenAI, Workers AI), Hybrid RAG, 24 Tools & JWT Tool-Layer RBAC.', en: 'AI Copilot: Multi-Provider Gateway (Gemini, OpenAI, Workers AI), Hybrid RAG, 24 Tools & JWT Tool-Layer RBAC.' },
+      { vi: 'n8n + HMAC webhooks: AI scan CV (Llama-3.1-8b), lọc trùng Union-Find & cảnh báo SLA 24h/48h.', en: 'n8n + HMAC webhooks: AI CV scan (Llama-3.1-8b), Union-Find dedup & 24h/48h SLA escalation.' },
     ],
     act4Metrics: [
       { value: '99/100', labelVi: 'Lighthouse Perf', labelEn: 'Lighthouse Perf', colorClass: 'text-emerald-700' },
@@ -295,7 +299,6 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
   const { language } = useLanguage();
   const [internalChapter, setInternalChapter] = useState<StoryChapterKey>('netviet');
   const [subViewByChapter, setSubViewByChapter] = useState<Partial<Record<StoryChapterKey, StorySubView>>>({});
-  const [netVietArchTab, setNetVietArchTab] = useState<'chatbot' | 'n8n'>('chatbot');
 
   const activeChapterKey = controlledChapter ?? internalChapter;
   const subView: StorySubView = subViewByChapter[activeChapterKey] ?? 'story';
@@ -382,11 +385,7 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
                     : 'bg-white text-slate-700 border-slate-900/15 hover:border-slate-900/40 hover:-translate-y-0.5'
                 }`}
               >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    isActive ? 'bg-white' : item.dotColor
-                  }`}
-                />
+                <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-white' : item.dotColor}`} />
                 <span className="font-mono text-[11px] opacity-80">{item.chapterNum}</span>
                 <span>{item.tabLabel}</span>
               </button>
@@ -397,10 +396,10 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
         {/* MAIN FLIP-THROUGH STORYBOARD STAGE */}
         <div
           key={chapter.id}
-          className="animate-chapter-flip story-card p-5 sm:p-6 lg:p-7 bg-white"
+          className="animate-chapter-flip story-card p-5 sm:p-6 lg:p-7 bg-white space-y-6"
         >
-          {/* Stage Top Bar: Title, Period Badge, Links & 3 Inner Sub-Views */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/90">
+          {/* Stage Top Bar: Title, Period Badge, Links & View Switcher */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200/90">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10.5px] font-black uppercase tracking-wider">
@@ -421,6 +420,39 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {chapter.screenshots.length > 0 && (
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => setSubView('story')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                      subView === 'story'
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-[#ff5e3a]" />
+                    <span>{language === 'en' ? 'Story · Charts · Flow' : 'Câu chuyện · Chart · Flow'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubView('gallery')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                      subView === 'gallery'
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-[#10b981]" />
+                    <span>
+                      {language === 'en'
+                        ? `Screenshots (${chapter.screenshots.length})`
+                        : `Ảnh thực tế (${chapter.screenshots.length})`}
+                    </span>
+                  </button>
+                </div>
+              )}
+
               {chapter.liveUrl && (
                 <a
                   href={chapter.liveUrl}
@@ -446,292 +478,469 @@ export const InteractiveShowcaseSection: React.FC<InteractiveShowcaseSectionProp
             </div>
           </div>
 
-          {/* 3 Inner Interactive Mode Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
-              <button
-                type="button"
-                onClick={() => setSubView('story')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                  subView === 'story'
-                    ? 'bg-white text-slate-900 shadow-xs border border-slate-900/10'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <BookOpen className="w-3.5 h-3.5 text-[#ff5e3a]" />
-                <span>{language === 'en' ? '4-Act Storyboard' : 'Câu chuyện 4 cảnh'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSubView('architecture')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                  subView === 'architecture'
-                    ? 'bg-white text-slate-900 shadow-xs border border-slate-900/10'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5 text-[#5b4bff]" />
-                <span>{language === 'en' ? 'AI Architecture & Flow' : 'Kiến trúc AI & Sơ đồ'}</span>
-              </button>
-
-              {chapter.screenshots.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setSubView('gallery')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                    subView === 'gallery'
-                      ? 'bg-white text-slate-900 shadow-xs border border-slate-900/10'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <ImageIcon className="w-3.5 h-3.5 text-[#10b981]" />
-                  <span>
-                    {language === 'en'
-                      ? `Live Screenshots (${chapter.screenshots.length})`
-                      : `Ảnh thực tế (${chapter.screenshots.length})`}
-                  </span>
-                </button>
-              )}
-            </div>
-
-            {chapter.demoCredentials && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                <KeyRound className="w-3.5 h-3.5 text-amber-600" />
-                {chapter.demoCredentials}
-              </span>
-            )}
-          </div>
-
-          {/* =======================================================
-              SUB-VIEW 1: 4-ACT VISUAL STORYBOARD (Matches Stitch UI!)
-             ======================================================= */}
-          {subView === 'story' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
-              {/* ACT 1: PAIN / CONTEXT (Warm Coral-Peach) */}
-              <div className="rounded-2xl bg-[#fff4ed] border-[1.5px] border-[#fdba74] p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-[10.5px] font-black uppercase tracking-wider text-orange-700">
-                      {language === 'en' ? 'ACT 1 · THE PAIN' : 'CẢNH 1 · NỖI ĐAU'}
-                    </span>
-                    <AlertTriangle className="w-4 h-4 text-orange-600" />
-                  </div>
-                  <h4 className="text-base font-black text-slate-900">
-                    {language === 'en' ? 'Operational Context' : 'Bối cảnh vận hành'}
-                  </h4>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
-                    <RichText
-                      text={language === 'en' ? chapter.act1Pain.en : chapter.act1Pain.vi}
-                      strongClassName="font-extrabold text-slate-950"
-                    />
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-orange-200/70 flex items-center justify-end text-orange-600">
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-              </div>
-
-              {/* ACT 2: MISSION & ROLE (Electric Indigo Soft) */}
-              <div className="rounded-2xl bg-[#eef2ff] border-[1.5px] border-[#a5b4fc] p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#5b4bff] text-white text-[10.5px] font-black uppercase tracking-wider">
-                      {language === 'en' ? 'ACT 2 · MISSION' : 'CẢNH 2 · SỨ MỆNH'}
-                    </span>
-                    <Flag className="w-4 h-4 text-indigo-600" />
-                  </div>
-                  <h4 className="text-base font-black text-slate-900">
-                    {language === 'en' ? 'Goal & My Role' : 'Mục tiêu & Vai trò'}
-                  </h4>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
-                    <RichText
-                      text={language === 'en' ? chapter.act2Mission.en : chapter.act2Mission.vi}
-                      strongClassName="font-extrabold text-slate-950"
-                    />
-                  </p>
-                  <div className="rounded-xl bg-white/80 border border-indigo-200/80 p-2.5 text-[11.5px] text-indigo-950 font-semibold leading-relaxed">
-                    <RichText
-                      text={language === 'en' ? chapter.act2Role.en : chapter.act2Role.vi}
-                      strongClassName="font-extrabold text-indigo-950"
-                    />
-                  </div>
-                </div>
-                <div className="mt-4 pt-3 border-t border-indigo-200/70 flex items-center justify-end text-indigo-600">
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-              </div>
-
-              {/* ACT 3: BREAKTHROUGH / AI SOLUTION (Deep Midnight Ink Spotlight!) */}
-              <div className="rounded-2xl bg-[#0f172a] border-[1.5px] border-slate-900 p-5 text-white flex flex-col justify-between shadow-lg transition-transform hover:-translate-y-1">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#ff5e3a] text-white text-[10.5px] font-black uppercase tracking-wider">
-                      {language === 'en' ? 'ACT 3 · BREAKTHROUGH' : 'CẢNH 3 · CÚ BỨT PHÁ'}
-                    </span>
-                    <Cpu className="w-4 h-4 text-sky-400" />
-                  </div>
-                  <h4 className="text-base font-black text-white">
-                    {language === 'en' ? chapter.act3BreakthroughTitle.en : chapter.act3BreakthroughTitle.vi}
-                  </h4>
-                  <ul className="space-y-2">
-                    {chapter.act3Bullets.map((b, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2 rounded-xl bg-slate-800/85 border border-slate-700/80 p-2.5 text-[11.5px] text-slate-200 leading-relaxed"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{language === 'en' ? b.en : b.vi}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSubView('architecture')}
-                  className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-extrabold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
-                >
-                  <span>{language === 'en' ? 'Inspect full AI diagram' : 'Mở sơ đồ kiến trúc chi tiết'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* ACT 4: MEASURABLE OUTCOME (Fresh Emerald Celebration!) */}
-              <div className="rounded-2xl bg-[#ecfdf5] border-[1.5px] border-[#6ee7b7] p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#10b981] text-white text-[10.5px] font-black uppercase tracking-wider">
-                      {language === 'en' ? 'ACT 4 · IMPACT' : 'CẢNH 4 · CÁI KẾT'}
-                    </span>
-                    <Sparkles className="w-4 h-4 text-emerald-600" />
-                  </div>
-
-                  {/* 2x2 Big Celebratory Metric Tiles */}
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {chapter.act4Metrics.map((m, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl bg-white border border-emerald-200/90 p-2.5 shadow-2xs"
-                      >
-                        <div className={`text-lg sm:text-xl font-black font-mono tabular-nums ${m.colorClass}`}>
-                          {m.value}
-                        </div>
-                        <div className="text-[10.5px] font-bold text-slate-600 mt-0.5 leading-tight">
-                          {language === 'en' ? m.labelEn : m.labelVi}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Action Buttons inside Act 4 */}
-                <div className="mt-4 space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => setSubView('architecture')}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition-colors cursor-pointer"
-                  >
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>{language === 'en' ? 'Explore AI Architecture' : 'Xem kiến trúc AI chi tiết'}</span>
-                  </button>
-
-                  {chapter.liveUrl ? (
-                    <a
-                      href={chapter.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100/60 text-slate-900 border-[1.5px] border-slate-900 text-xs font-extrabold transition-colors"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>{language === 'en' ? chapter.liveLabelEn : chapter.liveLabelVi}</span>
-                    </a>
-                  ) : chapter.screenshots.length > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => setSubView('gallery')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-100/60 text-slate-900 border-[1.5px] border-slate-900 text-xs font-extrabold transition-colors cursor-pointer"
-                    >
-                      <ImageIcon className="w-3.5 h-3.5" />
-                      <span>{language === 'en' ? 'View Screenshots' : 'Xem ảnh thực tế'}</span>
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* =======================================================
-              SUB-VIEW 2: INTERACTIVE AI ARCHITECTURE & FLOW DIAGRAMS
-             ======================================================= */}
-          {subView === 'architecture' && (
-            <div className="space-y-4">
-              {chapter.id === 'examtrust' && <ExamTrustAiServiceVisualizer />}
-
-              {chapter.id === 'netviet' && (
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setNetVietArchTab('chatbot')}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
-                        netVietArchTab === 'chatbot'
-                          ? 'bg-[#ff5e3a] text-white border-slate-900'
-                          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-                      }`}
-                    >
-                      {language === 'en' ? '1. HR AI Copilot (6-Layer Architecture)' : '1. Kiến trúc HR AI Copilot (6 tầng)'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setNetVietArchTab('n8n')}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
-                        netVietArchTab === 'n8n'
-                          ? 'bg-[#5b4bff] text-white border-slate-900'
-                          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-                      }`}
-                    >
-                      {language === 'en' ? '2. n8n + Cloudflare Automation Flow' : '2. Luồng tự động hóa n8n + Cloudflare'}
-                    </button>
-                  </div>
-
-                  {netVietArchTab === 'chatbot' ? (
-                    <NetVietChatbotArchitecture />
-                  ) : (
-                    <N8nWorkflowScreenInScreen />
-                  )}
-                </div>
-              )}
-
-              {chapter.pipelineSteps && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                  {chapter.pipelineSteps.map((st, idx) => (
-                    <div
-                      key={st.step}
-                      className="rounded-2xl bg-slate-50 border-[1.5px] border-slate-200 p-4 space-y-2 hover:border-slate-900 transition-colors"
-                    >
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-900 text-white font-mono text-xs font-black">
-                        {st.step}
+          {subView === 'story' ? (
+            <>
+              {/* 1) 4-ACT VISUAL STORYBOARD */}
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+                {/* ACT 1: PAIN / CONTEXT */}
+                <div className="rounded-2xl bg-[#fff4ed] border-[1.5px] border-[#fdba74] p-4 sm:p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white border border-orange-200 text-[10.5px] font-black uppercase tracking-wider text-orange-700">
+                        {language === 'en' ? 'ACT 1 · THE PAIN' : 'CẢNH 1 · NỖI ĐAU'}
                       </span>
-                      <div className="text-sm font-black text-slate-900">
-                        {language === 'en' ? st.titleEn : st.titleVi}
-                      </div>
-                      <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                        {language === 'en' ? st.descEn : st.descVi}
-                      </p>
-                      {idx < chapter.pipelineSteps!.length - 1 && (
-                        <div className="text-[10px] font-mono font-bold text-slate-400">STEP NEXT →</div>
-                      )}
+                      <AlertTriangle className="w-4 h-4 text-orange-600" />
                     </div>
-                  ))}
+                    <h4 className="text-base font-black text-slate-900">
+                      {language === 'en' ? 'Operational Context' : 'Bối cảnh vận hành'}
+                    </h4>
+                    <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                      <RichText
+                        text={language === 'en' ? chapter.act1Pain.en : chapter.act1Pain.vi}
+                        strongClassName="font-extrabold text-slate-950"
+                      />
+                    </p>
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t border-orange-200/70 flex items-center justify-end text-orange-600">
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
                 </div>
-              )}
-            </div>
-          )}
 
-          {/* =======================================================
-              SUB-VIEW 3: LIVE SCREENSHOTS GALLERY (LIGHTBOX)
-             ======================================================= */}
-          {subView === 'gallery' && chapter.screenshots.length > 0 && (
+                {/* ACT 2: MISSION & ROLE */}
+                <div className="rounded-2xl bg-[#eef2ff] border-[1.5px] border-[#a5b4fc] p-4 sm:p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#5b4bff] text-white text-[10.5px] font-black uppercase tracking-wider">
+                        {language === 'en' ? 'ACT 2 · MISSION' : 'CẢNH 2 · SỨ MỆNH'}
+                      </span>
+                      <Flag className="w-4 h-4 text-indigo-600" />
+                    </div>
+                    <h4 className="text-base font-black text-slate-900">
+                      {language === 'en' ? 'Goal & My Role' : 'Mục tiêu & Vai trò'}
+                    </h4>
+                    <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                      <RichText
+                        text={language === 'en' ? chapter.act2Mission.en : chapter.act2Mission.vi}
+                        strongClassName="font-extrabold text-slate-950"
+                      />
+                    </p>
+                    <div className="rounded-xl bg-white/80 border border-indigo-200/80 p-2.5 text-[11.5px] text-indigo-950 font-semibold leading-relaxed">
+                      <RichText
+                        text={language === 'en' ? chapter.act2Role.en : chapter.act2Role.vi}
+                        strongClassName="font-extrabold text-indigo-950"
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t border-indigo-200/70 flex items-center justify-end text-indigo-600">
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+                </div>
+
+                {/* ACT 3: BREAKTHROUGH / AI SOLUTION */}
+                <div className="rounded-2xl bg-[#0f172a] border-[1.5px] border-slate-900 p-4 sm:p-5 text-white flex flex-col justify-between shadow-lg transition-transform hover:-translate-y-1">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#ff5e3a] text-white text-[10.5px] font-black uppercase tracking-wider">
+                        {language === 'en' ? 'ACT 3 · BREAKTHROUGH' : 'CẢNH 3 · CÚ BỨT PHÁ'}
+                      </span>
+                      <Cpu className="w-4 h-4 text-sky-400" />
+                    </div>
+                    <h4 className="text-base font-black text-white">
+                      {language === 'en' ? chapter.act3BreakthroughTitle.en : chapter.act3BreakthroughTitle.vi}
+                    </h4>
+                    <ul className="space-y-2">
+                      {chapter.act3Bullets.map((b, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 rounded-xl bg-slate-800/85 border border-slate-700/80 p-2 text-[11.5px] text-slate-200 leading-relaxed"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{language === 'en' ? b.en : b.vi}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] font-bold text-emerald-400">
+                    <span>{language === 'en' ? 'Live Charts & Flow below ↓' : 'Xem Chart & Flow tương tác bên dưới ↓'}</span>
+                  </div>
+                </div>
+
+                {/* ACT 4: MEASURABLE OUTCOME */}
+                <div className="rounded-2xl bg-[#ecfdf5] border-[1.5px] border-[#6ee7b7] p-4 sm:p-5 flex flex-col justify-between transition-transform hover:-translate-y-1">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#10b981] text-white text-[10.5px] font-black uppercase tracking-wider">
+                        {language === 'en' ? 'ACT 4 · IMPACT' : 'CẢNH 4 · CÁI KẾT'}
+                      </span>
+                      <Sparkles className="w-4 h-4 text-emerald-600" />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      {chapter.act4Metrics.map((m, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded-xl bg-white border border-emerald-200/90 p-2.5 shadow-2xs"
+                        >
+                          <div className={`text-lg sm:text-xl font-black font-mono tabular-nums ${m.colorClass}`}>
+                            {m.value}
+                          </div>
+                          <div className="text-[10.5px] font-bold text-slate-600 mt-0.5 leading-tight">
+                            {language === 'en' ? m.labelEn : m.labelVi}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-3 space-y-2">
+                    {chapter.demoCredentials && (
+                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-900 bg-white/80 rounded-lg px-2.5 py-1.5 border border-emerald-200">
+                        <KeyRound className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span className="truncate">{chapter.demoCredentials}</span>
+                      </div>
+                    )}
+                    {chapter.screenshots.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSubView('gallery')}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-emerald-100/60 text-slate-900 border-[1.5px] border-slate-900 text-xs font-extrabold transition-colors cursor-pointer"
+                      >
+                        <ImageIcon className="w-3.5 h-3.5" />
+                        <span>
+                          {language === 'en'
+                            ? `View ${chapter.screenshots.length} Live Screenshots`
+                            : `Xem ${chapter.screenshots.length} ảnh thực tế`}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* 2) DYNAMIC CHARTS & TELEMETRY ROW (Restored for every project!) */}
+              <div className="rounded-2xl bg-[#f8fafc] border-[1.5px] border-slate-200 p-4 sm:p-5 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-800">
+                    <BarChart3 className="w-4 h-4 text-[#5b4bff]" />
+                    <span>
+                      {language === 'en'
+                        ? 'Performance Charts & Measurable Impact'
+                        : 'Biểu đồ hiệu năng & Số liệu đo lường trực quan'}
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-slate-500">
+                    {chapter.tabLabel}
+                  </span>
+                </div>
+
+                {/* NETVIET CHARTS: Lighthouse 99 + GPS 150m Radar + SLA Sparkline + Comparison Bars + 12 HR Modules + QA Bars */}
+                {chapter.id === 'netviet' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div className="lg:col-span-4 rounded-2xl bg-white border border-slate-200/90 p-4 space-y-3">
+                      <div className="flex flex-wrap sm:flex-nowrap items-center justify-around gap-3">
+                        <RadialScoreGauge
+                          value={99}
+                          max={100}
+                          displayValue="99"
+                          label="Lighthouse Perf"
+                          sublabel="LCP 0.8s · TBT 0ms"
+                          size={72}
+                          strokeColor="#10b981"
+                        />
+                        <BentoRadarWidget
+                          label="Radar GPS Đa Vùng"
+                          sublabel={language === 'en' ? 'HCMC (150m) · HN (Expanded)' : 'HCM (150m) · HN (Mở rộng)'}
+                          size={68}
+                        />
+                      </div>
+
+                      {/* Real-world SME Storytelling Callout for GPS Geofencing */}
+                      <div className="rounded-xl bg-[#fff7ed] border border-[#fed7aa] p-3 text-[11.5px] leading-relaxed text-slate-700 space-y-1">
+                        <div className="text-[10.5px] font-black uppercase tracking-wider text-[#c2410c]">
+                          {language === 'en'
+                            ? 'Story: Why Multi-Radius GPS instead of Static IP?'
+                            : 'Câu chuyện thực tế: Vì sao chọn GPS đa bán kính?'}
+                        </div>
+                        <p className="font-medium">
+                          {language === 'en' ? (
+                            <>
+                              As an SME without a paid <strong className="text-slate-900">Static IP</strong>, GPS geofencing delivers the same attendance accuracy at <strong className="text-slate-900">$0 infra cost</strong>. Because the <strong className="text-slate-900">Hanoi branch is inside an apartment building</strong> with higher GPS drift, its geofence radius was widened beyond the <strong className="text-slate-900">HCMC office</strong>.
+                            </>
+                          ) : (
+                            <>
+                              Công ty SME không tốn tiền mua <strong className="text-slate-900">IP tĩnh</strong> mà vẫn đảm bảo đúng đầu ra chấm công nhờ <strong className="text-slate-900">GPS Geofencing</strong>. Riêng cơ sở <strong className="text-slate-900">Hà Nội nằm trong chung cư</strong> bị nhiễu sóng độ lệch lớn nên đã <strong className="text-slate-900">mở rộng vùng bán kính</strong> hơn so với văn phòng <strong className="text-slate-900">TP.HCM</strong>.
+                            </>
+                          )}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-4 rounded-2xl bg-white border border-slate-200/90 p-4 space-y-3">
+                      <ImpactComparisonBars
+                        beforeTitle={language === 'en' ? 'Manual (Excel)' : 'Thủ công (Excel)'}
+                        afterTitle="NetViet AI + n8n"
+                        items={[
+                          {
+                            label: language === 'en' ? 'CV screening time' : 'Thời gian sàng lọc mỗi CV',
+                            beforeLabel: '18p',
+                            afterLabel: '3.5p (-80%)',
+                            beforePct: 100,
+                            afterPct: 20,
+                            color: 'linear-gradient(90deg, #ff5e3a 0%, #f59e0b 100%)',
+                          },
+                          {
+                            label: language === 'en' ? 'Monthly infra cost' : 'Chi phí hạ tầng / tháng',
+                            beforeLabel: '700k đ',
+                            afterLabel: '0 đ (-100%)',
+                            beforePct: 88,
+                            afterPct: 6,
+                            color: 'linear-gradient(90deg, #10b981 0%, #34d399 100%)',
+                          },
+                        ]}
+                      />
+                      <MiniSparkline
+                        points={[62, 74, 81, 89, 95, 98.5]}
+                        color="#5b4bff"
+                        label={language === 'en' ? 'On-time approval SLA' : 'Tỉ lệ duyệt đơn đúng hạn'}
+                        badge="24h/48h SLA · 98.5%"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-4 rounded-2xl bg-white border border-slate-200/90 p-4 space-y-3">
+                      <BentoModuleGrid
+                        title={language === 'en' ? '12 HR MODULES · 51-COL PAYROLL' : '12 PHÂN HỆ HR · LƯƠNG 51 CỘT'}
+                        modules={[
+                          'Tuyển dụng ATS',
+                          'Chấm công GPS',
+                          'Phê duyệt SLA',
+                          'Tính lương 51 cột',
+                          'Kanban Tasks',
+                          'Nghỉ phép/OT/WFH',
+                          'AI Copilot 24 Tools',
+                          'JWT RBAC',
+                        ]}
+                      />
+                      <div className="pt-2 border-t border-slate-100 space-y-2">
+                        <BentoQaBar label="24/24 Guardrail Unit Tests" badge="100% PASSED" pct={100} />
+                        <BentoQaBar label="28/28 Security Monkey Tests" badge="100% STABLE" pct={100} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* EXAMTRUST CHARTS: Judge 95%+ Gauge + Speed Sparkline + Authoring/Dedup Comparison Bars */}
+                {chapter.id === 'examtrust' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-white border border-slate-200/90 p-4 items-center">
+                      <RadialScoreGauge
+                        value={95}
+                        max={100}
+                        displayValue="95%+"
+                        label={language === 'en' ? 'Judge Accuracy' : 'Độ chính xác Judge'}
+                        sublabel={language === 'en' ? 'Auto question audit' : 'Kiểm định tự động câu hỏi'}
+                        size={74}
+                        strokeColor="#5b4bff"
+                      />
+                      <MiniSparkline
+                        points={[28, 42, 58, 76, 91, 96]}
+                        color="#5b4bff"
+                        label={language === 'en' ? 'Authoring velocity' : 'Tốc độ soạn đề'}
+                        badge="3.2x faster"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/90 p-4">
+                      <ImpactComparisonBars
+                        beforeTitle={language === 'en' ? 'Manual' : 'Thủ công'}
+                        afterTitle="ExamTrust AI"
+                        items={[
+                          {
+                            label: language === 'en' ? 'Authoring 60-question exam' : 'Soạn đề thi (60 câu hỏi)',
+                            beforeLabel: '180p',
+                            afterLabel: '45p (-75%)',
+                            beforePct: 100,
+                            afterPct: 25,
+                            color: 'linear-gradient(90deg, #5b4bff 0%, #10b981 100%)',
+                          },
+                          {
+                            label: language === 'en' ? 'Semantic dedup & Bloom tagging' : 'Lọc trùng & gán độ khó Bloom',
+                            beforeLabel: '60p',
+                            afterLabel: '5p (-92%)',
+                            beforePct: 78,
+                            afterPct: 9,
+                            color: 'linear-gradient(90deg, #7c3aed 0%, #38bdf8 100%)',
+                          },
+                        ]}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* LEAN SOLUTIONS CHARTS */}
+                {chapter.id === 'lean-solutions' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-white border border-slate-200/90 p-4 items-center">
+                      <RadialScoreGauge
+                        value={100}
+                        max={100}
+                        displayValue="100%"
+                        label={language === 'en' ? 'PR Code Review' : 'Chuẩn Git Flow'}
+                        sublabel={language === 'en' ? 'Clean production merges' : 'Bàn giao ổn định'}
+                        size={72}
+                        strokeColor="#10b981"
+                      />
+                      <MiniSparkline
+                        points={[45, 58, 70, 82, 92, 98]}
+                        color="#10b981"
+                        label={language === 'en' ? 'Sprint delivery' : 'Tốc độ Sprint'}
+                        badge="Full-stack"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-4 rounded-2xl bg-white border border-slate-200/90 p-4">
+                      <BentoModuleGrid
+                        title={language === 'en' ? 'ENTERPRISE MODULES IN PRODUCTION' : 'PHÂN HỆ DOANH NGHIỆP ĐANG PHÁT TRIỂN'}
+                        modules={['Quản lý kho (WMS)', 'HRM', 'CRM', 'ERP Core', 'POS Bán hàng', 'Timesheet', 'SQL Optimization']}
+                      />
+                    </div>
+
+                    <div className="lg:col-span-4 rounded-2xl bg-white border border-slate-200/90 p-4">
+                      <ImpactComparisonBars
+                        beforeTitle={language === 'en' ? 'Disconnected Tools' : 'Rời rạc'}
+                        afterTitle="Lean Suite"
+                        items={[
+                          {
+                            label: language === 'en' ? 'Warehouse & order sync' : 'Đối soát tồn kho & đơn hàng',
+                            beforeLabel: 'Manual',
+                            afterLabel: 'Real-time API',
+                            beforePct: 92,
+                            afterPct: 18,
+                            color: 'linear-gradient(90deg, #10b981 0%, #0ea5e9 100%)',
+                          },
+                        ]}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* RIKKEISOFT CHARTS */}
+                {chapter.id === 'rikkeisoft' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-white border border-slate-200/90 p-4 items-center">
+                      <RadialScoreGauge
+                        value={100}
+                        max={100}
+                        displayValue="100%"
+                        label={language === 'en' ? 'Sprint Completion' : 'Hoàn thành Sprint'}
+                        sublabel="4 tháng · Scrum/Agile"
+                        size={72}
+                        strokeColor="#0ea5e9"
+                      />
+                      <MiniSparkline
+                        points={[40, 55, 72, 85, 94, 100]}
+                        color="#0ea5e9"
+                        label={language === 'en' ? 'Velocity curve' : 'Tiến độ xử lý ticket'}
+                        badge="Java · Git Flow"
+                      />
+                    </div>
+
+                    <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/90 p-4 space-y-2.5">
+                      <BentoQaBar
+                        label={language === 'en' ? 'Backlog Tickets & Sprint Demos' : 'Xử lý Backlog Tickets & Nghiệm thu Sprint'}
+                        badge="100% ON-TIME"
+                        pct={100}
+                      />
+                      <BentoQaBar
+                        label={language === 'en' ? 'Mentor Code Review & Git Flow Compliance' : 'Chuẩn Git Flow & Code Review cùng Mentor'}
+                        badge="VERIFIED"
+                        pct={100}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 3) INTERACTIVE ARCHITECTURE & FLOW DIAGRAM (Directly visible per chapter!) */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-800">
+                    <Workflow className="w-4 h-4 text-[#ff5e3a]" />
+                    <span>
+                      {chapter.id === 'examtrust'
+                        ? language === 'en'
+                          ? 'ExamTrust AI Service & Authoring Flow'
+                          : 'Sơ đồ AI Service & Luồng soạn đề ExamTrust'
+                        : chapter.id === 'netviet'
+                          ? language === 'en'
+                            ? 'NetViet Interactive Flows (n8n Automation & HR AI Copilot)'
+                            : 'Sơ đồ tương tác NetViet (n8n Automation & Kiến trúc Chatbot 6 tầng)'
+                          : language === 'en'
+                            ? 'Engineering Workflow & Architecture Pipeline'
+                            : 'Quy trình kỹ thuật & Luồng triển khai'}
+                    </span>
+                  </div>
+
+                </div>
+
+                {chapter.id === 'examtrust' && <ExamTrustAiServiceVisualizer />}
+
+                {chapter.id === 'netviet' && (
+                  <div className="space-y-6">
+                    <div className="space-y-2.5">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">
+                        <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+                        <span>{language === 'en' ? '1. AI CV Scanner & Highlight' : '1. Quét & Highlight CV (AI)'}</span>
+                      </div>
+                      <NetVietCvScannerDemo />
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-xs font-extrabold text-orange-800">
+                        <span className="w-2 h-2 rounded-full bg-[#ff5e3a]" />
+                        <span>{language === 'en' ? '2. n8n + Cloudflare Flow' : '2. Luồng n8n + Cloudflare'}</span>
+                      </div>
+                      <N8nWorkflowScreenInScreen />
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-800">
+                        <span className="w-2 h-2 rounded-full bg-[#5b4bff]" />
+                        <span>{language === 'en' ? '3. HR AI Copilot (6 Layers)' : '3. Kiến trúc Chatbot (6 tầng)'}</span>
+                      </div>
+                      <NetVietChatbotArchitecture />
+                    </div>
+                  </div>
+                )}
+
+                {chapter.pipelineSteps && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {chapter.pipelineSteps.map((st, idx) => (
+                      <div
+                        key={st.step}
+                        className="rounded-2xl bg-slate-50 border-[1.5px] border-slate-200 p-4 space-y-1.5 hover:border-slate-900 transition-colors"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white font-mono text-xs font-black">
+                            {st.step}
+                          </span>
+                          {idx < chapter.pipelineSteps!.length - 1 && (
+                            <ArrowRight className="w-4 h-4 text-slate-400" />
+                          )}
+                        </div>
+                        <div className="text-sm font-black text-slate-900">
+                          {language === 'en' ? st.titleEn : st.titleVi}
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                          {language === 'en' ? st.descEn : st.descVi}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            /* SCREENSHOT GALLERY VIEW */
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {chapter.screenshots.map((shot, idx) => (
                 <button

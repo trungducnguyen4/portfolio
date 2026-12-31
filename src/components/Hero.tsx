@@ -26,6 +26,7 @@ interface HeroProps {
 }
 
 const HOOK_TICKER_ITEMS = [
+  { labelVi: 'DataCamp Certified AI Engineer', labelEn: 'DataCamp Certified AI Engineer', color: 'bg-green-100 text-green-900 border-green-400' },
   { labelVi: 'Lighthouse 99/100', labelEn: 'Lighthouse 99/100', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
   { labelVi: '40+ Users thực tế', labelEn: '40+ Active Users', color: 'bg-indigo-100 text-indigo-800 border-indigo-300' },
   { labelVi: '$0/tháng Serverless', labelEn: '$0/mo Serverless', color: 'bg-violet-100 text-violet-800 border-violet-300' },
@@ -59,44 +60,56 @@ export const Hero: React.FC<HeroProps> = ({
   const milestones: Array<{
     num: string;
     title: string;
+    year: string;
     sub: string;
-    color: string;
+    logo: string;
+    imgClass?: string;
     active?: boolean;
     onClick: () => void;
   }> = [
     {
       num: '1',
       title: 'TDTU 8.34',
+      year: '2022–2026',
       sub: language === 'en' ? 'Honors SE' : 'KTPM Giỏi',
-      color: 'bg-[#5b4bff] text-white',
+      logo: '/logos/tdtu-logo.png',
+      imgClass: 'h-10 sm:h-11 max-w-[96px]',
       onClick: () => jumpAndScroll(undefined, 'chapter-closing'),
     },
     {
       num: '2',
       title: 'AISC 2024',
+      year: '2024',
       sub: 'UIT · Lead Dev',
-      color: 'bg-[#ff5e3a] text-white',
+      logo: '/logos/uit-logo.png',
+      imgClass: 'h-10 sm:h-11 max-w-[96px]',
       onClick: () => jumpAndScroll(undefined, 'chapter-closing'),
     },
     {
       num: '3',
       title: 'Rikkeisoft',
+      year: '01–04/2026',
       sub: 'Java Intern',
-      color: 'bg-[#0ea5e9] text-white',
+      logo: '/logos/rikkei-logo.png',
+      imgClass: 'h-11 sm:h-12 max-w-[120px]',
       onClick: () => jumpAndScroll('rikkeisoft', 'live-demo'),
     },
     {
       num: '4',
       title: 'NetVietTV',
+      year: '07–10/2026',
       sub: 'HR AI & n8n',
-      color: 'bg-[#f97316] text-white',
+      logo: '/logos/netviet-logo.svg',
+      imgClass: 'h-9 sm:h-10 max-w-[124px]',
       onClick: () => jumpAndScroll('netviet', 'live-demo'),
     },
     {
       num: '5',
       title: 'Lean Solutions',
+      year: language === 'en' ? '12/2026–Now' : '12/2026–Nay',
       sub: language === 'en' ? 'Current' : 'Hiện tại',
-      color: 'bg-[#10b981] text-white',
+      logo: '/logos/lean-solutions-logo.png',
+      imgClass: 'h-10 sm:h-11 max-w-[124px]',
       active: true,
       onClick: () => jumpAndScroll('lean-solutions', 'live-demo'),
     },
@@ -120,17 +133,17 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
             </div>
 
-            {/* Expressive Storytelling Headline */}
-            <h1 className="animate-fade-up animate-delay-1 text-3xl sm:text-5xl xl:text-[52px] font-black tracking-tight text-slate-900 leading-[1.12]">
+            {/* Expressive Storytelling Headline (Grounded, Humble & Clear) */}
+            <h1 className="animate-fade-up animate-delay-1 text-3xl sm:text-5xl xl:text-[50px] font-black tracking-tight text-slate-900 leading-[1.14]">
               {language === 'en' ? (
                 <>
-                  I turn messy operational bottlenecks into{' '}
-                  <span className="story-highlight text-slate-950">production AI systems</span>
+                  Building practical software & AI for{' '}
+                  <span className="story-highlight text-slate-950">real-world operations</span>
                 </>
               ) : (
                 <>
-                  Tôi biến những bài toán vận hành rối rắm thành{' '}
-                  <span className="story-highlight text-slate-950">hệ thống AI chạy thật</span>
+                  Xây dựng phần mềm & ứng dụng AI cho{' '}
+                  <span className="story-highlight text-slate-950">bài toán vận hành thực tế</span>
                 </>
               )}
             </h1>
@@ -139,8 +152,8 @@ export const Hero: React.FC<HeroProps> = ({
             <p className="animate-fade-up animate-delay-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-medium">
               <strong className="font-extrabold text-slate-900">{profile.name}</strong> ·{' '}
               {language === 'en'
-                ? 'B.S. Software Engineering (Honors, GPA 8.34 — Ton Duc Thang University) · AI-Augmented Software Engineer building Multi-LLM Gateways, Hybrid RAG & n8n automation at 3x delivery speed.'
-                : 'Cử nhân Kỹ thuật Phần mềm loại Giỏi ĐH Tôn Đức Thắng (GPA 8.34) · AI-Augmented Software Engineer chuyên kiến trúc Multi-LLM, Hybrid RAG & tự động hóa n8n với tốc độ bàn giao 3x.'}
+                ? 'B.S. Software Engineering (Honors, GPA 8.34 — Ton Duc Thang University) · AI-Augmented Software Engineer building Multi-LLM Gateways, Hybrid RAG & n8n automation with verifiable engineering rigor.'
+                : 'Cử nhân Kỹ thuật Phần mềm loại Giỏi ĐH Tôn Đức Thắng (GPA 8.34) · AI-Augmented Software Engineer chuyên kiến trúc Multi-LLM, Hybrid RAG & tự động hóa n8n với quy trình kiểm chứng chặt chẽ.'}
             </p>
 
             {/* VISUAL JOURNEY MAP (5 Clickable Story Milestones) */}
@@ -162,7 +175,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="relative">
                 {/* Curving Dotted Journey Line (Desktop) */}
                 <svg
-                  className="hidden sm:block absolute top-4 left-6 right-6 w-[calc(100%-3rem)] h-8 pointer-events-none"
+                  className="hidden sm:block absolute top-[26px] left-8 right-8 w-[calc(100%-4rem)] h-8 pointer-events-none z-0"
                   viewBox="0 0 600 40"
                   fill="none"
                   preserveAspectRatio="none"
@@ -174,7 +187,7 @@ export const Hero: React.FC<HeroProps> = ({
                     strokeWidth="2.5"
                     strokeDasharray="6 6"
                     strokeLinecap="round"
-                    opacity="0.55"
+                    opacity="0.65"
                   />
                 </svg>
 
@@ -184,19 +197,24 @@ export const Hero: React.FC<HeroProps> = ({
                       key={m.num}
                       type="button"
                       onClick={m.onClick}
-                      className={`group flex flex-col items-center text-center p-2 rounded-2xl transition-all cursor-pointer ${
+                      className={`group flex flex-col items-center text-center px-2 py-2.5 rounded-2xl transition-all cursor-pointer ${
                         m.active
-                          ? 'bg-emerald-50 border-[1.5px] border-emerald-400 shadow-xs'
-                          : 'hover:bg-slate-50 border border-transparent hover:border-slate-200'
+                          ? 'bg-emerald-50/95 border-[1.5px] border-emerald-400 shadow-xs'
+                          : 'bg-white/90 hover:bg-slate-50 border border-slate-200/70 hover:border-slate-300'
                       }`}
                     >
-                      <span
-                        className={`w-8 h-8 rounded-full ${m.color} border-[1.5px] border-slate-900 flex items-center justify-center text-xs font-black shadow-[0_2px_0_#0f172a] group-hover:scale-110 transition-transform`}
-                      >
-                        {m.num}
-                      </span>
+                      <div className="h-12 w-full flex items-center justify-center px-1 group-hover:scale-110 transition-transform">
+                        <img
+                          src={m.logo}
+                          alt={m.title}
+                          className={`${m.imgClass || 'h-10 max-w-[110px]'} w-auto object-contain drop-shadow-[0_2px_4px_rgba(15,23,42,0.08)]`}
+                        />
+                      </div>
                       <span className="mt-1.5 text-xs font-extrabold text-slate-900 leading-tight">
                         {m.title}
+                      </span>
+                      <span className="mt-0.5 text-[10px] font-mono font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-md">
+                        {m.year}
                       </span>
                       <span className="text-[10.5px] font-semibold text-slate-500 mt-0.5">
                         {m.sub}
@@ -258,7 +276,7 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Top-Left Coral Sticker */}
               <div className="story-sticker animate-orbit-1 hidden sm:inline-flex items-center gap-1.5 absolute -top-3.5 -left-4 z-20 px-3.5 py-1.5 rounded-full bg-[#ff5e3a] text-white text-xs font-black -rotate-3">
                 <Zap className="w-3.5 h-3.5 fill-current" />
-                <span>3x AI Velocity</span>
+                <span>24 AI Tools · RAG</span>
               </div>
 
               {/* Top-Right Emerald Sticker */}
@@ -282,16 +300,14 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Main Portrait Story Card */}
               <div className="story-card overflow-hidden bg-white">
                 {/* Portrait Illustration Canvas */}
-                <div className="relative h-[280px] sm:h-[310px] bg-gradient-to-br from-[#eef2ff] via-[#fff7ed] to-[#ecfdf5] flex items-end justify-center overflow-hidden border-b-[1.5px] border-slate-900">
-                  {/* Decorative Color Blobs behind Portrait */}
-                  <div className="absolute -top-12 -left-10 w-44 h-44 rounded-full bg-[#5b4bff]/20 blur-2xl" />
-                  <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-[#10b981]/20 blur-2xl" />
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border-2 border-dashed border-slate-900/10" />
+                <div className="relative h-[300px] sm:h-[330px] bg-white flex items-end justify-center overflow-hidden border-b-[1.5px] border-slate-900">
+                  {/* Decorative Soft Ring behind Portrait */}
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 rounded-full border-2 border-dashed border-indigo-200/80" />
 
                   <img
-                    src="/images/trungduc-portrait-cutout.png"
+                    src="/images/trungduc-portrait-hero.jpg"
                     alt="Nguyễn Trung Đức"
-                    className="relative z-10 h-[92%] w-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(15,23,42,0.18)] transition-transform duration-500 hover:scale-105"
+                    className="relative z-10 h-[98%] w-auto object-contain object-bottom transition-transform duration-500 hover:scale-105"
                   />
 
                   {/* Subtle TDTU Badge bottom-left inside stage */}
@@ -323,10 +339,10 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                   <div className="rounded-2xl bg-orange-50 border border-orange-200 p-2.5 text-center">
                     <div className="text-xl sm:text-2xl font-black font-mono text-orange-600 tabular-nums">
-                      <AnimatedCounter value={profile.stats.aiDeliveryRate} />
+                      <AnimatedCounter value="40+" />
                     </div>
                     <div className="text-[10.5px] font-extrabold text-orange-900/80 mt-0.5">
-                      {language === 'en' ? 'AI Velocity' : 'Tốc độ AI'}
+                      {language === 'en' ? 'Active Users' : 'Users thực tế'}
                     </div>
                   </div>
                 </div>
